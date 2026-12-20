@@ -4,8 +4,8 @@
 모르는 영어 단어에 동그라미 치고 사진을 찍어 보내면 → **3번 발음 · 맞춤 영어 동화 · A4 공부지(PDF)** 가
 자동으로 쌓이는 나만의 단어장. iPhone/iPad 홈 화면에 추가해 앱처럼 씁니다.
 
-- 라이브: https://woosang2026.github.io/kids-english/ (`main` · `gh-pages` 동일 커밋)
-- 저장소: `woosang2026/kids-english` (Public)
+- 라이브: https://woosang2026.github.io/Kids-English/ (`main` · `gh-pages` 동일 커밋 · GitHub Pages 경로는 저장소 이름 대소문자를 구분합니다)
+- 저장소: `woosang2026/Kids-English` (Public)
 - 디자인: 디즈니 동화책 60-30-10 — 60% 따뜻한 크림(`#FAF8F2`) · 30% 로열 미드나잇 블루(`#19234D` / `#26346B`) · 10% 매직 골드(`#D4A017` / `#F59E0B`)
 - 기준 화면: iPhone 390×844 (`viewport-fit=cover`, `env(safe-area-inset-*)`), iPad는 520px 중앙 정렬
 
@@ -97,7 +97,8 @@ git push origin main
 git push origin main:gh-pages
 ```
 
-두 브랜치 모두 동일 커밋이며 GitHub Pages가 `https://woosang2026.github.io/kids-english/`로 서빙합니다.
+두 브랜치 모두 동일 커밋이며 GitHub Pages가 `https://woosang2026.github.io/Kids-English/`로 서빙합니다.
+(소문자 경로 `.../kids-english/`는 GitHub Pages에서 404입니다 — 저장소 이름이 `Kids-English`이기 때문입니다.)
 
 ## 테스트
 
