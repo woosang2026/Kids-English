@@ -198,6 +198,9 @@ svg{display:block}
 .player.is-playing .eq i:nth-child(3){animation-delay:.3s}
 @keyframes eq{0%,100%{height:4px}50%{height:12px}}
 .speed-btn{border:1px solid var(--line); background:#FAF6EC; border-radius:999px; padding:5px 10px; min-width:50px; text-align:center; font-size:11px; font-weight:800; color:var(--navy-2); font-variant-numeric:tabular-nums; flex:none}
+.player-tools{display:flex; align-items:center; gap:6px; flex:none}
+.player-save{display:inline-flex; align-items:center; gap:2px; height:28px; padding:0 9px; border-radius:999px; border:1px solid var(--emerald-line); background:var(--emerald-soft); color:var(--emerald-dark); font-size:11px; font-weight:800; white-space:nowrap; text-decoration:none}
+.player-save:active{transform:scale(.96); background:var(--gold-line)}
 .speed-btn.on{background:var(--emerald-soft); border-color:var(--emerald-line); color:var(--emerald-dark)}
 .player-body{display:flex; align-items:center; gap:11px}
 .play-btn{width:46px; height:46px; border-radius:50%; background:linear-gradient(160deg,var(--gold-bright),var(--gold)); color:var(--navy); display:grid; place-items:center; flex:none; box-shadow:0 8px 16px rgba(212,160,23,.34)}
@@ -213,6 +216,12 @@ svg{display:block}
 .seek::-moz-range-progress{height:5px; border-radius:99px; background:var(--emerald)}
 .seek::-moz-range-thumb{width:11px; height:11px; border-radius:50%; background:#fff; border:3px solid var(--emerald)}
 .times{display:flex; justify-content:space-between; font-size:10px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; margin-top:-1px}
+/* ---------- date filter chips ---------- */
+.date-filters{display:flex; gap:6px; padding:2px 0 10px; overflow-x:auto; scrollbar-width:none}
+.date-filters::-webkit-scrollbar{display:none}
+.date-filter{display:inline-flex; align-items:center; gap:4px; padding:8px 12px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--navy-2); font-size:12px; font-weight:800; white-space:nowrap; flex:none; box-shadow:0 2px 6px rgba(25,35,77,.04); font-variant-numeric:tabular-nums}
+.date-filter:active{transform:scale(.97)}
+.date-filter.active{background:var(--navy); border-color:var(--navy); color:#FFFDF6}
 /* ---------- filters + word cards ---------- */
 .filters{display:flex; gap:6px; padding:0 0 11px; overflow-x:auto; scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
@@ -233,6 +242,7 @@ svg{display:block}
 .wc-pron{font-size:12px; font-weight:700; color:var(--muted)}
 .wc-bookpron{font-size:10.5px; font-weight:600; color:var(--dim)}
 .wc-tag{font-size:9.5px; font-weight:800; color:var(--navy-2); background:#F1F5F9; padding:1.5px 6px; border-radius:999px}
+.wc-date{display:inline-flex; align-items:center; font-size:9.5px; font-weight:800; color:var(--gold-dark); background:#FAF7EF; border:1px solid var(--line); padding:1.5px 6px; border-radius:999px; white-space:nowrap; font-variant-numeric:tabular-nums; letter-spacing:.01em}
 .wc-meaning{font-size:13.5px; font-weight:700; color:var(--navy-2); line-height:1.45; margin-top:5px; overflow-wrap:anywhere}
 .wc-actions{display:flex; flex-direction:column; gap:6px; flex:none}
 .icon-btn{width:38px; height:38px; border-radius:50%; display:grid; place-items:center; flex:none; border:1.5px solid var(--line); background:#fff; color:var(--dim); transition:transform .1s ease,background .15s ease,color .15s ease,border-color .15s ease}
@@ -413,6 +423,8 @@ mark.hw.on{background:var(--gold); color:var(--navy)}
 .pdf-desc{font-size:13px; font-weight:600; color:var(--navy-2); line-height:1.6}
 .pdf-desc b{font-weight:800; color:var(--navy)}
 .pdf-download{text-decoration:none}
+.pdf-name-hint{font-size:11.5px; font-weight:700; color:var(--muted); margin-top:8px; line-height:1.5; overflow-wrap:anywhere}
+.pdf-name-hint b{font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums}
 .pdf-hint{font-size:11px; font-weight:600; color:var(--muted); line-height:1.55; margin-top:11px}
 .pdf-hint b{color:var(--navy-2); font-weight:800}
 .pdf-empty{text-align:center; font-size:13px; font-weight:600; color:var(--muted); line-height:1.6; padding:14px 6px 4px}
@@ -446,6 +458,9 @@ mark.hw.on{background:var(--gold); color:var(--navy)}
   @page{size:A4; margin:11mm 11mm 12mm}
 }
 .pr-page{font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo',sans-serif; color:#111827; font-size:9.5pt; line-height:1.45}
+.pr-student{display:flex; align-items:center; justify-content:space-between; gap:10pt; background:#19234D; color:#FFFDF6; border-radius:6pt; padding:8pt 11pt; margin-bottom:9pt}
+.pr-student-name{font-size:14pt; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
+.pr-student-date{font-size:13pt; font-weight:800; color:#F6D77A; white-space:nowrap; font-variant-numeric:tabular-nums; letter-spacing:-.01em}
 .pr-page + .pr-page{page-break-before:always; break-before:page}
 .pr-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; border-bottom:2px solid #19234D; padding-bottom:6pt; margin-bottom:8pt}
 .pr-head h1{font-size:17pt; font-weight:800; letter-spacing:-.03em; color:#19234D; margin:0}
@@ -529,6 +544,7 @@ mark.hw.on{background:var(--gold); color:var(--navy)}
       <!-- ---------- 단어장 ---------- -->
       <section class="tab-panel" id="panel-vocab" data-panel="vocab">
         <div id="vocabBody" hidden>
+          <div class="date-filters" id="dateFilters" role="group" aria-label="날짜별 보기"></div>
           <div class="hero" id="vocabHero">
             <div class="hero-top">
               <span class="hero-brand">📖 후아유 잉글리시</span>
@@ -547,7 +563,7 @@ mark.hw.on{background:var(--gold); color:var(--navy)}
           <div class="player" id="vocabPlayerCard" hidden>
             <div class="player-head">
               <div class="player-title"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span>🎧 <span id="vocabPlayerTitle">전체 3번 듣기</span></span></div>
-              <button class="speed-btn" id="vocabSpeed" data-action="speed-vocab" aria-label="재생 속도">1.0x</button>
+              <div class="player-tools"><a class="player-save" id="vocabSave" href="#" download="" aria-label="3번 듣기 오디오 저장">⤓ 저장</a><button class="speed-btn" id="vocabSpeed" data-action="speed-vocab" aria-label="재생 속도">1.0x</button></div>
             </div>
             <div class="player-body">
               <button class="play-btn" id="vocabPlay" data-action="play-vocab" aria-label="재생">
@@ -576,7 +592,7 @@ mark.hw.on{background:var(--gold); color:var(--navy)}
       <section class="tab-panel" id="panel-story" data-panel="story" hidden>
         <div class="page-head">
           <h2 class="page-title">🎧 단어 동화</h2>
-          <p class="page-sub">단어가 들어간 따뜻한 영어 동화를 들어 보세요</p>
+          <p class="page-sub" id="storySub">단어가 들어간 따뜻한 영어 동화를 들어 보세요</p>
         </div>
         <div id="storyList" class="story-list" hidden></div>
         <div id="storyEmpty" hidden></div>
@@ -656,6 +672,7 @@ mark.hw.on{background:var(--gold); color:var(--navy)}
 <script>
 (function(){
 'use strict';
+var BASE_TITLE = document.title;
 
 /* =========================================================
    PROFILES
@@ -730,6 +747,7 @@ var state = {
   profile:null,
   tab:'vocab',
   filter:'all',
+  dateFilter:'all',
   content:emptyContent(),
   progress:null,
   cloud:null,
@@ -948,6 +966,16 @@ function normalizeContentRecord(raw){
   });
   if(Array.isArray(raw.stories)) raw.stories.forEach(function(st){ var nst = normalizeStory(st, st && st.date || '', null); if(nst) out.stories.push(nst); });
   if(raw.story && typeof raw.story === 'object'){ var one = normalizeStory(raw.story, raw.story.date || '', null); if(one) out.stories.push(one); }
+  // 단어·이야기에 날짜가 없고 세션이 하나뿐이면 그 세션 날짜로 묶는다 (예: Firestore payload의 words 배열)
+  if(out.sessions.length === 1 && out.sessions[0].date){
+    var soleDate = out.sessions[0].date;
+    out.words.forEach(function(w){
+      if(!w.session) w.session = soleDate;
+      if(!w.first_seen) w.first_seen = soleDate;
+      if(!w.last_seen) w.last_seen = soleDate;
+    });
+    out.stories.forEach(function(st){ if(!st.date) st.date = soleDate; });
+  }
   return out;
 }
 
@@ -982,6 +1010,70 @@ function latestSession(){
   if(!ss.length) return null;
   var arr = ss.slice().sort(function(a,b){ return String(a.date || '').localeCompare(String(b.date || '')); });
   return arr[arr.length-1];
+}
+function sessionList(){
+  var ss = (state.content.sessions || []).slice();
+  ss.sort(function(a,b){ return String(a.date || '').localeCompare(String(b.date || '')); });
+  return ss;
+}
+function sessionByDate(date){
+  var ss = sessionList();
+  for(var i=0;i<ss.length;i++){ if(String(ss[i].date || '') === String(date || '')) return ss[i]; }
+  return null;
+}
+function mmdd(date){
+  var m = String(date || '').match(/^\d{4}-(\d{2})-(\d{2})/);
+  if(m) return parseInt(m[1], 10) + '/' + parseInt(m[2], 10);
+  return String(date || '');
+}
+function wordDateList(w){
+  var seen = {}, out = [];
+  function add(d){
+    d = String(d || '');
+    if(!d || seen[d]) return;
+    seen[d] = true; out.push(d);
+  }
+  if(!w) return out;
+  add(w.session); add(w.first_seen); add(w.last_seen);
+  (w.history || []).forEach(function(h){ if(h && h.date) add(h.date); });
+  out.sort();
+  return out;
+}
+function wordInDate(w, date){
+  if(!date || date === 'all') return true;
+  return wordDateList(w).indexOf(String(date)) >= 0;
+}
+function dateOptions(){
+  var seen = {}, dates = [];
+  sessionList().forEach(function(s){ if(s.date && !seen[s.date]){ seen[s.date] = true; dates.push(s.date); } });
+  (state.content.words || []).forEach(function(w){
+    wordDateList(w).forEach(function(d){ if(!seen[d]){ seen[d] = true; dates.push(d); } });
+  });
+  dates.sort();
+  return dates.map(function(d){
+    var s = sessionByDate(d);
+    return { date:d, session:s, label: mmdd(d) + (s && s.session ? ' (' + s.session + '회차)' : '') };
+  });
+}
+function dateFilteredWords(){
+  var ws = state.content.words || [];
+  if(state.dateFilter === 'all') return ws;
+  return ws.filter(function(w){ return wordInDate(w, state.dateFilter); });
+}
+function selectedSession(){
+  if(state.dateFilter !== 'all') return sessionByDate(state.dateFilter);
+  return latestSession();
+}
+function playerSession(){
+  if(state.dateFilter !== 'all') return sessionByDate(state.dateFilter);
+  var ss = sessionList();
+  for(var i=ss.length-1;i>=0;i--){ if(ss[i].vocabAudio) return ss[i]; }
+  return latestSession();
+}
+function ensureDateFilter(){
+  if(state.dateFilter === 'all') return;
+  var ok = dateOptions().some(function(o){ return o.date === state.dateFilter; });
+  if(!ok) state.dateFilter = 'all';
 }
 function wordByKey(key){ var k = wordKey(key); var ws = state.content.words || []; for(var i=0;i<ws.length;i++){ if(ws[i].key === k) return ws[i]; } return null; }
 
@@ -1031,9 +1123,9 @@ function progressQuiz(){
   if(state.progress && state.progress.quiz) return state.progress.quiz;
   return defaultProgress().quiz;
 }
-function masteredCount(){
+function masteredCount(list){
   var m = progressMastered(), n = 0;
-  (state.content.words || []).forEach(function(w){ if(m[w.key]) n++; });
+  (list || state.content.words || []).forEach(function(w){ if(m[w.key]) n++; });
   return n;
 }
 function touchProgress(){
@@ -1295,6 +1387,7 @@ function openProfile(id){
   state.profile = id;
   state.tab = 'vocab';
   state.filter = 'all';
+  state.dateFilter = 'all';
   state.expanded = {};
   state.quizPrefs = { mode:'meaning', priority:true };
   state.quiz = null;
@@ -1365,7 +1458,7 @@ function switchTab(tab){
    VOCAB TAB
    ========================================================= */
 function filteredWords(){
-  var ws = state.content.words || [];
+  var ws = dateFilteredWords();
   if(state.filter === 'repeated') return ws.filter(isRepeated);
   if(state.filter === 'proper') return ws.filter(function(w){ return w.type === 'proper'; });
   return ws;
@@ -1383,6 +1476,8 @@ function renderVocabPanel(){
     updatePrintArea();
     return;
   }
+  ensureDateFilter();
+  renderDateFilters();
   renderHero();
   updateVocabPlayer();
   renderFilters();
@@ -1390,16 +1485,51 @@ function renderVocabPanel(){
   updatePrintArea();
 }
 
+function renderDateFilters(){
+  var box = $('dateFilters');
+  if(!box) return;
+  var opts = dateOptions();
+  if(!opts.length){ box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  var defs = [{ date:'all', label:'📅 전체' }].concat(opts.map(function(o){ return { date:o.date, label:o.label }; }));
+  box.innerHTML = defs.map(function(d){
+    var on = state.dateFilter === d.date;
+    return '<button class="date-filter' + (on ? ' active' : '') + '" data-action="date-filter" data-date="' + escAttr(d.date) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(d.label) + '</button>';
+  }).join('');
+}
+
+function setDateFilter(d){
+  var valid = dateOptions().some(function(o){ return o.date === d; });
+  state.dateFilter = (d === 'all' || valid) ? d : 'all';
+  renderVocabPanel();
+  renderStoryPanel();
+  if(state.sheets.pdf) renderPdfSheet();
+}
+
 function renderHero(){
-  var words = state.content.words || [];
-  var session = latestSession() || {};
-  var kicker = (session.session ? session.session + '회차 · ' : '') + (session.date || '');
-  $('heroKicker').textContent = kicker.replace(/^ · /,'');
-  $('heroTitle').textContent = session.title || '오늘의 영어 단어장';
+  var words = dateFilteredWords();
+  var opts = dateOptions();
+  var session = selectedSession() || {};
+  var kicker = '', title = '';
+  if(state.dateFilter === 'all'){
+    if(opts.length <= 1){
+      kicker = ((session.session ? session.session + '회차 · ' : '') + (session.date || '')).replace(/^ · /, '');
+      if(kicker) kicker += ' · 전체';
+      title = session.title || '전체 누적 단어장';
+    } else {
+      kicker = '전체 누적 · ' + opts.length + '개 회차';
+      title = '전체 누적 단어장';
+    }
+  } else {
+    kicker = ((session.session ? session.session + '회차 · ' : '') + (session.date || state.dateFilter)).replace(/^ · /, '');
+    title = session.title || '오늘의 영어 단어장';
+  }
+  $('heroKicker').textContent = kicker;
+  $('heroTitle').textContent = title;
   $('statWords').textContent = words.length;
   var repeated = words.filter(isRepeated);
   $('statRepeated').textContent = repeated.length;
-  var mc = masteredCount();
+  var mc = masteredCount(words);
   $('statMastered').textContent = mc;
   $('heroStars').innerHTML = repeated.slice().sort(function(a,b){ return (b.count||1) - (a.count||1); })
     .map(function(w){ return '<span class="star-badge">⭐ ' + esc(w.word) + ' ×' + (w.count || 1) + '</span>'; }).join('');
@@ -1407,19 +1537,26 @@ function renderHero(){
 }
 
 function updateVocabPlayer(){
-  var session = latestSession();
+  var session = playerSession();
   var card = $('vocabPlayerCard');
   var audio = $('vocabAudio');
   var url = session && session.vocabAudio ? resolveUrl(session.vocabAudio) : '';
   if(!url){ card.hidden = true; return; }
   card.hidden = false;
+  var titleBase = session.vocabAudioTitle || '전체 3번 듣기';
+  $('vocabPlayerTitle').textContent = state.dateFilter === 'all' ? titleBase
+    : titleBase + ' · ' + mmdd(state.dateFilter) + (session.session ? ' (' + session.session + '회차)' : '');
+  var save = $('vocabSave');
+  if(save){
+    save.href = url;
+    save.setAttribute('download', audioSaveName('vocab', session.date, url));
+  }
   if(audio.dataset.src !== url){
     audio.dataset.src = url;
     audio.dataset.rate = '1';
     try { audio.pause(); } catch(e){}
     audio.src = url;
     try { audio.load(); } catch(e){}
-    $('vocabPlayerTitle').textContent = session.vocabAudioTitle || '전체 3번 듣기';
     $('vocabDur').textContent = session.vocabDurationText || '0:00';
     $('vocabCur').textContent = '0:00';
     var seek = $('vocabSeek'); seek.value = 0; setSeekFill(seek, 0);
@@ -1435,7 +1572,7 @@ function setSeekFill(seek, value){
 }
 
 function renderFilters(){
-  var words = state.content.words || [];
+  var words = dateFilteredWords();
   var counts = {
     all: words.length,
     repeated: words.filter(isRepeated).length,
@@ -1455,6 +1592,8 @@ function wordCardHTML(w){
   var rep = Number(w.count) || 1;
   var star = rep > 1 ? '<span class="wc-star">⭐ ×' + rep + '</span>' : '';
   var proper = w.type === 'proper' ? '<span class="wc-tag">고유명사</span>' : '';
+  var wDates = wordDateList(w);
+  var dateBadge = wDates.length ? '<span class="wc-date" aria-label="날짜">' + esc(wDates.map(mmdd).join(' · ')) + '</span>' : '';
   var pron = w.pronunciation_kr ? '<span class="wc-pron">' + esc(w.pronunciation_kr) + '</span>' : '';
   var bookPron = w.book_pronunciation ? '<span class="wc-bookpron">' + esc(w.book_pronunciation) + '</span>' : '';
   var hasExample = !!(w.example_en || w.example_kr || w.note);
@@ -1469,7 +1608,7 @@ function wordCardHTML(w){
   return '<article class="word-card' + (m ? ' is-mastered' : '') + '" data-word="' + escAttr(w.word) + '" data-key="' + escAttr(key) + '">'
     + '<div class="wc-main">'
     +   '<div class="wc-text">'
-    +     '<div class="wc-top"><h3 class="wc-word">' + esc(w.word) + '</h3>' + star + '</div>'
+    +     '<div class="wc-top"><h3 class="wc-word">' + esc(w.word) + '</h3>' + dateBadge + star + '</div>'
     +     (pron || proper || bookPron ? '<div class="wc-subline">' + pron + proper + bookPron + '</div>' : '')
     +     '<p class="wc-meaning">' + esc(w.meaning_kr || '') + '</p>'
     +   '</div>'
@@ -1628,12 +1767,21 @@ function parseScript(raw, words){
   return out;
 }
 
+function audioSaveName(kind, date, url){
+  var p = PROFILES[state.profile] || { name:'' };
+  var m = /\.([a-z0-9]+)(?:[?#]|$)/i.exec(String(url || ''));
+  var ext = m ? m[1].toLowerCase() : 'mp3';
+  return '후아유잉글리시_' + p.name + (date ? '_' + date : '') + '_' + (kind === 'story' ? '단어동화' : '3번듣기') + '.' + ext;
+}
 function storyPlayerHTML(s){
   var id = escAttr(s.id);
   return '<div class="player story-player" data-player-story="' + id + '">'
     + '<div class="player-head">'
     +   '<div class="player-title"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span>🎧 단어 동화 듣기</span></div>'
-    +   '<button class="speed-btn" data-action="speed-story" data-story="' + id + '" aria-label="재생 속도">1.0x</button>'
+    +   '<div class="player-tools">'
+    +     (s.audio ? '<a class="player-save story-save" href="' + escAttr(resolveUrl(s.audio)) + '" download="' + escAttr(audioSaveName('story', s.date, s.audio)) + '" aria-label="단어 동화 오디오 저장">⤓ 저장</a>' : '')
+    +     '<button class="speed-btn" data-action="speed-story" data-story="' + id + '" aria-label="재생 속도">1.0x</button>'
+    +   '</div>'
     + '</div>'
     + '<div class="player-body">'
     +   '<button class="play-btn" data-action="play-story" data-story="' + id + '" aria-label="' + escAttr(s.title || '단어 동화') + ' 재생">'
@@ -1681,10 +1829,26 @@ function renderStoryPanel(){
   if(!state.profile) return;
   var p = PROFILES[state.profile];
   var list = $('storyList'), empty = $('storyEmpty');
-  var stories = (state.content.stories || []).slice().sort(function(a,b){ return String(b.date || '').localeCompare(String(a.date || '')); });
+  var sub = $('storySub');
+  var allStories = (state.content.stories || []).slice().sort(function(a,b){ return String(b.date || '').localeCompare(String(a.date || '')); });
+  var stories = state.dateFilter === 'all' ? allStories
+    : allStories.filter(function(s){ return String(s.date || '') === state.dateFilter; });
+  if(sub){
+    if(state.dateFilter === 'all'){
+      sub.textContent = '단어가 들어간 따뜻한 영어 동화를 들어 보세요';
+    } else {
+      var ss = sessionByDate(state.dateFilter);
+      sub.textContent = mmdd(state.dateFilter) + (ss && ss.session ? ' (' + ss.session + '회차)' : '') + ' · 선택한 날짜의 영어 동화';
+    }
+  }
   if(!stories.length){
     list.hidden = true; list.innerHTML = '';
-    empty.hidden = false; empty.innerHTML = emptyHTML('story', p);
+    empty.hidden = false;
+    if(allStories.length && state.dateFilter !== 'all'){
+      empty.innerHTML = '<div class="list-empty">이 날짜에는 단어 동화가 없어요.<br>단어장에서 📅 전체를 고르면 모든 동화를 볼 수 있어요.</div>';
+    } else {
+      empty.innerHTML = emptyHTML('story', p);
+    }
     return;
   }
   empty.hidden = true; empty.innerHTML = '';
@@ -2241,21 +2405,42 @@ function renderUsageSheet(){
     + '</div>'
     + '<p class="usage-hint">Hoo · CU · Lia 누구나 자유롭게 구경하고 들을 수 있어요.<br>암기 체크(mastered) · 퀴즈 저장만 가족 4자리 비번이 필요해요.</p>';
 }
+function studentLabel(p){
+  return (p ? p.name : '') + ' (' + (p ? p.nick : '') + ' · ' + (p ? p.grade : '') + ')';
+}
+function pdfDateLabel(){
+  return state.dateFilter === 'all' ? '전체' : state.dateFilter;
+}
+function pdfDocTitle(p){
+  return '후아유잉글리시_' + (p ? p.name : '') + '_' + pdfDateLabel();
+}
 function pdfFileName(p, session){
-  return '후아유잉글리시_' + p.name + (session && session.date ? '_' + session.date : '') + '.pdf';
+  return '후아유잉글리시_' + p.name + '_' + ((session && session.date) ? session.date : pdfDateLabel()) + '.pdf';
+}
+function pdfSessionForView(){
+  if(state.dateFilter !== 'all') return sessionByDate(state.dateFilter);
+  var ss = sessionList().filter(function(s){ return s.pdf; });
+  return ss.length ? ss[ss.length-1] : latestSession();
+}
+function storiesForView(){
+  var all = (state.content.stories || []).slice().sort(function(a,b){ return String(b.date || '').localeCompare(String(a.date || '')); });
+  if(state.dateFilter === 'all') return all;
+  return all.filter(function(s){ return String(s.date || '') === state.dateFilter; });
 }
 function renderPdfSheet(){
   var p = PROFILES[state.profile]; if(!p) return;
-  var words = (state.content.words || []).length;
-  var storyCount = (state.content.stories || []).length;
-  var session = latestSession();
+  var words = dateFilteredWords();
+  var storyCount = storiesForView().length;
+  var session = pdfSessionForView();
   var pdfUrl = session && session.pdf ? resolveUrl(session.pdf) : '';
+  var scope = state.dateFilter === 'all' ? '전체 누적' : printDateText();
   var html = '';
-  if(!words){
+  if(!words.length){
     html = '<div class="pdf-empty">아직 저장할 단어가 없어요.<br>사진이 올라오면 <b>단어 장표 · 동화 본문 · 빈칸 테스트지</b>를<br>PDF로 만들 수 있어요.</div>'
       + '<button class="btn-ghost" data-action="close-pdf">닫기</button>';
   } else {
-    html = '<p class="pdf-desc">' + esc(p.name) + '의 <b>① 단어 정리 장표</b>' + (storyCount ? ' · <b>② 오늘의 영어 동화</b>' : '') + ' · <b>③ 빈칸 암기 테스트지</b>를 깔끔한 A4로 만들어요.</p>'
+    html = '<p class="pdf-desc">' + esc(studentLabel(p)) + ' · <b>' + esc(scope) + '</b>의 <b>① 단어 정리 장표</b>' + (storyCount ? ' · <b>② 오늘의 영어 동화</b>' : '') + ' · <b>③ 빈칸 암기 테스트지</b>를 깔끔한 A4로 만들어요.</p>'
+      + '<p class="pdf-name-hint">📎 저장 파일 이름: <b id="pdfFileNameHint">' + esc(pdfDocTitle(p)) + '</b></p>'
       + '<button class="btn-primary" id="pdfPrintBtn" data-action="print-pdf">🖨️ 인쇄 · PDF로 저장</button>'
       + (pdfUrl ? '<a class="btn-ghost pdf-download" id="pdfDownloadLink" href="' + escAttr(pdfUrl) + '" download="' + escAttr(pdfFileName(p, session)) + '" target="_blank" rel="noopener">⤓ 저장된 PDF 바로 받기' + (session.pdfLabel ? ' · ' + esc(session.pdfLabel) : '') + '</a>' : '')
       + '<p class="pdf-hint">아이폰·아이패드: 인쇄 화면에서 두 손가락으로 벌리면 <b>PDF로 저장</b> → 카톡·텔레그램·메일로 바로 보내요.</p>';
@@ -2263,9 +2448,25 @@ function renderPdfSheet(){
   $('pdfSheetBody').innerHTML = html;
 }
 function doPrint(){
+  var p = PROFILES[state.profile];
   closeAllSheets();
   updatePrintArea();
-  setTimeout(function(){ try { window.print(); } catch(e){} }, 60);
+  var nextTitle = pdfDocTitle(p);
+  var prevTitle = BASE_TITLE;
+  var restored = false;
+  function restore(){
+    if(restored) return;
+    restored = true;
+    document.title = prevTitle;
+    window.removeEventListener('afterprint', restore);
+  }
+  window.addEventListener('afterprint', restore);
+  setTimeout(function(){
+    document.title = nextTitle;
+    try { window.print(); } catch(e){ restore(); return; }
+    // afterprint를 보내지 않는 모바일 웹뷰용 안전 복구
+    setTimeout(restore, 1500);
+  }, 60);
 }
 
 /* =========================================================
@@ -2294,22 +2495,44 @@ function prWordRow(w, n){
     + '<td class="c-ex">' + esc(ex) + '</td>'
     + '</tr>';
 }
+function printDateText(){
+  if(state.dateFilter === 'all'){
+    var opts = dateOptions();
+    if(!opts.length) return '전체';
+    var first = opts[0].date, last = opts[opts.length-1].date;
+    return '전체 누적 (' + (first === last ? first : first + ' ~ ' + last) + ')';
+  }
+  var s = sessionByDate(state.dateFilter);
+  return state.dateFilter + (s && s.session ? ' (' + s.session + '회차)' : '');
+}
+function prStudentBar(p){
+  return '<div class="pr-student"><span class="pr-student-name">' + esc(studentLabel(p)) + '</span>'
+    + '<span class="pr-student-date">📅 ' + esc(printDateText()) + '</span></div>';
+}
 function buildPrintHTML(){
   var p = PROFILES[state.profile];
-  var words = state.content.words || [];
+  var words = dateFilteredWords();
   if(!p || !words.length) return '';
-  var session = latestSession() || {};
-  var sessLabel = ((session.session ? session.session + '회차' : '') + (session.date ? ' · ' + session.date : '')).replace(/^ · /, '');
+  var opts = dateOptions();
+  var session = selectedSession() || {};
+  var sessLabel = '';
+  if(state.dateFilter === 'all' && opts.length > 1){
+    sessLabel = '전체 누적 · ' + opts.length + '개 회차';
+  } else {
+    sessLabel = ((session.session ? session.session + '회차' : '') + (session.date ? ' · ' + session.date : '')).replace(/^ · /, '');
+  }
+  var titleLine = (state.dateFilter === 'all' && opts.length > 1) ? '' : (session.title || '');
   var repeated = words.filter(isRepeated).slice().sort(function(a,b){ return (b.count||1) - (a.count||1); });
   var core = words.filter(function(w){ return w.type !== 'proper'; });
   var proper = words.filter(function(w){ return w.type === 'proper'; });
-  var stories = state.content.stories || [];
+  var stories = storiesForView();
   var html = '';
 
   // ① 단어 정리 장표
   html += '<section class="pr-page pr-words" id="prWords">'
+    + prStudentBar(p)
     + '<header class="pr-head"><div><h1>📚 영어 동그라미 단어장</h1>'
-    + '<p class="pr-sub">' + esc(p.name) + ' (' + esc(p.grade) + ')' + (sessLabel ? ' · ' + esc(sessLabel) : '') + (session.title ? ' · ' + esc(session.title) : '') + '</p></div>'
+    + '<p class="pr-sub">' + esc([sessLabel, titleLine].filter(Boolean).join(' · ')) + '</p></div>'
     + '<div class="pr-sum"><b>' + words.length + '</b> 단어</div></header>'
     + (repeated.length ? '<div class="pr-badges">' + repeated.map(function(w){ return '<span>⭐ ' + esc(w.word) + ' ×' + (w.count || 1) + '</span>'; }).join('') + '</div>' : '')
     + '<table class="pr-table"><thead><tr><th class="c-num">#</th><th class="c-word">영어 단어</th><th class="c-pron">발음 힌트</th><th class="c-mean">뜻</th><th class="c-ex">책 속 문장 / 예문</th></tr></thead><tbody>'
@@ -2321,7 +2544,7 @@ function buildPrintHTML(){
 
   // ② 오늘의 영어 동화
   if(stories.length){
-    html += '<section class="pr-page pr-story" id="prStory"><h1 class="pr-h1">📖 오늘의 영어 동화</h1>';
+    html += '<section class="pr-page pr-story" id="prStory">' + prStudentBar(p) + '<h1 class="pr-h1">📖 오늘의 영어 동화</h1>';
     stories.forEach(function(s){
       var paras = parseScript(s.script, words);
       html += '<div class="pr-story-block"><h2>' + esc(s.title || '단어 동화') + '</h2>'
@@ -2335,8 +2558,10 @@ function buildPrintHTML(){
   }
 
   // ③ 빈칸 암기 테스트지
-  html += '<section class="pr-page pr-test" id="prTest"><h1 class="pr-h1">✏️ 빈칸 암기 테스트지</h1>'
-    + '<p class="pr-meta">이름: ______________________　 날짜: ____________　 점수: ________ / ' + words.length + '</p>'
+  html += '<section class="pr-page pr-test" id="prTest">'
+    + prStudentBar(p)
+    + '<h1 class="pr-h1">✏️ 빈칸 암기 테스트지</h1>'
+    + '<p class="pr-meta">점수: ________ / ' + words.length + '</p>'
     + '<h3 class="pr-h3">A. 뜻 쓰기</h3>'
     + '<table class="pr-table pr-test-table"><thead><tr><th class="c-num">#</th><th class="c-word">영어 단어</th><th class="c-pron">발음 힌트</th><th class="c-mean">뜻 (써 보세요)</th></tr></thead><tbody>'
     + words.map(function(w, i){
@@ -2382,6 +2607,7 @@ function onClick(e){
     }
     case 'tab': switchTab(t.getAttribute('data-tab')); break;
     case 'filter': setFilter(t.getAttribute('data-filter')); break;
+    case 'date-filter': setDateFilter(t.getAttribute('data-date')); break;
     case 'listen': speakWordFromButton(t, t.getAttribute('data-word'), 3, 0.72); break;
     case 'listen-word': speakWordFromButton(t, t.getAttribute('data-word'), 3, 0.72); break;
     case 'mastered': {
@@ -2525,10 +2751,11 @@ window.__kidsEnglish = {
       };
     }
     return {
-      profile: state.profile, tab: state.tab, filter: state.filter,
+      profile: state.profile, tab: state.tab, filter: state.filter, dateFilter: state.dateFilter,
+      dates: dateOptions().map(function(o){ return { date:o.date, label:o.label }; }),
       lastProfile: storageGet(STORE.profile),
       wordsCount: (state.content.words || []).length,
-      words: (state.content.words || []).map(function(w){ return { word:w.word, count:w.count, type:w.type, meaning:w.meaning_kr }; }),
+      words: (state.content.words || []).map(function(w){ return { word:w.word, count:w.count, type:w.type, meaning:w.meaning_kr, dates: wordDateList(w) }; }),
       stories: (state.content.stories || []).map(function(s){ return { id:s.id, title:s.title, date:s.date, audio:s.audio, durationText:s.durationText }; }),
       mastered: state.progress ? Object.keys(state.progress.mastered || {}).filter(function(k){ return state.progress.mastered[k]; }) : [],
       quizProgress: state.progress ? state.progress.quiz : null,
