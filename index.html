@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F2">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="후아유 잉글리시">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="후(Hoo) · 아(Lia) · 유(CU) 우리 가족 영어 단어장 · 영어 동그라미 단어장과 단어 동화 오디오">
+<title>후아유 잉글리시 · 후(Hoo) · 아(Lia) · 유(CU) 우리 가족 영어 단어장</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+@font-face{
+  font-family:'Pretendard Variable';
+  src:url('fonts/PretendardVariable.woff2') format('woff2-variations');
+  font-weight:45 920; font-style:normal; font-display:swap;
+}
+:root{
+  /* Disney storybook 60-30-10: 60% warm cream #FAF8F2 · 30% royal midnight blue #19234D/#26346B · 10% magic gold #D4A017/#F59E0B */
+  --bg:#FAF8F2; --surface:#FFFFFF;
+  --navy:#19234D; --navy-2:#26346B; --muted:#6F6A62; --dim:#9C9588;
+  --line:#E8E1D2; --line-soft:#F2ECDF;
+  --gold:#D4A017; --gold-bright:#F0BE36; --gold-deep:#A87C12; --gold-dark:#8A6310; --gold-soft:#FBF3DC; --gold-line:#EAD18E;
+  --emerald:#D4A017; --emerald-deep:#A87C12; --emerald-dark:#8A6310;
+  --emerald-soft:#FBF3DC; --emerald-line:#EAD18E;
+  --danger:#C0392B; --danger-soft:#FBEDEA; --danger-line:#F2C4BD;
+  --amber:#A16207; --amber-soft:#FEF3C7;
+  --r-xl:24px; --r-lg:18px; --r-md:14px; --r-sm:11px;
+  --shadow:0 6px 18px rgba(25,35,77,.06);
+  --font-en: ui-rounded,'SF Pro Rounded','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  background:#EAE3D5;
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  color:var(--navy); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  font-variation-settings:'wght' 500;
+  min-height:100vh; min-height:100dvh;
+}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;margin:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+svg{display:block}
+#app{
+  position:relative; width:100%; max-width:520px; margin:0 auto;
+  min-height:100vh; min-height:100dvh; overflow-x:hidden;
+  background:var(--bg);
+}
+@media(min-width:600px){
+  #app{box-shadow:0 0 0 1px #DDD4C2,0 24px 70px rgba(25,35,77,.12)}
+}
+/* ---------- pick screen ---------- */
+.pick-screen{
+  min-height:100vh; min-height:100dvh;
+  padding:calc(30px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column;
+  background:radial-gradient(110% 42% at 50% -4%,rgba(212,160,23,.16) 0%,rgba(212,160,23,0) 70%),var(--bg);
+}
+.pick-head{display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:8px}
+.pick-logo{width:78px; height:78px; border-radius:22px; box-shadow:0 14px 30px rgba(25,35,77,.28)}
+.pick-title{display:inline-flex; align-items:center; gap:6px; font-size:27px; font-weight:800; letter-spacing:-.04em; margin-top:14px; color:var(--navy)}
+.pick-sub-strong{font-size:12px; font-weight:800; color:var(--gold-dark); margin-top:5px; letter-spacing:-.01em}
+.pick-title .tw{font-size:19px; color:var(--gold)}
+.pick-title .tw.small{font-size:11px; color:var(--gold-deep)}
+.pick-sub{font-size:13px; font-weight:600; color:var(--muted); margin-top:6px}
+.pick-list{margin-top:28px; display:flex; flex-direction:column; gap:12px}
+.pick-card{
+  display:flex; align-items:center; gap:13px; width:100%; text-align:left;
+  background:#fff; border:1px solid var(--line); border-radius:22px;
+  padding:15px 14px 15px 15px; box-shadow:var(--shadow);
+  transition:transform .12s ease,border-color .12s ease;
+}
+.pick-card:active{transform:scale(.985); border-color:#CBD5E1}
+.avatar{
+  width:52px; height:52px; border-radius:18px; flex:none;
+  background:linear-gradient(155deg,#19234D,#26346B); color:#F6D77A;
+  font-family:var(--font-en); font-weight:800; font-size:22px;
+  display:grid; place-items:center;
+}
+.pick-info{min-width:0; flex:1; display:flex; flex-direction:column; gap:5px}
+.pick-name{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:18px; font-weight:800; letter-spacing:-.02em; color:var(--navy)}
+.pick-grade{font-size:10.5px; font-weight:800; color:var(--navy-2); background:#F1F5F9; padding:3px 8px; border-radius:999px; letter-spacing:-.01em}
+.pick-grade.mid{background:var(--emerald-soft); color:var(--emerald-dark); border:1px solid var(--emerald-line)}
+.pick-mid{font-size:10px; font-weight:800; color:var(--navy); background:linear-gradient(160deg,var(--gold-bright),var(--gold)); padding:3px 8px; border-radius:999px}
+.pick-theme{display:flex; align-items:center; gap:5px; flex-wrap:wrap; font-size:12.5px; font-weight:600; color:var(--muted); min-width:0}
+.theme-badge{display:inline-flex; align-items:center; gap:3px; font-size:11px; font-weight:700; color:var(--emerald-dark); background:var(--emerald-soft); border:1px solid var(--emerald-line); padding:2px 8px; border-radius:999px; white-space:nowrap}
+.pick-count{font-size:11px; font-weight:800; color:var(--emerald-dark); background:var(--emerald-soft); padding:4px 8px; border-radius:999px; white-space:nowrap; font-variant-numeric:tabular-nums}
+.chev{color:var(--dim); flex:none; display:grid; place-items:center; width:20px; height:20px}
+.pick-foot{margin-top:auto; padding-top:26px; text-align:center; font-size:11.5px; font-weight:600; color:var(--dim); line-height:1.5}
+/* ---------- top bar ---------- */
+#main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.topbar{
+  position:sticky; top:0; z-index:40;
+  padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background:rgba(250,248,242,.95); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(232,225,210,.75);
+}
+.brand-row{display:flex; flex-direction:column; align-items:center; text-align:center; gap:1px; padding-bottom:6px}
+.app-title{display:inline-flex; align-items:center; gap:5px; font-size:17px; font-weight:800; letter-spacing:-.045em; color:var(--navy); line-height:1.2}
+.app-title .tw{font-size:13px; line-height:1}
+.app-title .tw.small{font-size:9px; color:var(--gold-deep)}
+.app-sub{font-size:9.8px; font-weight:700; color:var(--muted); letter-spacing:-.01em; white-space:nowrap}
+.bar-row{display:flex; align-items:center; justify-content:space-between; gap:6px}
+.profile-chip{
+  display:inline-flex; align-items:center; gap:8px; min-width:0; flex:0 1 auto;
+  background:#fff; border:1px solid var(--line); border-radius:999px;
+  padding:4px 9px 4px 4px; box-shadow:0 2px 8px rgba(25,35,77,.06);
+}
+.profile-chip:active{transform:scale(.98)}
+.chip-avatar{
+  width:30px; height:30px; border-radius:50%; flex:none;
+  background:linear-gradient(155deg,#19234D,#26346B); color:#F6D77A;
+  font-family:var(--font-en); font-size:13px; font-weight:800; display:grid; place-items:center;
+}
+.chip-text{display:inline-flex; align-items:center; gap:5px; min-width:0; white-space:nowrap}
+.chip-name{font-size:14px; font-weight:800; letter-spacing:-.02em; color:var(--navy)}
+.chip-grade{font-size:10px; font-weight:700; color:var(--muted)}
+.chip-mid{font-size:9px; font-weight:800; color:var(--emerald-dark); background:var(--emerald-soft); padding:2px 5px; border-radius:999px}
+.chip-chev{color:var(--dim); display:grid; place-items:center; flex:none}
+.top-actions{display:flex; align-items:center; gap:4px; flex:none}
+.tool-btn{
+  display:inline-flex; align-items:center; gap:3px; height:32px; padding:0 8px;
+  border-radius:999px; background:#fff; border:1px solid var(--line);
+  font-size:10.5px; font-weight:800; color:var(--navy-2); white-space:nowrap;
+  box-shadow:0 2px 8px rgba(25,35,77,.06);
+}
+.tool-btn:active{transform:scale(.96); background:#FAF6EC}
+.tool-btn .emj{font-size:12px; line-height:1}
+.cloud-pill{
+  position:relative; width:32px; height:32px; border-radius:50%;
+  background:#fff; border:1px solid var(--line); display:grid; place-items:center;
+  color:var(--muted); box-shadow:0 2px 8px rgba(25,35,77,.06); flex:none;
+}
+.cloud-pill .cloud-dot{position:absolute; right:4px; top:4px; width:7px; height:7px; border-radius:50%; background:var(--dim); border:1.5px solid #fff}
+.cloud-pill[data-status="synced"]{color:var(--emerald-deep); border-color:var(--emerald-line); background:var(--emerald-soft)}
+.cloud-pill[data-status="synced"] .cloud-dot{background:var(--emerald)}
+.cloud-pill[data-status="saving"] .cloud-dot{background:var(--emerald); animation:pulse 1s infinite}
+.cloud-pill[data-status="offline"]{color:var(--amber); border-color:#FDE68A; background:var(--amber-soft)}
+.cloud-pill[data-status="offline"] .cloud-dot{background:#F59E0B}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.mode-badge{
+  display:flex; align-items:center; justify-content:center; gap:4px; width:calc(100% - 32px);
+  margin:8px auto 2px; padding:7px 10px; border-radius:12px;
+  background:#F4EFE3; border:1px solid var(--line);
+  font-size:10.5px; font-weight:700; color:var(--muted); line-height:1.4; text-align:center;
+}
+.mode-badge:active{background:#EAE2D1}
+/* ---------- tab panels ---------- */
+.tab-panel{padding:6px 16px 0}
+.page-head{padding:6px 2px 12px}
+.page-title{font-size:20px; font-weight:800; letter-spacing:-.03em; color:var(--navy)}
+.page-sub{font-size:12px; font-weight:600; color:var(--muted); margin-top:4px}
+.section-head{display:flex; align-items:baseline; gap:7px; margin:20px 2px 8px}
+.section-title{font-size:15px; font-weight:800; letter-spacing:-.02em; color:var(--navy)}
+.section-count{font-size:11px; font-weight:700; color:var(--dim); font-variant-numeric:tabular-nums}
+/* ---------- hero ---------- */
+.hero{
+  position:relative; overflow:hidden; color:#FFFDF6;
+  background:radial-gradient(120% 90% at 88% -10%,rgba(212,160,23,.30) 0%,rgba(212,160,23,0) 55%),linear-gradient(150deg,#19234D 0%,#1F2B5C 55%,#26346B 100%);
+  border-radius:26px; padding:17px 17px 16px;
+  box-shadow:0 14px 30px rgba(25,35,77,.22), inset 0 0 0 1px rgba(234,209,142,.22);
+}
+.hero:after{
+  content:'✨'; position:absolute; right:14px; top:12px; font-size:15px; opacity:.85; pointer-events:none;
+  filter:drop-shadow(0 0 6px rgba(240,190,54,.8));
+}
+.hero-top{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:10.5px; font-weight:700; color:#BFC8E2; padding-right:20px}
+.hero-brand{display:inline-flex; align-items:center; gap:4px; color:#fff; font-size:11.5px; font-weight:800}
+.hero-title{font-size:20px; line-height:1.32; font-weight:800; letter-spacing:-.03em; margin-top:9px; position:relative}
+.hero-stats{display:flex; margin-top:13px; background:rgba(255,255,255,.07); border:1px solid rgba(234,209,142,.20); border-radius:16px; padding:9px 0}
+.stat{flex:1; text-align:center; min-width:0}
+.stat + .stat{border-left:1px solid rgba(255,255,255,.08)}
+.stat b{display:block; font-size:20px; font-weight:800; line-height:1.15; font-variant-numeric:tabular-nums}
+.stat span{font-size:10px; font-weight:600; color:#BFC8E2}
+.hero-stars{display:flex; flex-wrap:wrap; gap:5px; margin-top:10px}
+.star-badge{display:inline-flex; align-items:center; gap:3px; font-size:11px; font-weight:700; color:#FBE7AE; background:rgba(212,160,23,.22); border:1px solid rgba(234,209,142,.45); padding:4px 9px; border-radius:999px; white-space:nowrap}
+.hero-bar{margin-top:11px; height:5px; border-radius:99px; background:rgba(255,255,255,.11); overflow:hidden}
+.hero-bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--gold),var(--gold-bright)); width:0; transition:width .35s ease}
+/* ---------- player ---------- */
+.player{background:#fff; border:1px solid var(--line); border-radius:20px; padding:13px 14px 12px; box-shadow:var(--shadow); margin-top:12px}
+.player-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
+.player-title{display:flex; align-items:center; gap:6px; min-width:0; font-size:13px; font-weight:800; letter-spacing:-.02em; color:var(--navy)}
+.player-title span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.eq{display:inline-flex; align-items:flex-end; gap:2px; height:12px; width:14px; flex:none}
+.eq i{display:block; width:3px; border-radius:2px; background:var(--emerald); height:4px; opacity:.35}
+.player.is-playing .eq i{opacity:1; animation:eq .8s ease-in-out infinite}
+.player.is-playing .eq i:nth-child(2){animation-delay:.15s}
+.player.is-playing .eq i:nth-child(3){animation-delay:.3s}
+@keyframes eq{0%,100%{height:4px}50%{height:12px}}
+.speed-btn{border:1px solid var(--line); background:#FAF6EC; border-radius:999px; padding:5px 10px; min-width:50px; text-align:center; font-size:11px; font-weight:800; color:var(--navy-2); font-variant-numeric:tabular-nums; flex:none}
+.speed-btn.on{background:var(--emerald-soft); border-color:var(--emerald-line); color:var(--emerald-dark)}
+.player-body{display:flex; align-items:center; gap:11px}
+.play-btn{width:46px; height:46px; border-radius:50%; background:linear-gradient(160deg,var(--gold-bright),var(--gold)); color:var(--navy); display:grid; place-items:center; flex:none; box-shadow:0 8px 16px rgba(212,160,23,.34)}
+.play-btn:active{transform:scale(.95)}
+.play-btn .ic-pause{display:none}
+.play-btn.playing .ic-play{display:none}
+.play-btn.playing .ic-pause{display:block}
+.player-col{flex:1; min-width:0}
+.seek{-webkit-appearance:none; appearance:none; width:100%; height:22px; background:transparent; margin:0; display:block; touch-action:pan-y; cursor:pointer}
+.seek::-webkit-slider-runnable-track{height:5px; border-radius:99px; background:linear-gradient(to right,var(--emerald) 0%,var(--emerald) var(--p,0%),var(--line) var(--p,0%),var(--line) 100%)}
+.seek::-webkit-slider-thumb{-webkit-appearance:none; width:15px; height:15px; border-radius:50%; background:#fff; border:3px solid var(--emerald); margin-top:-5px; box-shadow:0 1px 4px rgba(15,23,42,.22)}
+.seek::-moz-range-track{height:5px; border-radius:99px; background:var(--line)}
+.seek::-moz-range-progress{height:5px; border-radius:99px; background:var(--emerald)}
+.seek::-moz-range-thumb{width:11px; height:11px; border-radius:50%; background:#fff; border:3px solid var(--emerald)}
+.times{display:flex; justify-content:space-between; font-size:10px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; margin-top:-1px}
+/* ---------- filters + word cards ---------- */
+.filters{display:flex; gap:6px; padding:0 0 11px; overflow-x:auto; scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filter{display:inline-flex; align-items:center; gap:4px; padding:8px 12px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--navy-2); font-size:12px; font-weight:700; white-space:nowrap; flex:none}
+.filter .cnt{font-size:10.5px; opacity:.6; font-variant-numeric:tabular-nums}
+.filter.active{background:var(--navy); border-color:var(--navy); color:#FFFDF6}
+.filter.active .cnt{opacity:.8}
+.word-list{display:flex; flex-direction:column; gap:9px}
+.list-empty{padding:30px 10px; text-align:center; font-size:13px; font-weight:600; color:var(--dim)}
+.word-card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:13px 13px 11px 14px; box-shadow:var(--shadow); transition:border-color .15s ease,background .15s ease}
+.word-card.is-mastered{border-color:var(--gold-line); background:linear-gradient(180deg,#FFFBF0 0%,#fff 70%)}
+.wc-main{display:flex; align-items:flex-start; gap:10px}
+.wc-text{flex:1; min-width:0}
+.wc-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.wc-word{font-family:var(--font-en); font-size:21px; font-weight:800; letter-spacing:-.025em; color:var(--navy); line-height:1.2; overflow-wrap:anywhere}
+.wc-star{display:inline-flex; align-items:center; gap:2px; font-size:10.5px; font-weight:800; color:var(--emerald-dark); background:var(--emerald-soft); border:1px solid var(--emerald-line); padding:2px 7px; border-radius:999px; white-space:nowrap}
+.wc-subline{display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:3px}
+.wc-pron{font-size:12px; font-weight:700; color:var(--muted)}
+.wc-bookpron{font-size:10.5px; font-weight:600; color:var(--dim)}
+.wc-tag{font-size:9.5px; font-weight:800; color:var(--navy-2); background:#F1F5F9; padding:1.5px 6px; border-radius:999px}
+.wc-meaning{font-size:13.5px; font-weight:700; color:var(--navy-2); line-height:1.45; margin-top:5px; overflow-wrap:anywhere}
+.wc-actions{display:flex; flex-direction:column; gap:6px; flex:none}
+.icon-btn{width:38px; height:38px; border-radius:50%; display:grid; place-items:center; flex:none; border:1.5px solid var(--line); background:#fff; color:var(--dim); transition:transform .1s ease,background .15s ease,color .15s ease,border-color .15s ease}
+.icon-btn:active{transform:scale(.93)}
+.icon-btn.listen{background:var(--emerald-soft); border-color:var(--emerald-line); color:var(--emerald-deep)}
+.icon-btn.listen.speaking{background:var(--emerald); border-color:var(--emerald); color:var(--navy)}
+.icon-btn.mastered[aria-pressed="true"]{background:linear-gradient(160deg,var(--gold-bright),var(--gold)); border-color:var(--emerald-line); color:var(--navy)}
+.wc-more{display:inline-flex; align-items:center; gap:3px; margin-top:7px; padding:4px 2px; font-size:11px; font-weight:700; color:var(--dim)}
+.wc-more svg{transition:transform .18s ease}
+.wc-more[aria-expanded="true"]{color:var(--emerald-dark)}
+.wc-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.wc-example{margin-top:6px; padding:10px 12px; border-radius:12px; background:#FAF7EF; border:1px solid var(--line-soft)}
+.ex-en{font-family:var(--font-en); font-size:13px; font-weight:700; color:var(--navy); line-height:1.5; overflow-wrap:anywhere}
+.ex-kr{font-size:12px; font-weight:600; color:var(--muted); line-height:1.5; margin-top:3px}
+.ex-note{font-size:11px; font-weight:600; color:var(--muted); line-height:1.45; margin-top:5px}
+/* ---------- story ---------- */
+.story-list{display:flex; flex-direction:column; gap:12px}
+.story-card{background:#fff; border:1px solid var(--line); border-radius:26px; padding:15px 14px 14px; box-shadow:var(--shadow), inset 0 0 0 1px rgba(234,209,142,.25)}
+.story-head{display:flex; flex-direction:column; align-items:flex-start; gap:5px}
+.story-date{font-size:10.5px; font-weight:800; color:var(--emerald-dark); background:var(--emerald-soft); border:1px solid var(--emerald-line); padding:3px 8px; border-radius:999px; letter-spacing:.01em}
+.story-title{font-size:18px; font-weight:800; letter-spacing:-.03em; color:var(--navy); line-height:1.3}
+.story-meta{font-size:11.5px; font-weight:600; color:var(--muted)}
+.story-card .player{margin-top:11px; box-shadow:none; background:#FAF7EF; border-color:var(--line-soft)}
+.story-foot{display:flex; margin-top:11px}
+.script-toggle{flex:1; display:flex; align-items:center; justify-content:center; gap:5px; padding:12px; border-radius:14px; background:#F3EEE1; color:var(--navy); font-size:12.5px; font-weight:800}
+.script-toggle:active{background:#E9E1CF}
+.script-toggle svg{transition:transform .18s ease}
+.script-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.script{margin-top:12px; padding-top:12px; border-top:1px solid var(--line-soft)}
+.script-info{display:flex; align-items:center; gap:6px; flex-wrap:wrap; background:var(--emerald-soft); border:1px solid var(--emerald-line); border-radius:14px; padding:9px 11px; margin-bottom:10px; font-size:12.5px; font-weight:700; color:var(--emerald-dark)}
+.si-word{font-family:var(--font-en); font-size:14px; font-weight:800}
+.si-pron{font-size:11.5px; font-weight:700; opacity:.85}
+.si-sep{opacity:.5}
+.si-mean{font-weight:700}
+.si-speak{margin-left:auto; width:30px; height:30px; border-radius:50%; background:#fff; border:1px solid var(--emerald-line); color:var(--emerald-deep); display:grid; place-items:center; flex:none}
+.script-hint{font-size:10.5px; font-weight:600; color:var(--dim); margin-bottom:9px}
+.script-p{font-family:var(--font-en); font-size:14.5px; line-height:1.72; font-weight:500; color:var(--navy); margin-bottom:11px; overflow-wrap:anywhere}
+.script-p:last-child{margin-bottom:0}
+.spk{display:inline-block; font-family:'Pretendard Variable',Pretendard,sans-serif; font-size:9px; font-weight:800; padding:2px 6px; border-radius:6px; margin-right:6px; vertical-align:2px; letter-spacing:-.01em}
+.spk.native{background:#E2E8F0; color:var(--navy)}
+.spk.teacher{background:var(--emerald-soft); color:var(--emerald-dark); border:1px solid var(--emerald-line)}
+mark.hw{background:rgba(212,160,23,.20); color:var(--emerald-dark); border-radius:5px; padding:1px 3px; margin:0 -1px; font-weight:800; cursor:pointer; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+mark.hw.on{background:var(--gold); color:var(--navy)}
+/* ---------- empty states ---------- */
+.empty-card{
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  background:linear-gradient(180deg,#FFFDF7 0%,#fff 55%); border:1.5px solid var(--gold-line); border-radius:26px; padding:24px 18px 20px;
+  box-shadow:var(--shadow), inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(234,209,142,.32);
+}
+.empty-chip{display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:800; color:var(--emerald-dark); background:var(--emerald-soft); border:1px solid var(--emerald-line); padding:5px 10px; border-radius:999px; line-height:1.3}
+.empty-emoji{width:72px; height:72px; border-radius:24px; margin-top:16px; display:grid; place-items:center; font-size:34px; background:#F1F5F9; border:1px solid var(--line)}
+.empty-title{font-size:18px; font-weight:800; letter-spacing:-.03em; color:var(--navy); margin-top:13px}
+.empty-desc{font-size:12.5px; font-weight:600; color:var(--muted); line-height:1.62; margin-top:7px}
+.empty-desc b{color:var(--navy-2); font-weight:800}
+.empty-steps{display:flex; flex-direction:column; gap:7px; width:100%; margin-top:15px}
+.empty-step{display:flex; align-items:center; gap:9px; text-align:left; background:#FAF7EF; border:1px solid var(--line-soft); border-radius:14px; padding:10px 12px; font-size:12px; font-weight:600; color:var(--navy-2); line-height:1.4}
+.empty-step b{font-weight:800; color:var(--navy)}
+.es-num{width:22px; height:22px; border-radius:50%; background:var(--navy); color:#F6D77A; font-size:11px; font-weight:800; display:grid; place-items:center; flex:none; font-family:var(--font-en)}
+.empty-foot{font-size:11px; font-weight:700; color:var(--dim); margin-top:13px; line-height:1.5}
+/* ---------- quiz ---------- */
+.quiz-card{background:#fff; border:1px solid var(--line); border-radius:24px; padding:15px 14px; box-shadow:var(--shadow), inset 0 0 0 1px rgba(234,209,142,.25)}
+.q-label{font-size:11px; font-weight:800; color:var(--muted); letter-spacing:.01em; margin-bottom:8px}
+.mode-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+.mode-card{display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:13px 12px; border-radius:18px; border:1.5px solid var(--line); background:#fff; text-align:left}
+.m-emoji{font-size:19px; margin-bottom:3px}
+.mode-card b{font-size:14px; font-weight:800; color:var(--navy); letter-spacing:-.02em}
+.mode-card small{font-size:10.5px; font-weight:600; color:var(--muted)}
+.mode-card.active{border-color:var(--emerald); background:var(--emerald-soft)}
+.opt-row{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; padding:12px 13px; margin-top:11px; border:1.5px solid var(--line); border-radius:16px; background:#fff; font-size:13px; font-weight:700; color:var(--navy)}
+.switch{width:42px; height:26px; border-radius:99px; background:#D8CFBD; position:relative; transition:background .15s ease; flex:none}
+.switch:after{content:''; position:absolute; left:3px; top:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:left .15s ease; box-shadow:0 1px 3px rgba(15,23,42,.25)}
+.opt-row[aria-pressed="true"] .switch{background:var(--emerald)}
+.opt-row[aria-pressed="true"] .switch:after{left:19px}
+.btn-primary{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; height:52px; margin-top:13px; border-radius:16px; background:linear-gradient(160deg,var(--gold-bright),var(--gold)); color:var(--navy); font-size:15px; font-weight:800; letter-spacing:-.02em; box-shadow:0 8px 18px rgba(212,160,23,.32); text-align:center}
+.btn-primary:active{transform:scale(.985)}
+.btn-ghost{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; height:48px; margin-top:9px; border-radius:16px; background:#F3EEE1; color:var(--navy-2); font-size:13.5px; font-weight:800; text-align:center}
+.btn-ghost:active{background:#E9E1CF}
+.quiz-stats{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:13px}
+.res-chip{font-size:11px; font-weight:800; padding:5px 10px; border-radius:999px; background:#F1F5F9; color:var(--navy-2)}
+.q-top{display:flex; align-items:center; gap:9px}
+.q-quit{width:34px; height:34px; border-radius:50%; background:#fff; border:1px solid var(--line); display:grid; place-items:center; color:var(--muted); flex:none}
+.q-progress{flex:1; height:8px; border-radius:99px; background:#EDE6D7; overflow:hidden}
+.q-progress i{display:block; height:100%; border-radius:99px; background:var(--emerald); width:0; transition:width .3s ease}
+.q-count{font-size:12px; font-weight:800; color:var(--navy-2); font-variant-numeric:tabular-nums; min-width:34px; text-align:right}
+.q-sub{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; min-height:26px}
+.q-kind{font-size:11px; font-weight:800; color:var(--muted)}
+.combo-badge{display:inline-flex; align-items:center; gap:3px; font-size:11.5px; font-weight:800; color:var(--amber); background:var(--amber-soft); border:1px solid #FDE68A; padding:4px 9px; border-radius:999px; animation:pop .25s ease-out}
+.q-card{background:#fff; border:1px solid var(--line); border-radius:26px; padding:20px 15px 17px; margin-top:7px; box-shadow:var(--shadow), inset 0 0 0 1px rgba(234,209,142,.25); text-align:center}
+.q-word-wrap{display:flex; align-items:center; justify-content:center; gap:7px; flex-wrap:wrap}
+.q-word{font-family:var(--font-en); font-size:34px; font-weight:800; letter-spacing:-.03em; color:var(--navy); line-height:1.15; overflow-wrap:anywhere}
+.q-word.small{font-size:26px}
+.q-pron{font-size:12.5px; font-weight:700; color:var(--muted); margin-top:5px}
+.q-pron-row{display:flex; align-items:center; justify-content:center; gap:7px; margin-top:6px}
+.q-pron-row .q-pron{margin-top:0}
+.q-speak{width:36px; height:36px; border-radius:50%; background:var(--emerald-soft); border:1px solid var(--emerald-line); color:var(--emerald-deep); display:inline-grid; place-items:center; flex:none}
+.q-meaning-big{font-size:25px; font-weight:800; letter-spacing:-.03em; color:var(--navy); line-height:1.3; overflow-wrap:anywhere}
+.options{display:flex; flex-direction:column; gap:8px; margin-top:16px}
+.option{display:flex; align-items:center; gap:9px; width:100%; min-height:52px; padding:11px 13px; border-radius:16px; border:1.5px solid var(--line); background:#fff; text-align:left; font-size:14px; font-weight:700; color:var(--navy); line-height:1.4; overflow-wrap:anywhere}
+.option:active{transform:scale(.99)}
+.option .num{width:24px; height:24px; border-radius:8px; background:#F3EEE1; color:var(--navy-2); font-size:11px; font-weight:800; display:grid; place-items:center; flex:none}
+.option.correct{border-color:var(--emerald); background:var(--emerald-soft); color:var(--emerald-dark)}
+.option.correct .num{background:var(--emerald); color:var(--navy)}
+.option.wrong{border-color:#FCA5A5; background:var(--danger-soft); color:#B91C1C}
+.option.wrong .num{background:#FCA5A5; color:#fff}
+.q-pattern{display:flex; flex-wrap:wrap; justify-content:center; gap:5px; margin-top:15px}
+.p-char{width:36px; height:46px; border-radius:12px; display:grid; place-items:center; font-family:var(--font-en); font-size:22px; font-weight:800; color:var(--navy); flex:none}
+.p-char.fixed{background:#F3EEE1}
+.p-char.blank{border:2px dashed #CBD5E1; background:#fff; color:var(--dim)}
+.p-char.blank.filled{border-style:solid; border-color:var(--navy); background:var(--navy); color:#fff}
+.p-char.blank.correct{border-style:solid; border-color:var(--emerald); background:var(--emerald); color:var(--navy)}
+.p-char.blank.wrong{border-style:solid; border-color:#F87171; background:var(--danger-soft); color:#B91C1C}
+.p-space{width:8px; flex:none}
+.tiles{display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin-top:14px}
+.tile{width:44px; height:48px; border-radius:14px; background:#fff; border:1.5px solid var(--line); box-shadow:0 3px 0 #E2D9C6; font-family:var(--font-en); font-size:21px; font-weight:800; color:var(--navy); flex:none}
+.tile:active{transform:translateY(2px); box-shadow:0 1px 0 #E2D9C6}
+.tile.used{opacity:.22; pointer-events:none}
+.spell-tools{display:flex; justify-content:center; margin-top:11px}
+.erase-btn{display:inline-flex; align-items:center; gap:4px; padding:8px 14px; border-radius:12px; background:#F3EEE1; font-size:12px; font-weight:800; color:var(--navy-2)}
+.erase-btn:disabled{opacity:.4}
+.feedback{margin-top:12px; border-radius:16px; padding:12px 13px; font-size:13px; font-weight:800; text-align:center; line-height:1.5}
+.feedback.ok{background:var(--emerald-soft); color:var(--emerald-dark); border:1px solid var(--emerald-line); animation:pop .22s ease-out}
+.feedback.no{background:var(--danger-soft); color:#B91C1C; border:1px solid var(--danger-line)}
+.feedback b{font-family:var(--font-en); font-weight:800}
+.feedback-actions{margin-top:8px}
+.feedback-actions .btn-primary{height:46px; margin-top:0; font-size:14px}
+.result{background:linear-gradient(180deg,#FFFDF7 0%,#fff 55%); border:1.5px solid var(--gold-line); border-radius:26px; padding:24px 16px 18px; text-align:center; box-shadow:var(--shadow), inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(234,209,142,.32)}
+.result-badge{font-size:52px; line-height:1; animation:pop .35s ease-out}
+.result h2{font-size:22px; font-weight:800; letter-spacing:-.03em; color:var(--navy); margin-top:7px}
+.result-score{font-size:13px; font-weight:700; color:var(--muted); margin-top:3px}
+.result-score b{font-size:32px; font-weight:800; color:var(--navy); font-family:var(--font-en); font-variant-numeric:tabular-nums}
+.result-chips{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:11px}
+.wrong-box{margin-top:15px; text-align:left; background:#FAF7EF; border:1px solid var(--line); border-radius:16px; padding:11px 12px}
+.wrong-box h3{font-size:11.5px; font-weight:800; color:var(--muted); margin-bottom:5px}
+.wrong-item{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:6px 0; border-top:1px solid var(--line-soft)}
+.wrong-item:first-of-type{border-top:0}
+.wrong-item b{font-family:var(--font-en); font-size:14px; font-weight:800; color:var(--navy); word-break:break-word}
+.wrong-item span{font-size:11.5px; font-weight:600; color:var(--muted); text-align:right; word-break:keep-all}
+/* ---------- tab bar ---------- */
+.tabbar{
+  position:fixed; left:50%; bottom:0; transform:translateX(-50%); z-index:60;
+  width:100%; max-width:520px; display:grid; grid-template-columns:repeat(3,1fr); gap:4px;
+  padding:7px 12px calc(7px + env(safe-area-inset-bottom));
+  background:rgba(253,251,246,.95); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line); box-shadow:0 -8px 24px rgba(25,35,77,.07);
+}
+.tab{display:flex; flex-direction:column; align-items:center; gap:2px; padding:3px 4px 4px; border-radius:14px; color:var(--dim); font-size:10px; font-weight:700; letter-spacing:-.01em}
+.tab-ico{width:46px; height:27px; border-radius:999px; display:grid; place-items:center; transition:background .15s ease,color .15s ease}
+.tab.active{color:var(--navy)}
+.tab.active .tab-ico{background:var(--emerald-soft); color:var(--emerald-dark)}
+/* ---------- sheets & modals ---------- */
+.sheet-backdrop{position:fixed; inset:0; z-index:80; background:rgba(17,23,48,.48); display:flex; align-items:flex-end; justify-content:center; animation:fade .18s ease-out}
+.sheet{width:100%; max-width:520px; max-height:90vh; max-height:90dvh; overflow-y:auto; -webkit-overflow-scrolling:touch; background:#fff; border-radius:24px 24px 0 0; padding:9px 16px calc(18px + env(safe-area-inset-bottom)); box-shadow:0 -18px 44px rgba(15,23,42,.24); animation:up .22s ease-out}
+.sheet-grab{width:38px; height:4px; border-radius:99px; background:#D8CFBD; margin:0 auto 10px}
+.sheet-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+.sheet-head b{font-size:15px; font-weight:800; letter-spacing:-.02em; color:var(--navy)}
+.sheet-close{width:30px; height:30px; border-radius:50%; background:#F3EEE1; display:grid; place-items:center; color:var(--muted); flex:none}
+.sheet-list{display:flex; flex-direction:column; gap:9px}
+.pick-card.small{padding:11px 12px; border-radius:18px; box-shadow:none}
+.pick-card.small .avatar{width:42px; height:42px; border-radius:14px; font-size:18px}
+.pick-card.small .pick-name{font-size:16px}
+.pick-card.cur{border-color:var(--emerald); background:var(--emerald-soft)}
+.pick-cur-tag{font-size:9.5px; font-weight:800; color:var(--navy); background:linear-gradient(160deg,var(--gold-bright),var(--gold)); padding:2px 7px; border-radius:999px}
+.sheet-note{font-size:11px; font-weight:600; color:var(--dim); text-align:center; margin-top:11px; line-height:1.5}
+/* usage sheet */
+.usage-lead{font-size:13px; font-weight:700; color:var(--navy); line-height:1.62; background:#FAF7EF; border:1px solid var(--line-soft); border-radius:16px; padding:12px 13px}
+.usage-steps{list-style:none; margin:11px 0 0; padding:0; display:flex; flex-direction:column; gap:7px}
+.usage-steps li{display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:10px 12px}
+.us-n{width:26px; height:26px; border-radius:50%; background:var(--navy); color:#F6D77A; font-family:var(--font-en); font-size:13px; font-weight:800; display:grid; place-items:center; flex:none}
+.usage-steps b{display:block; font-size:13px; font-weight:800; color:var(--navy); letter-spacing:-.02em}
+.usage-steps small{display:block; font-size:11px; font-weight:600; color:var(--muted); margin-top:1px}
+.usage-lock{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:11px 12px; border-radius:16px; background:var(--emerald-soft); border:1px solid var(--emerald-line)}
+.usage-lock b{display:block; font-size:12.5px; font-weight:800; color:var(--emerald-dark)}
+.usage-lock small{display:block; font-size:10.5px; font-weight:600; color:var(--emerald-dark); opacity:.85; margin-top:2px; line-height:1.45}
+.mini-btn{padding:8px 11px; border-radius:12px; background:#fff; border:1px solid var(--emerald-line); font-size:11px; font-weight:800; color:var(--emerald-dark); white-space:nowrap; flex:none}
+.lock-chip{font-size:11px; font-weight:800; color:var(--emerald-dark); white-space:nowrap}
+.usage-hint{font-size:11px; font-weight:600; color:var(--muted); line-height:1.55; margin-top:10px}
+/* pdf sheet */
+.pdf-desc{font-size:13px; font-weight:600; color:var(--navy-2); line-height:1.6}
+.pdf-desc b{font-weight:800; color:var(--navy)}
+.pdf-download{text-decoration:none}
+.pdf-hint{font-size:11px; font-weight:600; color:var(--muted); line-height:1.55; margin-top:11px}
+.pdf-hint b{color:var(--navy-2); font-weight:800}
+.pdf-empty{text-align:center; font-size:13px; font-weight:600; color:var(--muted); line-height:1.6; padding:14px 6px 4px}
+/* pin modal */
+.modal-backdrop{position:fixed; inset:0; z-index:90; background:rgba(17,23,48,.52); display:flex; align-items:center; justify-content:center; padding:20px; animation:fade .16s ease-out}
+.pin-modal{width:100%; max-width:340px; background:#fff; border-radius:26px; padding:22px 18px 16px; text-align:center; box-shadow:0 24px 60px rgba(15,23,42,.3); animation:pop .2s ease-out}
+.pin-modal.shake{animation:shake .3s ease-in-out}
+.pin-emoji{font-size:34px; line-height:1}
+.pin-title{font-size:17px; font-weight:800; letter-spacing:-.03em; color:var(--navy); margin-top:6px}
+.pin-desc{font-size:12.5px; font-weight:600; color:var(--muted); line-height:1.55; margin-top:6px}
+.pin-input{display:block; width:172px; height:54px; margin:15px auto 0; padding:0 0 0 13px; text-align:center; font-family:var(--font-en); font-size:26px; font-weight:800; letter-spacing:13px; border-radius:16px; border:2px solid var(--line); background:#FAF7EF; color:var(--navy); font-variant-numeric:tabular-nums}
+.pin-input:focus{outline:none; border-color:var(--emerald); background:#fff; box-shadow:0 0 0 4px rgba(212,160,23,.20)}
+.pin-error{font-size:11.5px; font-weight:700; color:var(--danger); min-height:17px; margin-top:8px}
+.pin-actions{display:grid; grid-template-columns:1fr 1.35fr; gap:8px; margin-top:10px}
+.btn-secondary{height:50px; border-radius:16px; background:#F3EEE1; color:var(--navy-2); font-size:14px; font-weight:800}
+.btn-secondary:active{background:#E9E1CF}
+.pin-actions .btn-primary{height:50px; margin-top:0; font-size:14.5px}
+/* toast */
+.toast{position:fixed; left:50%; bottom:calc(94px + env(safe-area-inset-bottom)); transform:translate(-50%,10px); z-index:110; max-width:calc(100vw - 40px); padding:10px 16px; border-radius:999px; background:var(--navy); color:#fff; font-size:12px; font-weight:700; text-align:center; opacity:0; pointer-events:none; transition:opacity .2s ease,transform .2s ease; box-shadow:0 12px 28px rgba(15,23,42,.28)}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translateY(26px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+/* ---------- print layout (A4 PDF) ---------- */
+#printArea{display:none; color:#111827; background:#fff}
+@media print{
+  html,body{background:#fff !important}
+  body > #app{display:none !important}
+  #printArea{display:block !important}
+  @page{size:A4; margin:11mm 11mm 12mm}
+}
+.pr-page{font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo',sans-serif; color:#111827; font-size:9.5pt; line-height:1.45}
+.pr-page + .pr-page{page-break-before:always; break-before:page}
+.pr-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; border-bottom:2px solid #19234D; padding-bottom:6pt; margin-bottom:8pt}
+.pr-head h1{font-size:17pt; font-weight:800; letter-spacing:-.03em; color:#19234D; margin:0}
+.pr-sub{font-size:9.5pt; font-weight:600; color:#475569; margin-top:3pt}
+.pr-sum{font-size:10pt; font-weight:700; color:#19234D; white-space:nowrap}
+.pr-sum b{font-size:16pt; font-weight:800; font-family:var(--font-en)}
+.pr-badges{display:flex; gap:6pt; flex-wrap:wrap; margin-bottom:7pt}
+.pr-badges span{font-size:9pt; font-weight:800; color:#8A6310; background:#FBF3DC; border:0.6pt solid #EAD18E; border-radius:99pt; padding:2pt 8pt}
+.pr-h1{font-size:16pt; font-weight:800; letter-spacing:-.03em; color:#19234D; margin:0 0 4pt}
+.pr-h3{font-size:12pt; font-weight:800; color:#19234D; margin:10pt 0 5pt}
+.pr-table{width:100%; border-collapse:collapse; table-layout:fixed}
+.pr-table thead{display:table-header-group}
+.pr-table tr{page-break-inside:avoid; break-inside:avoid}
+.pr-table th{background:#19234D; color:#FFFDF6; font-size:8.5pt; font-weight:800; text-align:left; padding:4pt 5pt; border:0.6pt solid #19234D}
+.pr-table td{font-size:8.8pt; padding:4pt 5pt; border:0.6pt solid #CBD5E1; vertical-align:top; word-break:keep-all; overflow-wrap:anywhere}
+.pr-table tbody tr:nth-child(even) td{background:#FAF8F2}
+.pr-table .c-num{width:24pt; text-align:center}
+.pr-table td.c-num{color:#64748B}
+.pr-table .c-word{width:82pt}
+.pr-table .c-word b{font-family:var(--font-en); font-size:10pt; font-weight:800; color:#19234D}
+.pr-table .c-pron{width:62pt; font-weight:600}
+.pr-table td.c-pron{color:#475569}
+.pr-table .c-mean{width:96pt; font-weight:700}
+.pr-table th.c-num, .pr-table th.c-word, .pr-table th.c-pron, .pr-table th.c-mean, .pr-table th.c-ex{color:#FFFDF6; font-weight:800}
+.pr-star{font-size:7.5pt; font-weight:800; color:#8A6310}
+.pr-note{font-size:7.8pt; font-weight:600; color:#64748B}
+.pr-story-block{margin-top:10pt}
+.pr-story-block h2{font-size:14pt; font-weight:800; letter-spacing:-.02em; color:#19234D; margin:0}
+.pr-meta{font-size:9pt; font-weight:600; color:#64748B; margin:2pt 0 8pt}
+.pr-p{font-family:var(--font-en); font-size:10.5pt; line-height:1.68; margin:0 0 7pt; color:#111827; page-break-inside:avoid}
+.pr-spk{display:inline-block; font-family:'Pretendard Variable',Pretendard,sans-serif; font-size:7.5pt; font-weight:800; padding:1pt 5pt; border-radius:4pt; margin-right:5pt; vertical-align:1.5pt; background:#EFE9DB; color:#19234D}
+.pr-p mark{background:#FBF3DC; color:#8A6310; font-weight:800; border-radius:3pt; padding:0 2pt}
+.pr-test-table td{height:19pt}
+.pr-test-table .c-word{width:130pt}
+.pr-test-table .c-mean{width:auto; font-weight:700}
+.pr-test-table td.c-mean:empty{border-bottom:0.8pt solid #94A3B8}
+.pr-page-break{page-break-before:always; break-before:page}
+.pr-hint-word{font-family:var(--font-en); font-size:10.5pt; font-weight:800; letter-spacing:.16em}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ================= PROFILE PICK ================= -->
+  <section id="pickScreen" class="pick-screen" hidden>
+    <div class="pick-head">
+      <img class="pick-logo" src="apple-touch-icon.png" alt="" width="78" height="78">
+      <h1 class="pick-title"><span class="tw" aria-hidden="true">✨</span>후아유 잉글리시<span class="tw small" aria-hidden="true">✦</span></h1>
+      <p class="pick-sub-strong">후(Hoo) · 아(Lia) · 유(CU) 우리 가족 영어 단어장</p>
+      <p class="pick-sub">누구의 단어장을 열까요?</p>
+    </div>
+    <div id="pickList" class="pick-list"></div>
+    <p class="pick-foot">한 번 고르면 다음부터 바로 열려요<br>위쪽 이름을 눌러 언제든 다른 아이로 바꿀 수 있어요</p>
+  </section>
+
+  <!-- ================= MAIN ================= -->
+  <div id="main" hidden>
+    <header class="topbar" id="topbar">
+      <div class="brand-row">
+        <h1 class="app-title" id="appTitle"><span class="tw" aria-hidden="true">✨</span> 후아유 잉글리시 <span class="tw small" aria-hidden="true">✦</span></h1>
+        <p class="app-sub">후(Hoo) · 아(Lia) · 유(CU) 우리 가족 영어 단어장</p>
+      </div>
+      <div class="bar-row">
+      <button class="profile-chip" id="profileChip" data-action="open-sheet" aria-label="프로필 바꾸기">
+        <span class="chip-avatar" id="chipAvatar">H</span>
+        <span class="chip-text"><span class="chip-name" id="chipName">Hoo</span><span class="chip-grade" id="chipGrade">초2→3</span><span class="chip-mid" id="chipMid" hidden>중등</span></span>
+        <span class="chip-chev"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+      <div class="top-actions">
+        <button class="tool-btn" id="usageBtn" data-action="open-usage" aria-label="사용법"><span class="emj">❓</span><span>사용법</span></button>
+        <button class="tool-btn" id="pdfBtn" data-action="open-pdf" aria-label="PDF 저장 · 인쇄"><span class="emj">📄</span><span>PDF</span></button>
+        <button class="cloud-pill" id="cloudPill" data-action="cloud-info" data-status="auto" aria-label="클라우드 저장 상태">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M7 18h10.2a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 7.1 9.4 4.3 4.3 0 0 0 7 18z"/></svg>
+          <span class="cloud-dot"></span>
+        </button>
+      </div>
+      </div>
+    </header>
+
+    <main id="views">
+      <button class="mode-badge" id="modeBadge" data-action="open-usage" hidden>👀 구경 모드 (보기·듣기 가능, 기록 변경은 비번 필요) ›</button>
+      <!-- ---------- 단어장 ---------- -->
+      <section class="tab-panel" id="panel-vocab" data-panel="vocab">
+        <div id="vocabBody" hidden>
+          <div class="hero" id="vocabHero">
+            <div class="hero-top">
+              <span class="hero-brand">📖 후아유 잉글리시</span>
+              <span id="heroKicker"></span>
+            </div>
+            <h2 class="hero-title" id="heroTitle"></h2>
+            <div class="hero-stats">
+              <div class="stat"><b id="statWords">0</b><span>단어</span></div>
+              <div class="stat"><b id="statRepeated">0</b><span>반복</span></div>
+              <div class="stat"><b id="statMastered">0</b><span>암기</span></div>
+            </div>
+            <div class="hero-stars" id="heroStars"></div>
+            <div class="hero-bar"><i id="heroBarFill"></i></div>
+          </div>
+
+          <div class="player" id="vocabPlayerCard" hidden>
+            <div class="player-head">
+              <div class="player-title"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span>🎧 <span id="vocabPlayerTitle">전체 3번 듣기</span></span></div>
+              <button class="speed-btn" id="vocabSpeed" data-action="speed-vocab" aria-label="재생 속도">1.0x</button>
+            </div>
+            <div class="player-body">
+              <button class="play-btn" id="vocabPlay" data-action="play-vocab" aria-label="재생">
+                <span class="ic-play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8.5 5.6v12.8c0 .8.9 1.3 1.6.8l9.2-6.4c.6-.4.6-1.2 0-1.6L10.1 4.8c-.7-.5-1.6 0-1.6.8z"/></svg></span>
+                <span class="ic-pause"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.4"/><rect x="13.5" y="5" width="4" height="14" rx="1.4"/></svg></span>
+              </button>
+              <div class="player-col">
+                <input class="seek" type="range" min="0" max="1000" value="0" step="1" id="vocabSeek" data-player="vocab" aria-label="재생 위치">
+                <div class="times"><span class="cur" id="vocabCur">0:00</span><span class="dur" id="vocabDur">0:00</span></div>
+              </div>
+            </div>
+            <audio id="vocabAudio" preload="metadata" playsinline></audio>
+          </div>
+
+          <div class="section-head">
+            <h2 class="section-title">단어 카드</h2>
+            <span class="section-count" id="listCount"></span>
+          </div>
+          <div class="filters" id="filters"></div>
+          <div class="word-list" id="vocabList"></div>
+        </div>
+        <div id="vocabEmpty" hidden></div>
+      </section>
+
+      <!-- ---------- 단어 동화 ---------- -->
+      <section class="tab-panel" id="panel-story" data-panel="story" hidden>
+        <div class="page-head">
+          <h2 class="page-title">🎧 단어 동화</h2>
+          <p class="page-sub">단어가 들어간 따뜻한 영어 동화를 들어 보세요</p>
+        </div>
+        <div id="storyList" class="story-list" hidden></div>
+        <div id="storyEmpty" hidden></div>
+      </section>
+
+      <!-- ---------- 퀴즈 ---------- -->
+      <section class="tab-panel" id="panel-quiz" data-panel="quiz" hidden>
+        <div id="quizRoot"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" id="tabbar" aria-label="주요 메뉴">
+      <button class="tab active" data-action="tab" data-tab="vocab" aria-selected="true">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8.5 7.5h7M8.5 11h4.5"/></svg></span>
+        <span>단어장</span>
+      </button>
+      <button class="tab" data-action="tab" data-tab="story" aria-selected="false">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4.2" height="6.5" rx="2" fill="currentColor" stroke="none"/><rect x="16.8" y="13.5" width="4.2" height="6.5" rx="2" fill="currentColor" stroke="none"/></svg></span>
+        <span>단어 동화</span>
+      </button>
+      <button class="tab" data-action="tab" data-tab="quiz" aria-selected="false">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.2L16.8 4a2.1 2.1 0 0 1 3 3L8.2 19 4 20z"/><path d="M14.8 6l3.2 3.2"/></svg></span>
+        <span>퀴즈</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= PROFILE SHEET ================= -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="프로필 바꾸기">
+      <div class="sheet-grab"></div>
+      <div class="sheet-head"><b>프로필 바꾸기</b><button class="sheet-close" data-action="close-sheet" aria-label="닫기"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="sheet-list" id="sheetProfiles"></div>
+      <p class="sheet-note">누구나 자유롭게 구경·듣기 OK!<br>기록 변경(암기 체크 · 퀴즈 저장)만 가족 4자리 비번이 필요해요.</p>
+    </div>
+  </div>
+
+  <!-- ================= USAGE SHEET ================= -->
+  <div class="sheet-backdrop" id="usageBackdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="후아유 잉글리시 사용법">
+      <div class="sheet-grab"></div>
+      <div class="sheet-head"><b>❓ 후아유 잉글리시 사용법</b><button class="sheet-close" data-action="close-usage" aria-label="닫기"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div id="usageBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= PDF SHEET ================= -->
+  <div class="sheet-backdrop" id="pdfBackdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="PDF 저장 · 인쇄">
+      <div class="sheet-grab"></div>
+      <div class="sheet-head"><b>📄 PDF 저장 · 인쇄</b><button class="sheet-close" data-action="close-pdf" aria-label="닫기"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div id="pdfSheetBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= PIN MODAL ================= -->
+  <div class="modal-backdrop" id="pinBackdrop" hidden>
+    <div class="pin-modal" id="pinModal" role="dialog" aria-modal="true" aria-label="수정 잠금 해제">
+      <div class="pin-emoji">🔐</div>
+      <div class="pin-title">수정 잠금 해제</div>
+      <div class="pin-desc" id="pinDesc">기록을 바꾸려면 4자리 비번이 필요해요.</div>
+      <input class="pin-input" id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="4자리 비번">
+      <div class="pin-error" id="pinError"></div>
+      <div class="pin-actions">
+        <button class="btn-secondary" id="pinCancel" data-action="pin-cancel">취소</button>
+        <button class="btn-primary" id="pinSubmit" data-action="pin-submit">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- hidden print layout: ① 단어 정리 장표 · ② 오늘의 영어 동화 · ③ 빈칸 암기 테스트지 -->
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   PROFILES
+   ========================================================= */
+var PROFILES = {
+  hoo: {
+    id:'hoo', name:'Hoo', nick:'후', grade:'초2→3', avatar:'H', mid:false,
+    themeEmoji:'🔮', themeLabel:'그래비트랙스', themeTrait:'평화로운 이야기',
+    emptyChip:'🔮 그래비트랙스 좋아하는 후의 단어장',
+    storyEmptyChip:'🔮 그래비트랙스 좋아하는 후의 단어 동화',
+    quizEmptyChip:'🔮 그래비트랙스 좋아하는 후의 퀴즈',
+    storyEmptyDesc:'삼촌/아빠가 사진 올려주면 여기에 단어랑 동화가 쏙 들어와요 ✨',
+    quizEmptyDesc:'단어가 들어오면 신나는 퀴즈가 열려요 ✏️'
+  },
+  cu: {
+    id:'cu', name:'CU', nick:'씨유', grade:'초2→3', avatar:'C', mid:false,
+    themeEmoji:'🤖', themeLabel:'로보트', themeTrait:'로보트 만화',
+    emptyChip:'🤖 로보트 좋아하는 씨유의 단어장',
+    storyEmptyChip:'🤖 로보트 좋아하는 씨유의 단어 동화',
+    quizEmptyChip:'🤖 로보트 좋아하는 씨유의 퀴즈',
+    storyEmptyDesc:'삼촌/아빠가 사진 올려주면 로보트 단어 동화가 여기로 쏙 들어와요 🤖🎧',
+    quizEmptyDesc:'단어가 들어오면 로보트 퀴즈가 열려요 🤖✏️'
+  },
+  lia: {
+    id:'lia', name:'Lia', nick:'리아', grade:'중1→2', avatar:'L', mid:true,
+    themeEmoji:'⚡', themeLabel:'해리포터', themeTrait:'해리포터',
+    emptyChip:'⚡ 해리포터 좋아하는 리아의 중등 단어장',
+    storyEmptyChip:'⚡ 해리포터 좋아하는 리아의 중등 단어 동화',
+    quizEmptyChip:'⚡ 해리포터 좋아하는 리아의 중등 퀴즈',
+    storyEmptyDesc:'삼촌/아빠가 사진 올려주면 해리포터 단어 동화가 여기로 쏙 들어와요 ⚡🎧',
+    quizEmptyDesc:'단어가 들어오면 해리포터 퀴즈가 열려요 ⚡✏️'
+  }
+};
+var PROFILE_ORDER = ['hoo','cu','lia'];
+var FAMILY_PIN = { hoo:'1111', cu:'2222', lia:'2222' };
+
+/* =========================================================
+   FIREBASE FIRESTORE (same project as lotto-route)
+   ========================================================= */
+var FS_ROOT = 'https://firestore.googleapis.com/v1/projects/our-kickers-2027-c7e88/databases/(default)/documents/appData/';
+var DOC_IDS = { hoo:'vocab_hoo', cu:'vocab_cu', lia:'vocab_lia' };
+
+/* =========================================================
+   STORAGE KEYS (localStorage)
+   ========================================================= */
+var STORE = {
+  profile:'kidsEnglish.profile',
+  progress:'kidsEnglish.progress.',
+  content:'kidsEnglish.content.',
+  base:'kidsEnglish.base.',
+  unlock:'kidsEnglish.unlock.'
+};
+
+/* =========================================================
+   ICONS
+   ========================================================= */
+var IC = {
+  speaker:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.4l4.6 3.7V5.8L7.4 9.5H4z" fill="currentColor" stroke="none"/><path d="M15.6 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M18.2 6a8.5 8.5 0 0 1 0 12"/></svg>',
+  check:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  chevDown:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  chevRight:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  close:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  play:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8.5 5.6v12.8c0 .8.9 1.3 1.6.8l9.2-6.4c.6-.4.6-1.2 0-1.6L10.1 4.8c-.7-.5-1.6 0-1.6.8z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.4"/><rect x="13.5" y="5" width="4" height="14" rx="1.4"/></svg>',
+  back:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11v12H9l-5-6 5-6z"/><path d="M12.5 9.5l4 5M16.5 9.5l-4 5"/></svg>'
+};
+
+/* =========================================================
+   STATE
+   ========================================================= */
+var state = {
+  profile:null,
+  tab:'vocab',
+  filter:'all',
+  content:emptyContent(),
+  progress:null,
+  cloud:null,
+  expanded:{},
+  quizPrefs:{ mode:'meaning', priority:true },
+  quiz:null,
+  pinProfile:null,
+  pendingUnlock:null,
+  sheets:{ sheet:false, usage:false, pdf:false }
+};
+var baseCache = {};
+var speechLog = [];
+var speechTimer = 0;
+var toastTimer = 0;
+var unlockCache = {};
+
+/* =========================================================
+   SMALL HELPERS
+   ========================================================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function escAttr(s){ return esc(s); }
+function wordKey(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g,' ').trim(); }
+function safeId(s){ return String(s == null ? '' : s).trim().replace(/[^a-zA-Z0-9_-]+/g,'-').replace(/^-+|-+$/g,'') || 'item'; }
+function resolveUrl(u){ if(!u) return ''; return String(u); }
+function isRepeated(w){ return (Number(w.count) || 1) > 1; }
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function fmtTime(sec){
+  sec = Math.max(0, Math.floor(Number(sec) || 0));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
+function fmtTimeKo(sec){
+  sec = Math.max(0, Math.round(Number(sec) || 0));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return m + '분 ' + (s < 10 ? '0' : '') + s + '초';
+}
+function readJSON(key, fallback){
+  try { var raw = localStorage.getItem(key); if(raw == null) return fallback; return JSON.parse(raw); }
+  catch(e){ return fallback; }
+}
+function writeJSON(key, val){
+  try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch(e){ return false; }
+}
+function storageGet(key){ try { return localStorage.getItem(key); } catch(e){ return null; } }
+function storageSet(key, val){ try { localStorage.setItem(key, val); } catch(e){} }
+function storageDel(key){ try { localStorage.removeItem(key); } catch(e){} }
+function visible(el){ return !!(el && !el.hidden && el.offsetParent !== null || (el && !el.hidden && (el === document.body || el === document.documentElement))); }
+
+function toast(msg, ms){
+  var el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, ms || 2200);
+}
+
+/* =========================================================
+   UNLOCK (family PIN)
+   ========================================================= */
+function isUnlocked(id){
+  if(unlockCache[id] === true) return true;
+  return storageGet(STORE.unlock + id) === '1';
+}
+function requireUnlock(fn){
+  if(isUnlocked(state.profile)){ fn(); return; }
+  state.pendingUnlock = fn;
+  openPinModal();
+}
+function openPinModal(){
+  var p = PROFILES[state.profile];
+  state.pinProfile = state.profile;
+  $('pinDesc').innerHTML = '<b>' + esc(p.name) + '</b>의 기록(암기 체크 · 퀴즈 저장)을 바꾸려면<br>가족 <b>4자리 비번</b>을 입력해 주세요.';
+  $('pinError').textContent = '';
+  $('pinInput').value = '';
+  $('pinBackdrop').hidden = false;
+  setTimeout(function(){ try { $('pinInput').focus(); } catch(e){} }, 60);
+}
+function closePinModal(){
+  $('pinBackdrop').hidden = true;
+  state.pinProfile = null;
+  state.pendingUnlock = null;
+}
+function submitPin(){
+  var prof = state.pinProfile || state.profile;
+  if(!prof) return;
+  var input = $('pinInput');
+  var val = String(input.value || '').trim();
+  if(val === FAMILY_PIN[prof]){
+    unlockCache[prof] = true;
+    storageSet(STORE.unlock + prof, '1');
+    state.pinProfile = null;
+    $('pinBackdrop').hidden = true;
+    renderModeBadge();
+    renderVocabPanel();
+    renderQuizPanel();
+    if(state.sheets.usage) renderUsageSheet();
+    toast('🔓 잠금 해제! 이제 ' + PROFILES[prof].nick + ' 기록을 바꿀 수 있어요');
+    var fn = state.pendingUnlock;
+    state.pendingUnlock = null;
+    if(typeof fn === 'function') fn();
+  } else {
+    $('pinError').textContent = '비번이 달라요. 다시 입력해 주세요.';
+    input.value = '';
+    try { input.focus(); } catch(e){}
+    var box = $('pinModal');
+    box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+  }
+}
+function relockProfile(){
+  var prof = state.profile;
+  unlockCache[prof] = false;
+  storageDel(STORE.unlock + prof);
+  renderModeBadge();
+  renderUsageSheet();
+  renderVocabPanel();
+  renderQuizPanel();
+  toast('🔒 ' + PROFILES[prof].nick + ' 기록을 다시 잠갔어요');
+}
+
+/* =========================================================
+   CONTENT NORMALIZATION + MERGE
+   ========================================================= */
+function emptyContent(){ return { sessions:[], words:[], stories:[], meta:null }; }
+
+function normalizeWord(w, date){
+  if(typeof w === 'string') w = { word:w };
+  if(!w || !w.word) return null;
+  var word = String(w.word).trim();
+  if(!word) return null;
+  return {
+    word:word,
+    key:wordKey(word),
+    count:Math.max(1, Number(w.count || w.repeat || w.repeatCount || 1) || 1),
+    type: (w.type === 'proper' || w.proper) ? 'proper' : 'core',
+    pronunciation_kr: w.pronunciation_kr || w.pronunciation || w.pron || w.pronunciationKr || w.pron_kr || '',
+    meaning_kr: w.meaning_kr || w.meaning || w.meaningKr || w.meaning_ko || '',
+    example_en: w.example_en || w.example || w.exampleEn || w.example_sentence || '',
+    example_kr: w.example_kr || w.exampleKr || w.example_ko || '',
+    book_pronunciation: w.book_pronunciation || '',
+    note: w.note || '',
+    first_seen: w.first_seen || date || '',
+    last_seen: w.last_seen || date || '',
+    images: Array.isArray(w.images) ? w.images : [],
+    history: Array.isArray(w.history) ? w.history : [],
+    session: w.session || date || ''
+  };
+}
+
+function normalizeSession(s, idx){
+  if(!s || typeof s !== 'object') return null;
+  var date = s.date || s.id || '';
+  return {
+    id: safeId(s.id || date || ('session-' + idx)),
+    date: date,
+    session: Number(s.session || s.round || 0) || null,
+    book: s.book || '',
+    title: s.title || s.story || s.book || '',
+    vocabAudio: s.vocabAudio || s.audio || s.mp3 || s.vocabAudioUrl || '',
+    vocabAudioTitle: s.vocabAudioTitle || '전체 3번 듣기',
+    vocabDurationSec: Number(s.vocabDurationSec || 0) || 0,
+    vocabDurationText: s.vocabDurationText || (s.vocabDurationSec ? fmtTimeKo(s.vocabDurationSec) : ''),
+    storyId: s.storyId ? safeId(s.storyId) : '',
+    pdf: s.pdf || s.pdfUrl || '',
+    pdfLabel: s.pdfLabel || ''
+  };
+}
+
+function normalizeStory(st, date, sess){
+  if(typeof st === 'string') st = { audio: st };
+  if(!st || typeof st !== 'object') return null;
+  var d = st.date || date || (sess && sess.date) || '';
+  var title = st.title || st.name || st.storyTitle || '단어 동화';
+  var id = safeId(st.id || (d ? d + '-' + wordKey(title).replace(/\s+/g,'-') : title));
+  var durText = st.durationText || (typeof st.duration === 'string' ? st.duration : '') || (st.durationSec ? fmtTimeKo(st.durationSec) : '');
+  return {
+    id: id,
+    date: d,
+    title: title,
+    subtitle: st.subtitle || st.book || (sess && sess.book) || '',
+    audio: st.audio || st.audioUrl || st.mp3 || st.src || '',
+    script: st.script || st.scriptText || st.text || st.body || '',
+    durationSec: Number(st.durationSec || st.duration || 0) || 0,
+    durationText: durText,
+    session: st.session || (sess && sess.session) || null
+  };
+}
+
+function normalizeContentRecord(raw){
+  if(!raw || typeof raw !== 'object') return null;
+  if(raw.content && typeof raw.content === 'object' && !raw.words && !raw.sessions && !raw.stories) raw = raw.content;
+  var out = emptyContent();
+  out.meta = raw.meta || null;
+  if(Array.isArray(raw.sessions)){
+    raw.sessions.forEach(function(s, i){
+      var ns = normalizeSession(s, i);
+      if(!ns) return;
+      out.sessions.push(ns);
+      if(Array.isArray(s.words)) s.words.forEach(function(w){
+        if(w && typeof w === 'object' && !w.session) w = Object.assign({}, w, { session: ns.date });
+        var nw = normalizeWord(w, ns.date); if(nw) out.words.push(nw);
+      });
+      var stList = [];
+      if(s.story && typeof s.story === 'object') stList.push(s.story);
+      if(Array.isArray(s.stories)) stList = stList.concat(s.stories);
+      stList.forEach(function(st){ var nst = normalizeStory(st, ns.date, ns); if(nst) out.stories.push(nst); });
+    });
+  }
+  if(Array.isArray(raw.words)) raw.words.forEach(function(w){
+    if(w && typeof w === 'object' && !w.session && w.date) w = Object.assign({}, w, { session: w.date });
+    var nw = normalizeWord(w, w && w.date || ''); if(nw) out.words.push(nw);
+  });
+  if(Array.isArray(raw.stories)) raw.stories.forEach(function(st){ var nst = normalizeStory(st, st && st.date || '', null); if(nst) out.stories.push(nst); });
+  if(raw.story && typeof raw.story === 'object'){ var one = normalizeStory(raw.story, raw.story.date || '', null); if(one) out.stories.push(one); }
+  return out;
+}
+
+function upsertBy(arr, item, keyFn){
+  if(!item) return;
+  var k = keyFn(item);
+  for(var i=0;i<arr.length;i++){ if(keyFn(arr[i]) === k){ arr[i] = item; return; } }
+  arr.push(item);
+}
+
+function mergeContent(base, extra){
+  var out = emptyContent();
+  [base, extra].forEach(function(src){
+    if(!src) return;
+    var n = normalizeContentRecord(src);
+    if(!n) return;
+    if(n.meta && !out.meta) out.meta = n.meta;
+    n.sessions.forEach(function(s){ upsertBy(out.sessions, s, function(x){ return x.id; }); });
+    n.stories.forEach(function(s){ upsertBy(out.stories, s, function(x){ return x.id; }); });
+    n.words.forEach(function(w){ upsertBy(out.words, w, function(x){ return x.key; }); });
+  });
+  return out;
+}
+
+function contentSig(c){
+  if(!c) return '';
+  return c.words.map(function(w){ return w.key; }).join('|') + '#' + c.stories.map(function(s){ return s.id; }).join('|') + '#' + c.sessions.map(function(s){ return s.id; }).join('|');
+}
+
+function latestSession(){
+  var ss = state.content.sessions || [];
+  if(!ss.length) return null;
+  var arr = ss.slice().sort(function(a,b){ return String(a.date || '').localeCompare(String(b.date || '')); });
+  return arr[arr.length-1];
+}
+function wordByKey(key){ var k = wordKey(key); var ws = state.content.words || []; for(var i=0;i<ws.length;i++){ if(ws[i].key === k) return ws[i]; } return null; }
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+function defaultProgress(){
+  return { ts:0, mastered:{}, quiz:{ totalCorrect:0, totalWrong:0, bestCombo:0, rounds:0, byWord:{}, lastRound:null, lastWrong:[] } };
+}
+function normalizeProgress(p){
+  p = p || {};
+  var mastered = {};
+  if(Array.isArray(p.mastered)){ p.mastered.forEach(function(w){ if(w) mastered[wordKey(w)] = true; }); }
+  else if(p.mastered && typeof p.mastered === 'object'){
+    Object.keys(p.mastered).forEach(function(k){ if(p.mastered[k]) mastered[wordKey(k)] = true; });
+  }
+  var qz = p.quiz || {};
+  var byWord = {};
+  if(qz.byWord && typeof qz.byWord === 'object'){
+    Object.keys(qz.byWord).forEach(function(k){
+      var v = qz.byWord[k] || {};
+      byWord[wordKey(k)] = { c:Number(v.c || v.correct || 0) || 0, w:Number(v.w || v.wrong || 0) || 0, last:v.last || null };
+    });
+  }
+  var quiz = {
+    totalCorrect: Number(qz.totalCorrect || qz.correct || 0) || 0,
+    totalWrong: Number(qz.totalWrong || qz.wrong || 0) || 0,
+    bestCombo: Number(qz.bestCombo || 0) || 0,
+    rounds: Number(qz.rounds || 0) || 0,
+    byWord: byWord,
+    lastRound: qz.lastRound || null,
+    lastWrong: Array.isArray(qz.lastWrong) ? qz.lastWrong.filter(Boolean).map(String) : []
+  };
+  var ts = Number(p.ts || p.updatedAt || 0) || 0;
+  return { ts:ts, mastered:mastered, quiz:quiz };
+}
+function ensureProgress(){
+  if(!state.progress) state.progress = defaultProgress();
+  if(!state.progress.mastered) state.progress.mastered = {};
+  if(!state.progress.quiz) state.progress.quiz = defaultProgress().quiz;
+  return state.progress;
+}
+function progressMastered(){
+  return (state.progress && state.progress.mastered) ? state.progress.mastered : {};
+}
+function progressQuiz(){
+  if(state.progress && state.progress.quiz) return state.progress.quiz;
+  return defaultProgress().quiz;
+}
+function masteredCount(){
+  var m = progressMastered(), n = 0;
+  (state.content.words || []).forEach(function(w){ if(m[w.key]) n++; });
+  return n;
+}
+function touchProgress(){
+  var p = ensureProgress();
+  p.ts = Math.max(Date.now(), (Number(p.ts) || 0) + 1);
+  writeJSON(STORE.progress + state.profile, p);
+  if(isUnlocked(state.profile)) queuePushProgress();
+}
+
+/* =========================================================
+   CLOUD (Firestore REST)
+   ========================================================= */
+function freshCloud(){
+  return { status:'auto', ready:false, busy:false, pending:null, lastError:'', saveCount:0, docExists:false, token:Math.random().toString(36).slice(2) };
+}
+function cloudSetStatus(st){
+  var c = state.cloud; if(!c) return;
+  if(c.status !== st){ c.status = st; renderCloudPill(); }
+}
+function renderCloudPill(){
+  var pill = $('cloudPill');
+  if(!pill) return;
+  var st = state.cloud ? state.cloud.status : 'auto';
+  pill.setAttribute('data-status', st);
+  var labels = { auto:'☁️ 자동저장 준비됨', saving:'☁️ 저장 중…', synced:'☁️ Firestore에 저장됨', offline:'☁️ 오프라인 · 이 기기에만 저장 중' };
+  pill.setAttribute('aria-label', labels[st] || labels.auto);
+  pill.title = labels[st] || labels.auto;
+}
+function pushTimer(){ return pushTimer._t || 0; }
+var pushTimerHandle = 0;
+function queuePushProgress(){
+  var c = state.cloud; if(!c || !c.ready || !state.progress) return;
+  c.pending = JSON.stringify(state.progress);
+  cloudSetStatus('saving');
+  clearTimeout(pushTimerHandle);
+  pushTimerHandle = setTimeout(flushPush, 450);
+}
+function flushPush(){
+  var c = state.cloud;
+  if(!c || c.busy || !c.ready || c.pending == null) return;
+  var profile = state.profile;
+  var payload = c.pending; c.pending = null; c.busy = true;
+  var ts = 0;
+  try { ts = Number(JSON.parse(payload).ts) || 0; } catch(e){}
+  cloudSetStatus('saving');
+  var url = FS_ROOT + DOC_IDS[profile] + '?updateMask.fieldPaths=progress&updateMask.fieldPaths=progressUpdatedAt';
+  fetch(url, {
+    method:'PATCH',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({ fields:{
+      progress:{ stringValue:payload },
+      progressUpdatedAt:{ integerValue:String(Math.round(ts || Date.now())) }
+    }})
+  }).then(function(r){
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.text();
+  }).then(function(){
+    c.busy = false; c.lastError = ''; c.saveCount = (c.saveCount || 0) + 1; c.docExists = true;
+    if(state.cloud === c){
+      if(c.pending != null) flushPush();
+      else cloudSetStatus('synced');
+    }
+  }).catch(function(err){
+    c.busy = false;
+    c.lastError = String((err && err.message) || err || 'network error');
+    if(c.pending == null) c.pending = payload;
+    if(state.cloud === c) cloudSetStatus('offline');
+  });
+}
+
+function fromFsValue(v){
+  if(v == null) return null;
+  if(v.stringValue != null) return v.stringValue;
+  if(v.integerValue != null) return Number(v.integerValue);
+  if(v.doubleValue != null) return Number(v.doubleValue);
+  if(v.booleanValue != null) return !!v.booleanValue;
+  if(v.nullValue != null) return null;
+  if(v.arrayValue) return (v.arrayValue.values || []).map(fromFsValue);
+  if(v.mapValue) return fromFsMap(v.mapValue.fields || {});
+  return null;
+}
+function fromFsMap(fields){
+  var o = {};
+  Object.keys(fields || {}).forEach(function(k){ o[k] = fromFsValue(fields[k]); });
+  return o;
+}
+function fsInt(f){
+  if(!f) return 0;
+  if(f.integerValue != null) return Number(f.integerValue) || 0;
+  if(f.doubleValue != null) return Number(f.doubleValue) || 0;
+  return 0;
+}
+function parseDoc(doc){
+  var out = { content:null, contentTs:0, progress:null, progressTs:0 };
+  var fields = (doc && doc.fields) || {};
+  // content (written by the uploader / 락교): `payload` JSON string, plus a few friendly aliases
+  var contentKeys = ['payload','content','data','json','vocab'];
+  for(var i=0;i<contentKeys.length && !out.content;i++){
+    var f = fields[contentKeys[i]];
+    if(!f) continue;
+    if(f.stringValue != null){ try { out.content = normalizeContentRecord(JSON.parse(f.stringValue)); } catch(e){} }
+    else if(f.mapValue){ out.content = normalizeContentRecord(fromFsValue(f)); }
+  }
+  if(!out.content){
+    var direct = {};
+    ['words','stories','sessions'].forEach(function(k){
+      if(fields[k]){
+        if(fields[k].stringValue){ try { direct[k] = JSON.parse(fields[k].stringValue); } catch(e){} }
+        else direct[k] = fromFsValue(fields[k]);
+      }
+    });
+    if(direct.words || direct.stories || direct.sessions) out.content = normalizeContentRecord(direct);
+  }
+  out.contentTs = fsInt(fields.updatedAt) || fsInt(fields.contentUpdatedAt);
+  // progress (written by this app)
+  var pf = fields.progress || fields.progressJson;
+  if(pf){
+    if(pf.stringValue != null){ try { out.progress = normalizeProgress(JSON.parse(pf.stringValue)); } catch(e){} }
+    else if(pf.mapValue){ out.progress = normalizeProgress(fromFsValue(pf)); }
+  }
+  if(!out.progress && (fields.mastered || fields.quiz)){
+    out.progress = normalizeProgress({ mastered: fields.mastered ? fromFsValue(fields.mastered) : {}, quiz: fields.quiz ? fromFsValue(fields.quiz) : {} });
+  }
+  out.progressTs = fsInt(fields.progressUpdatedAt) || fsInt(fields.progressAt);
+  if(out.progress && !out.progressTs) out.progressTs = Number(out.progress.ts) || 0;
+  return out;
+}
+
+async function loadBase(id){
+  var src = id === 'hoo' ? 'data/hoo.json' : null;
+  if(!src) return null;
+  try {
+    var r = await fetch(src, { cache:'no-cache' });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    var raw = await r.json();
+    var norm = normalizeContentRecord(raw);
+    writeJSON(STORE.base + id, raw);
+    return norm;
+  } catch(e){
+    var cached = readJSON(STORE.base + id, null) || baseCache[id] || null;
+    return cached ? normalizeContentRecord(cached) : null;
+  }
+}
+
+async function fetchCloudDoc(id, myCloud){
+  var url = FS_ROOT + DOC_IDS[id];
+  try {
+    var r = await fetch(url, { headers:{'Accept':'application/json'}, cache:'no-store' });
+    if(r.status === 404){
+      myCloud.ready = true; myCloud.docExists = false;
+      if(state.cloud === myCloud) onCloudDoc(id, null, myCloud);
+      return;
+    }
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    var doc = await r.json();
+    myCloud.ready = true;
+    myCloud.docExists = true;
+    if(state.cloud === myCloud) onCloudDoc(id, doc, myCloud);
+  } catch(err){
+    myCloud.ready = true; myCloud.lastError = String((err && err.message) || err);
+    if(state.cloud === myCloud) cloudSetStatus('offline');
+  }
+}
+function hasFields(doc){ return !!(doc && doc.fields && Object.keys(doc.fields).length); }
+
+function onCloudDoc(id, doc, myCloud){
+  var parsed = parseDoc(doc);
+  // 1) content from Firestore
+  if(parsed.content){
+    var sigBefore = contentSig(state.content);
+    writeJSON(STORE.content + id, parsed.content);
+    var merged = mergeContent(baseCache[id] || null, parsed.content);
+    if(contentSig(merged) !== sigBefore){
+      state.content = merged;
+      if(state.profile === id){
+        renderVocabPanel(); renderStoryPanel();
+        if(!state.quiz) renderQuizPanel();
+      }
+    }
+  }
+  // 2) progress merge (newer timestamp wins)
+  var local = readJSON(STORE.progress + id, null);
+  local = local ? normalizeProgress(local) : null;
+  var cloudP = parsed.progress;
+  if(cloudP && !cloudP.ts) cloudP.ts = parsed.progressTs || 0;
+
+  if(cloudP && (!local || (cloudP.ts || 0) > (local.ts || 0))){
+    state.progress = cloudP;
+    writeJSON(STORE.progress + id, cloudP);
+    if(state.profile === id){ renderVocabPanel(); if(!state.quiz) renderQuizPanel(); }
+    cloudSetStatus('synced');
+  } else if(local && (!cloudP || (local.ts || 0) > (cloudP.ts || 0))){
+    state.progress = local;
+    if(isUnlocked(id)){
+      myCloud.pending = JSON.stringify(local);
+      cloudSetStatus('saving');
+      flushPush();
+    } else {
+      cloudSetStatus('auto');
+    }
+  } else {
+    if(local) state.progress = local;
+    cloudSetStatus(cloudP ? 'synced' : 'auto');
+  }
+}
+
+/* =========================================================
+   PROFILE / NAV
+   ========================================================= */
+function profileCardHTML(p, small, isCur){
+  var countTxt = '';
+  if(p.id === 'hoo'){
+    var base = baseCache.hoo;
+    if(base && base.words && base.words.length) countTxt = '<span class="pick-count">' + base.words.length + '단어</span>';
+  }
+  return '<button class="pick-card' + (small ? ' small' : '') + (isCur ? ' cur' : '') + '" data-action="pick-profile" data-profile="' + p.id + '">'
+    + '<span class="avatar">' + esc(p.avatar) + '</span>'
+    + '<span class="pick-info">'
+    +   '<span class="pick-name">' + esc(p.name)
+    +     '<span class="pick-grade' + (p.mid ? ' mid' : '') + '">' + esc(p.grade) + '</span>'
+    +     (p.mid ? '<span class="pick-mid">중등</span>' : '')
+    +     (isCur ? '<span class="pick-cur-tag">지금</span>' : '')
+    +   '</span>'
+    +   '<span class="pick-theme">' + esc(p.nick) + ' · <span class="theme-badge">' + p.themeEmoji + ' ' + esc(p.themeLabel) + '</span></span>'
+    + '</span>'
+    + countTxt
+    + '<span class="chev">' + IC.chevRight + '</span>'
+    + '</button>';
+}
+function renderPickList(){
+  $('pickList').innerHTML = PROFILE_ORDER.map(function(id){ return profileCardHTML(PROFILES[id], false, false); }).join('');
+}
+function renderSheetProfiles(){
+  if($('sheetBackdrop').hidden) return;
+  $('sheetProfiles').innerHTML = PROFILE_ORDER.map(function(id){ return profileCardHTML(PROFILES[id], true, id === state.profile); }).join('');
+}
+function showPickScreen(){
+  state.profile = null;
+  $('main').hidden = true;
+  $('pickScreen').hidden = false;
+  renderPickList();
+  window.scrollTo(0, 0);
+}
+function hidePickScreen(){
+  $('pickScreen').hidden = true;
+  $('main').hidden = false;
+}
+
+function stopAllAudio(){
+  try { document.querySelectorAll('audio').forEach(function(a){ try { a.pause(); } catch(e){} }); } catch(e){}
+  try { if(window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e){}
+}
+
+function openProfile(id){
+  if(!PROFILES[id]) return;
+  closeAllSheets();
+  stopAllAudio();
+  storageSet(STORE.profile, id);
+  state.profile = id;
+  state.tab = 'vocab';
+  state.filter = 'all';
+  state.expanded = {};
+  state.quizPrefs = { mode:'meaning', priority:true };
+  state.quiz = null;
+  state.pendingUnlock = null;
+  state.progress = readJSON(STORE.progress + id, null);
+  state.progress = state.progress ? normalizeProgress(state.progress) : null;
+  state.cloud = freshCloud();
+  var cachedCloud = readJSON(STORE.content + id, null);
+  state.content = mergeContent(baseCache[id] || null, cachedCloud);
+  hidePickScreen();
+  renderTopbar();
+  renderModeBadge();
+  applyTabVisibility();
+  renderVocabPanel();
+  renderStoryPanel();
+  renderQuizPanel();
+  renderCloudPill();
+  window.scrollTo(0, 0);
+  loadProfileData(id);
+}
+
+async function loadProfileData(id){
+  var myCloud = state.cloud;
+  var base = await loadBase(id);
+  if(base) baseCache[id] = base;
+  if(state.profile !== id) return;
+  var cachedCloud = readJSON(STORE.content + id, null);
+  var merged = mergeContent(base, cachedCloud);
+  if(contentSig(merged) !== contentSig(state.content)){
+    state.content = merged;
+    renderVocabPanel(); renderStoryPanel();
+    if(!state.quiz) renderQuizPanel();
+  }
+  await fetchCloudDoc(id, myCloud);
+}
+
+function renderTopbar(){
+  var p = PROFILES[state.profile];
+  if(!p) return;
+  $('chipAvatar').textContent = p.avatar;
+  $('chipName').textContent = p.name;
+  $('chipGrade').textContent = p.grade;
+  $('chipMid').hidden = !p.mid;
+}
+function renderModeBadge(){
+  if(!state.profile) return;
+  $('modeBadge').hidden = isUnlocked(state.profile);
+}
+function applyTabVisibility(){
+  ['vocab','story','quiz'].forEach(function(t){
+    $('panel-' + t).hidden = (state.tab !== t);
+  });
+  document.querySelectorAll('.tab').forEach(function(b){
+    var on = b.getAttribute('data-tab') === state.tab;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+function switchTab(tab){
+  if(state.tab === tab) return;
+  state.tab = tab;
+  applyTabVisibility();
+  if(tab === 'quiz') renderQuizPanel();
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   VOCAB TAB
+   ========================================================= */
+function filteredWords(){
+  var ws = state.content.words || [];
+  if(state.filter === 'repeated') return ws.filter(isRepeated);
+  if(state.filter === 'proper') return ws.filter(function(w){ return w.type === 'proper'; });
+  return ws;
+}
+
+function renderVocabPanel(){
+  if(!state.profile) return;
+  var p = PROFILES[state.profile];
+  var words = state.content.words || [];
+  var hasWords = words.length > 0;
+  $('vocabEmpty').hidden = hasWords;
+  $('vocabBody').hidden = !hasWords;
+  if(!hasWords){
+    $('vocabEmpty').innerHTML = emptyHTML('vocab', p);
+    updatePrintArea();
+    return;
+  }
+  renderHero();
+  updateVocabPlayer();
+  renderFilters();
+  renderVocabList();
+  updatePrintArea();
+}
+
+function renderHero(){
+  var words = state.content.words || [];
+  var session = latestSession() || {};
+  var kicker = (session.session ? session.session + '회차 · ' : '') + (session.date || '');
+  $('heroKicker').textContent = kicker.replace(/^ · /,'');
+  $('heroTitle').textContent = session.title || '오늘의 영어 단어장';
+  $('statWords').textContent = words.length;
+  var repeated = words.filter(isRepeated);
+  $('statRepeated').textContent = repeated.length;
+  var mc = masteredCount();
+  $('statMastered').textContent = mc;
+  $('heroStars').innerHTML = repeated.slice().sort(function(a,b){ return (b.count||1) - (a.count||1); })
+    .map(function(w){ return '<span class="star-badge">⭐ ' + esc(w.word) + ' ×' + (w.count || 1) + '</span>'; }).join('');
+  $('heroBarFill').style.width = (words.length ? Math.round(mc / words.length * 100) : 0) + '%';
+}
+
+function updateVocabPlayer(){
+  var session = latestSession();
+  var card = $('vocabPlayerCard');
+  var audio = $('vocabAudio');
+  var url = session && session.vocabAudio ? resolveUrl(session.vocabAudio) : '';
+  if(!url){ card.hidden = true; return; }
+  card.hidden = false;
+  if(audio.dataset.src !== url){
+    audio.dataset.src = url;
+    audio.dataset.rate = '1';
+    try { audio.pause(); } catch(e){}
+    audio.src = url;
+    try { audio.load(); } catch(e){}
+    $('vocabPlayerTitle').textContent = session.vocabAudioTitle || '전체 3번 듣기';
+    $('vocabDur').textContent = session.vocabDurationText || '0:00';
+    $('vocabCur').textContent = '0:00';
+    var seek = $('vocabSeek'); seek.value = 0; setSeekFill(seek, 0);
+    var btn = $('vocabPlay'); btn.classList.remove('playing'); btn.setAttribute('aria-label', '재생');
+    card.classList.remove('is-playing');
+    var sp = $('vocabSpeed'); sp.textContent = '1.0x'; sp.classList.remove('on'); sp.setAttribute('aria-pressed', 'false');
+  }
+}
+
+function setSeekFill(seek, value){
+  var pct = Math.max(0, Math.min(100, Number(value) / 10));
+  seek.style.setProperty('--p', pct + '%');
+}
+
+function renderFilters(){
+  var words = state.content.words || [];
+  var counts = {
+    all: words.length,
+    repeated: words.filter(isRepeated).length,
+    proper: words.filter(function(w){ return w.type === 'proper'; }).length
+  };
+  var defs = [['all','전체'],['repeated','⭐ 반복 단어'],['proper','고유명사']];
+  $('filters').innerHTML = defs.map(function(d){
+    var on = state.filter === d[0];
+    return '<button class="filter' + (on ? ' active' : '') + '" data-action="filter" data-filter="' + d[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + d[1] + ' <span class="cnt">' + counts[d[0]] + '</span></button>';
+  }).join('');
+}
+
+function wordCardHTML(w){
+  var key = w.key;
+  var m = !!progressMastered()[key];
+  var ex = !!state.expanded[key];
+  var rep = Number(w.count) || 1;
+  var star = rep > 1 ? '<span class="wc-star">⭐ ×' + rep + '</span>' : '';
+  var proper = w.type === 'proper' ? '<span class="wc-tag">고유명사</span>' : '';
+  var pron = w.pronunciation_kr ? '<span class="wc-pron">' + esc(w.pronunciation_kr) + '</span>' : '';
+  var bookPron = w.book_pronunciation ? '<span class="wc-bookpron">' + esc(w.book_pronunciation) + '</span>' : '';
+  var hasExample = !!(w.example_en || w.example_kr || w.note);
+  var example = '';
+  if(hasExample){
+    example = '<div class="wc-example"' + (ex ? '' : ' hidden') + '>'
+      + (w.example_en ? '<p class="ex-en">' + esc(w.example_en) + '</p>' : '')
+      + (w.example_kr ? '<p class="ex-kr">' + esc(w.example_kr) + '</p>' : '')
+      + (w.note ? '<p class="ex-note">💡 ' + esc(w.note) + '</p>' : '')
+      + '</div>';
+  }
+  return '<article class="word-card' + (m ? ' is-mastered' : '') + '" data-word="' + escAttr(w.word) + '" data-key="' + escAttr(key) + '">'
+    + '<div class="wc-main">'
+    +   '<div class="wc-text">'
+    +     '<div class="wc-top"><h3 class="wc-word">' + esc(w.word) + '</h3>' + star + '</div>'
+    +     (pron || proper || bookPron ? '<div class="wc-subline">' + pron + proper + bookPron + '</div>' : '')
+    +     '<p class="wc-meaning">' + esc(w.meaning_kr || '') + '</p>'
+    +   '</div>'
+    +   '<div class="wc-actions">'
+    +     '<button class="icon-btn listen" data-action="listen" data-word="' + escAttr(w.word) + '" aria-label="' + escAttr(w.word) + ' 3번 듣기">' + IC.speaker + '</button>'
+    +     '<button class="icon-btn mastered" data-action="mastered" data-word="' + escAttr(w.word) + '" aria-pressed="' + (m ? 'true' : 'false') + '" aria-label="' + escAttr(w.word) + ' 암기 완료">' + IC.check + '</button>'
+    +   '</div>'
+    + '</div>'
+    + (hasExample ? '<button class="wc-more" data-action="toggle-example" data-word="' + escAttr(w.word) + '" aria-expanded="' + (ex ? 'true' : 'false') + '">' + (ex ? '예문 접기' : '예문 보기') + IC.chevDown + '</button>' + example : '')
+    + '</article>';
+}
+
+function renderVocabList(){
+  var list = filteredWords();
+  var html = list.map(wordCardHTML).join('');
+  if(!html) html = '<div class="list-empty">조건에 맞는 단어가 없어요</div>';
+  $('vocabList').innerHTML = html;
+  $('listCount').textContent = list.length + '개';
+}
+
+function setFilter(f){
+  state.filter = f;
+  renderFilters();
+  renderVocabList();
+}
+function toggleExample(word){
+  var k = wordKey(word);
+  state.expanded[k] = !state.expanded[k];
+  renderVocabList();
+}
+function toggleMastered(word){
+  var w = wordByKey(word); if(!w) return;
+  var p = ensureProgress();
+  var k = w.key;
+  if(p.mastered[k]) delete p.mastered[k]; else p.mastered[k] = true;
+  touchProgress();
+  renderVocabPanel();
+  if(p.mastered[k]) toast(w.word + ' 암기 완료! ⭐');
+  else toast(w.word + ' 암기 해제');
+}
+
+/* =========================================================
+   SPEECH (Web Speech API — en-US)
+   ========================================================= */
+function pickVoice(){
+  try {
+    var synth = window.speechSynthesis;
+    if(!synth) return null;
+    var voices = synth.getVoices() || [];
+    var enUs = voices.filter(function(v){ return /^en[-_]US/i.test(v.lang || ''); });
+    var pref = ['Samantha','Google US English','Microsoft Aria','Microsoft Jenny','Zoe','Karen','Alex'];
+    for(var i=0;i<pref.length;i++){
+      for(var j=0;j<enUs.length;j++){ if(enUs[j].name && enUs[j].name.indexOf(pref[i]) >= 0) return enUs[j]; }
+    }
+    if(enUs.length) return enUs[0];
+    var anyEn = voices.filter(function(v){ return /^en/i.test(v.lang || ''); });
+    return anyEn.length ? anyEn[0] : null;
+  } catch(e){ return null; }
+}
+
+function speakSequence(text, times, rate, done){
+  times = times || 1; rate = rate || 0.72;
+  speechLog.push({ text:text, times:times, rate:rate, at:Date.now() });
+  if(speechLog.length > 60) speechLog.shift();
+  if(!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function'){
+    toast('이 기기에서는 읽어주기를 지원하지 않아요');
+    if(done) done();
+    return false;
+  }
+  try { window.speechSynthesis.cancel(); } catch(e){}
+  var i = 0;
+  function next(){
+    if(i >= times){ if(done) done(); return; }
+    i++;
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = rate;
+    u.pitch = 1.03;
+    var v = pickVoice();
+    if(v) u.voice = v;
+    u.onend = function(){ setTimeout(next, i < times ? 480 : 0); };
+    u.onerror = function(){ setTimeout(next, 180); };
+    try { window.speechSynthesis.speak(u); } catch(e){ setTimeout(next, 180); }
+  }
+  try { next(); } catch(e){ if(done) done(); }
+  return true;
+}
+
+function speakWordFromButton(btn, word, times, rate){
+  // Visual "speaking" state with a safety timeout (headless browsers may never fire onend).
+  try { document.querySelectorAll('.icon-btn.speaking').forEach(function(b){ b.classList.remove('speaking'); }); } catch(e){}
+  if(btn) btn.classList.add('speaking');
+  clearTimeout(speechTimer);
+  speechTimer = setTimeout(function(){ if(btn) btn.classList.remove('speaking'); }, (times || 3) * 1500 + 900);
+  speakSequence(word, times || 3, rate || 0.72, function(){
+    if(btn) btn.classList.remove('speaking');
+  });
+}
+
+/* =========================================================
+   STORY TAB (audio + script with highlighted words)
+   ========================================================= */
+function buildHighlightRegex(words){
+  var keys = (words || []).map(function(w){ return w.word; }).filter(Boolean).sort(function(a,b){ return b.length - a.length; });
+  if(!keys.length) return null;
+  var parts = keys.map(function(w){
+    var e = String(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+    return e + '(?:ed|es|s|ing)?';
+  });
+  try { return new RegExp('\\b(' + parts.join('|') + ')\\b', 'gi'); } catch(e){ return null; }
+}
+function findWordForMatch(match, words){
+  var ml = wordKey(match), best = null;
+  (words || []).forEach(function(w){
+    var k = wordKey(w.word); if(!k) return;
+    if(ml === k || (ml.indexOf(k) === 0 && ml.length <= k.length + 3)){
+      if(!best || wordKey(best.word).length < k.length) best = w;
+    }
+  });
+  return best;
+}
+function highlightText(text, words, re){
+  var out = '', last = 0, m;
+  re.lastIndex = 0;
+  while((m = re.exec(text))){
+    out += esc(text.slice(last, m.index));
+    var rec = findWordForMatch(m[0], words);
+    if(rec){
+      out += '<mark class="hw" data-action="hw" data-word="' + escAttr(rec.word) + '">' + esc(m[0]) + '</mark>';
+    } else {
+      out += esc(m[0]);
+    }
+    last = m.index + m[0].length;
+    if(m.index === re.lastIndex) re.lastIndex++;
+  }
+  out += esc(text.slice(last));
+  return out;
+}
+function parseScript(raw, words){
+  var text = '';
+  if(Array.isArray(raw)){
+    text = raw.map(function(x){ return typeof x === 'string' ? x : ((x.who ? x.who + ': ' : '') + (x.text || x.script || '')); }).join('\n');
+  } else text = String(raw || '');
+  var lines = text.split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+  var re = buildHighlightRegex(words);
+  var out = [];
+  lines.forEach(function(line){
+    var m = line.match(/^(Native|Teacher|Narrator|Kid|Student)\s*:\s*([\s\S]*)$/i);
+    var who = 'native', body = line;
+    if(m){ who = /^teacher$/i.test(m[1]) ? 'teacher' : 'native'; body = m[2]; }
+    body = body.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    if(!body) return;
+    var html = re ? highlightText(body, words, re) : esc(body);
+    out.push({ who:who, html:html });
+  });
+  return out;
+}
+
+function storyPlayerHTML(s){
+  var id = escAttr(s.id);
+  return '<div class="player story-player" data-player-story="' + id + '">'
+    + '<div class="player-head">'
+    +   '<div class="player-title"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span>🎧 단어 동화 듣기</span></div>'
+    +   '<button class="speed-btn" data-action="speed-story" data-story="' + id + '" aria-label="재생 속도">1.0x</button>'
+    + '</div>'
+    + '<div class="player-body">'
+    +   '<button class="play-btn" data-action="play-story" data-story="' + id + '" aria-label="' + escAttr(s.title || '단어 동화') + ' 재생">'
+    +     '<span class="ic-play">' + IC.play + '</span><span class="ic-pause">' + IC.pause + '</span>'
+    +   '</button>'
+    +   '<div class="player-col">'
+    +     '<input class="seek" type="range" min="0" max="1000" value="0" step="1" data-player="story" data-story="' + id + '" aria-label="재생 위치">'
+    +     '<div class="times"><span class="cur">0:00</span><span class="dur">' + esc(s.durationText || '0:00') + '</span></div>'
+    +   '</div>'
+    + '</div>'
+    + '<audio class="story-audio" data-story="' + id + '" src="' + escAttr(resolveUrl(s.audio)) + '" preload="metadata" playsinline></audio>'
+    + '</div>';
+}
+
+function storyCardHTML(s){
+  var id = escAttr(s.id);
+  var metaBits = [];
+  if(s.subtitle) metaBits.push(esc(s.subtitle));
+  if(s.durationText) metaBits.push(esc(s.durationText));
+  var scriptHTML = '';
+  if(s.script){
+    var paras = parseScript(s.script, state.content.words || []);
+    if(paras.length){
+      scriptHTML = '<div class="script" id="script-' + id + '" hidden>'
+        + '<div class="script-info" id="scriptInfo-' + id + '" hidden></div>'
+        + '<p class="script-hint">초록 단어를 누르면 뜻이 보여요</p>'
+        + paras.map(function(pr){
+            return '<p class="script-p"><span class="spk ' + pr.who + '">' + (pr.who === 'teacher' ? '선생님' : '원어민') + '</span>' + pr.html + '</p>';
+          }).join('')
+        + '</div>';
+    }
+  }
+  return '<article class="story-card" data-story="' + id + '">'
+    + '<div class="story-head">'
+    +   '<span class="story-date">' + esc(s.date || '') + '</span>'
+    +   '<h2 class="story-title">' + esc(s.title || '단어 동화') + '</h2>'
+    +   (metaBits.length ? '<div class="story-meta">' + metaBits.join(' · ') + '</div>' : '')
+    + '</div>'
+    + (s.audio ? storyPlayerHTML(s) : '')
+    + (scriptHTML ? '<div class="story-foot"><button class="script-toggle" data-action="toggle-script" data-story="' + id + '" aria-expanded="false"><span>📖 영어 본문 보기</span>' + IC.chevDown + '</button></div>' + scriptHTML : '')
+    + '</article>';
+}
+
+function renderStoryPanel(){
+  if(!state.profile) return;
+  var p = PROFILES[state.profile];
+  var list = $('storyList'), empty = $('storyEmpty');
+  var stories = (state.content.stories || []).slice().sort(function(a,b){ return String(b.date || '').localeCompare(String(a.date || '')); });
+  if(!stories.length){
+    list.hidden = true; list.innerHTML = '';
+    empty.hidden = false; empty.innerHTML = emptyHTML('story', p);
+    return;
+  }
+  empty.hidden = true; empty.innerHTML = '';
+  list.hidden = false;
+  list.innerHTML = stories.map(storyCardHTML).join('');
+  list.querySelectorAll('.story-audio').forEach(bindAudio);
+}
+
+function toggleScript(storyId, btn){
+  var card = document.querySelector('.story-card[data-story="' + storyId + '"]');
+  if(!card) return;
+  var script = card.querySelector('.script');
+  if(!script) return;
+  var open = script.hidden;
+  script.hidden = !open;
+  var toggle = card.querySelector('.script-toggle');
+  if(toggle){
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var sp = toggle.querySelector('span');
+    if(sp) sp.textContent = open ? '📖 영어 본문 접기' : '📖 영어 본문 보기';
+  }
+}
+
+function showWordInfo(word, markEl){
+  var w = wordByKey(word); if(!w) return;
+  var script = markEl.closest('.script'); if(!script) return;
+  var info = script.querySelector('.script-info'); if(!info) return;
+  script.querySelectorAll('mark.hw.on').forEach(function(m){ m.classList.remove('on'); });
+  markEl.classList.add('on');
+  info.hidden = false;
+  info.innerHTML = '<span class="si-word">' + esc(w.word) + '</span>'
+    + (w.pronunciation_kr ? '<span class="si-pron">' + esc(w.pronunciation_kr) + '</span>' : '')
+    + '<span class="si-sep">·</span><span class="si-mean">' + esc(w.meaning_kr) + '</span>'
+    + '<button class="si-speak" data-action="listen-word" data-word="' + escAttr(w.word) + '" aria-label="' + escAttr(w.word) + ' 듣기">' + IC.speaker + '</button>';
+}
+
+/* =========================================================
+   AUDIO PLAYERS (vocab + story)
+   ========================================================= */
+function playerRoot(kind, storyId){
+  if(kind === 'vocab') return $('vocabPlayerCard');
+  var cards = document.querySelectorAll('.story-card');
+  for(var i=0;i<cards.length;i++){ if(cards[i].getAttribute('data-story') === storyId) return cards[i].querySelector('.player'); }
+  return null;
+}
+function pauseOtherAudio(a){
+  try {
+    document.querySelectorAll('audio').forEach(function(x){ if(x !== a && !x.paused){ try { x.pause(); } catch(e){} } });
+  } catch(e){}
+}
+function bindAudio(a){
+  if(!a || a.dataset.bound === '1') return;
+  a.dataset.bound = '1';
+  if(!a.dataset.rate) a.dataset.rate = '1';
+  a.addEventListener('play', function(){
+    pauseOtherAudio(a);
+    var root = a.closest('.player'); if(!root) return;
+    root.classList.add('is-playing');
+    var btn = root.querySelector('.play-btn');
+    if(btn){ btn.classList.add('playing'); btn.setAttribute('aria-label', '일시정지'); }
+  });
+  a.addEventListener('pause', function(){
+    var root = a.closest('.player'); if(!root) return;
+    root.classList.remove('is-playing');
+    var btn = root.querySelector('.play-btn');
+    if(btn){ btn.classList.remove('playing'); btn.setAttribute('aria-label', '재생'); }
+  });
+  a.addEventListener('ended', function(){
+    var root = a.closest('.player'); if(!root) return;
+    root.classList.remove('is-playing');
+    var btn = root.querySelector('.play-btn');
+    if(btn){ btn.classList.remove('playing'); btn.setAttribute('aria-label', '재생'); }
+  });
+  a.addEventListener('timeupdate', function(){
+    var root = a.closest('.player'); if(!root) return;
+    var seek = root.querySelector('.seek');
+    if(a.duration && isFinite(a.duration) && a.duration > 0){
+      var v = Math.round(a.currentTime / a.duration * 1000);
+      if(seek && seek.dataset.dragging !== '1'){ seek.value = v; setSeekFill(seek, v); }
+      var cur = root.querySelector('.cur'); if(cur) cur.textContent = fmtTime(a.currentTime);
+    }
+  });
+  a.addEventListener('loadedmetadata', function(){
+    var root = a.closest('.player'); if(!root) return;
+    if(a.duration && isFinite(a.duration) && a.duration > 0){
+      var dur = root.querySelector('.dur'); if(dur) dur.textContent = fmtTime(a.duration);
+    }
+    try { a.playbackRate = Number(a.dataset.rate || 1) || 1; } catch(e){}
+  });
+  a.addEventListener('error', function(){
+    var root = a.closest('.player'); if(root) root.classList.remove('is-playing');
+  });
+}
+
+function togglePlay(kind, storyId){
+  var root = playerRoot(kind, storyId); if(!root) return;
+  var a = root.querySelector('audio'); if(!a) return;
+  if(a.paused){
+    try {
+      var pr = a.play();
+      if(pr && pr.catch) pr.catch(function(){ toast('소리를 재생할 수 없어요. 다시 눌러 보세요.'); });
+    } catch(e){ toast('소리를 재생할 수 없어요.'); }
+  } else {
+    try { a.pause(); } catch(e){}
+  }
+}
+function cycleSpeed(kind, storyId){
+  var root = playerRoot(kind, storyId); if(!root) return;
+  var a = root.querySelector('audio'); var btn = root.querySelector('.speed-btn');
+  if(!a || !btn) return;
+  var cur = Number(a.dataset.rate || 1);
+  var next = cur === 1 ? 0.85 : 1;
+  a.dataset.rate = String(next);
+  try { a.playbackRate = next; a.defaultPlaybackRate = next; } catch(e){}
+  btn.textContent = next === 0.85 ? '0.85x' : '1.0x';
+  btn.classList.toggle('on', next === 0.85);
+  btn.setAttribute('aria-pressed', next === 0.85 ? 'true' : 'false');
+}
+
+/* =========================================================
+   QUIZ
+   ========================================================= */
+function praiseText(combo){
+  var arr = ['정답! ✨','딱 맞았어요! 🎉','완벽해요! 🌟','최고예요! 🏆','멋져요! 👏'];
+  if(combo >= 3) return '🔥 ' + combo + '콤보! ' + arr[Math.min(arr.length - 1, combo - 1)];
+  return arr[Math.min(arr.length - 1, Math.max(0, combo - 1))];
+}
+
+function buildQuestion(w, mode, allWords){
+  var q = { word:w, options:null };
+  if(mode === 'meaning'){
+    var seen = {}; seen[wordKey(w.meaning_kr)] = true;
+    var pool = [];
+    var others = allWords.filter(function(x){ return x.key !== w.key; });
+    shuffle(others.slice()).forEach(function(x){
+      var mk = wordKey(x.meaning_kr);
+      if(!mk || seen[mk]) return;
+      seen[mk] = true;
+      pool.push({ text:x.meaning_kr, correct:false, key:x.key });
+    });
+    // shuffle deterministically-enough by re-shuffling the original list
+    var distract = pool.slice(0, 3);
+    var opts = distract.concat([{ text:w.meaning_kr, correct:true, key:w.key }]);
+    shuffle(opts);
+    q.options = opts;
+  }
+  return q;
+}
+
+function buildSpelling(wordStr){
+  var chars = String(wordStr || '').split('');
+  var letterIdx = [];
+  chars.forEach(function(c, i){ if(/[A-Za-z]/.test(c)) letterIdx.push(i); });
+  var n = letterIdx.length;
+  var hide = Math.max(1, Math.min(n - 1, Math.round(n * 0.45)));
+  var shuffled = letterIdx.slice(); shuffle(shuffled);
+  var hidden = shuffled.slice(0, hide).sort(function(a,b){ return a - b; });
+  var missing = hidden.map(function(i){ return chars[i]; });
+  var bank = missing.slice();
+  var extraCount = Math.min(3, Math.max(0, 8 - bank.length));
+  var lowerMissing = {};
+  missing.forEach(function(c){ lowerMissing[c.toLowerCase()] = true; });
+  var guard = 0;
+  while(extraCount > 0 && guard < 60){
+    guard++;
+    var code = 97 + Math.floor(Math.random() * 26);
+    var ch = String.fromCharCode(code);
+    if(lowerMissing[ch]) continue;
+    bank.push(ch); extraCount--;
+  }
+  shuffle(bank);
+  return { chars:chars, hiddenOrder:hidden, tiles:bank, filled:[], used:{} };
+}
+
+function pickQuestions(pool, n, priority){
+  var arr = pool.slice();
+  shuffle(arr);
+  if(priority){
+    arr.sort(function(a, b){
+      var ra = isRepeated(a) ? 1 : 0, rb = isRepeated(b) ? 1 : 0;
+      return rb - ra; // stable in modern engines → repeated words first, shuffled within groups
+    });
+  }
+  return arr.slice(0, Math.min(n, arr.length));
+}
+
+function currentWrongPool(source){
+  var names = [];
+  if(source === 'wrong'){
+    if(state.quiz && state.quiz.phase === 'result') names = (state.quiz.wrongWords || []).map(function(w){ return w.word; });
+    else names = progressQuiz().lastWrong || [];
+  } else if(source === 'lastwrong'){
+    names = progressQuiz().lastWrong || [];
+  }
+  var seen = {}, out = [];
+  names.forEach(function(nm){
+    var w = wordByKey(nm);
+    if(w && !seen[w.key]){ seen[w.key] = true; out.push(w); }
+  });
+  return out;
+}
+
+function startQuiz(source){
+  var words = state.content.words || [];
+  if(!words.length) return;
+  var pool = words;
+  if(source === 'wrong' || source === 'lastwrong') pool = currentWrongPool(source);
+  if(!pool.length){ toast('틀린 단어가 없어요!'); return; }
+  var mode = state.quizPrefs.mode;
+  var n = (source === 'wrong' || source === 'lastwrong') ? pool.length : Math.min(10, pool.length);
+  var priority = (source === 'wrong' || source === 'lastwrong') ? false : state.quizPrefs.priority;
+  var picked = pickQuestions(pool, n, priority);
+  var questions = picked.map(function(w){ return buildQuestion(w, mode, words); });
+  if(mode === 'meaning'){
+    // put the correct option back in random position (buildQuestion already shuffles)
+  }
+  state.quiz = {
+    phase:'play', source:source, mode:mode, questions:questions, idx:0,
+    correct:0, wrongWords:[], log:[], combo:0, bestCombo:0,
+    answered:false, selected:null, lastOk:null, timer:0, spelling:null
+  };
+  if(mode === 'spelling') state.quiz.spelling = buildSpelling(questions[0].word.word);
+  renderQuizPanel();
+  scrollTopQuiz();
+}
+function scrollTopQuiz(){
+  try { window.scrollTo(0, 0); } catch(e){}
+}
+function setQuizMode(mode){
+  state.quizPrefs.mode = mode === 'spelling' ? 'spelling' : 'meaning';
+  renderQuizPanel();
+}
+function togglePriority(){
+  state.quizPrefs.priority = !state.quizPrefs.priority;
+  renderQuizPanel();
+}
+function quitQuiz(){
+  if(state.quiz) clearTimeout(state.quiz.timer);
+  state.quiz = null;
+  renderQuizPanel();
+  scrollTopQuiz();
+}
+function recordAnswer(w, ok){
+  if(!isUnlocked(state.profile)) return;
+  var p = ensureProgress();
+  var pz = p.quiz;
+  var k = w.key;
+  pz.byWord = pz.byWord || {};
+  var rec = pz.byWord[k] || { c:0, w:0, last:null };
+  if(ok){ rec.c++; pz.totalCorrect++; } else { rec.w++; pz.totalWrong++; }
+  rec.last = new Date().toISOString();
+  pz.byWord[k] = rec;
+  var q = state.quiz;
+  if(q && q.combo > (pz.bestCombo || 0)) pz.bestCombo = q.combo;
+  touchProgress();
+}
+function applyAnswer(w, ok){
+  var q = state.quiz;
+  if(ok){
+    q.correct++; q.combo++;
+    if(q.combo > q.bestCombo) q.bestCombo = q.combo;
+  } else {
+    q.combo = 0;
+    var dup = q.wrongWords.some(function(x){ return x.key === w.key; });
+    if(!dup) q.wrongWords.push(w);
+  }
+  q.log.push({ word:w.word, ok:ok });
+  recordAnswer(w, ok);
+}
+function scheduleNext(){
+  var q = state.quiz; if(!q) return;
+  clearTimeout(q.timer);
+  q.timer = setTimeout(function(){
+    if(state.quiz !== q || !q.answered) return;
+    nextQuestion();
+  }, 850);
+}
+function answerMeaning(idx){
+  var q = state.quiz;
+  if(!q || q.phase !== 'play' || q.answered) return;
+  var cur = q.questions[q.idx];
+  var opt = cur.options && cur.options[idx];
+  if(!opt) return;
+  q.answered = true; q.selected = idx; q.lastOk = !!opt.correct;
+  applyAnswer(cur.word, q.lastOk);
+  renderQuizPanel();
+  if(q.lastOk) scheduleNext();
+}
+function pickSpellTile(tileIdx){
+  var q = state.quiz;
+  if(!q || q.phase !== 'play' || q.mode !== 'spelling' || q.answered) return;
+  var sp = q.spelling; if(!sp) return;
+  if(sp.used[tileIdx]) return;
+  if(sp.filled.length >= sp.hiddenOrder.length) return;
+  sp.used[tileIdx] = true;
+  sp.filled.push(tileIdx);
+  var done = sp.filled.length === sp.hiddenOrder.length;
+  var ok = false;
+  if(done){
+    ok = sp.hiddenOrder.every(function(chIdx, n){
+      var letter = sp.tiles[sp.filled[n]];
+      return String(letter).toLowerCase() === String(sp.chars[chIdx]).toLowerCase();
+    });
+    q.answered = true;
+    q.selected = null;
+    q.lastOk = ok;
+    applyAnswer(q.questions[q.idx].word, ok);
+  }
+  renderQuizPanel();
+  if(done && ok) scheduleNext();
+}
+function eraseSpellTile(){
+  var q = state.quiz;
+  if(!q || q.phase !== 'play' || q.mode !== 'spelling' || q.answered) return;
+  var sp = q.spelling; if(!sp || !sp.filled.length) return;
+  var ti = sp.filled.pop();
+  sp.used[ti] = false;
+  renderQuizPanel();
+}
+function nextQuestion(){
+  var q = state.quiz; if(!q || q.phase !== 'play') return;
+  clearTimeout(q.timer);
+  if(q.idx + 1 >= q.questions.length){ finishQuiz(); return; }
+  q.idx++; q.answered = false; q.selected = null; q.lastOk = null;
+  if(q.mode === 'spelling') q.spelling = buildSpelling(q.questions[q.idx].word.word);
+  renderQuizPanel();
+  scrollTopQuiz();
+}
+function finishQuiz(){
+  var q = state.quiz; if(!q) return;
+  clearTimeout(q.timer);
+  q.phase = 'result';
+  if(isUnlocked(state.profile)){
+    var p = ensureProgress();
+    var pz = p.quiz;
+    pz.rounds = (pz.rounds || 0) + 1;
+    pz.lastRound = { mode:q.mode, total:q.questions.length, correct:q.correct, date:new Date().toISOString().slice(0, 10) };
+    pz.lastWrong = q.wrongWords.map(function(w){ return w.word; });
+    pz.bestCombo = Math.max(pz.bestCombo || 0, q.bestCombo || 0);
+    touchProgress();
+  }
+  renderQuizPanel();
+  scrollTopQuiz();
+}
+function spellPatternHTML(q){
+  var sp = q.spelling; if(!sp) return '';
+  var chars = sp.chars;
+  var out = '';
+  for(var i=0;i<chars.length;i++){
+    var ch = chars[i];
+    if(!/[A-Za-z]/.test(ch)){ out += '<span class="p-space"></span>'; continue; }
+    var hIdx = sp.hiddenOrder.indexOf(i);
+    if(hIdx < 0){ out += '<span class="p-char fixed">' + esc(ch) + '</span>'; continue; }
+    var letter = '';
+    var cls = 'p-char blank';
+    if(q.answered){
+      letter = ch;
+      cls += q.lastOk ? ' correct' : ' wrong';
+    } else if(sp.filled.length > hIdx){
+      letter = sp.tiles[sp.filled[hIdx]];
+      cls += ' filled';
+    }
+    out += '<span class="' + cls + '">' + esc(letter) + '</span>';
+  }
+  return out;
+}
+
+function quizSetupHTML(){
+  var prefs = state.quizPrefs;
+  var pz = progressQuiz();
+  var words = state.content.words || [];
+  var n = Math.min(10, words.length);
+  var statsBits = [];
+  if(pz.bestCombo) statsBits.push('<span class="res-chip">🔥 최고 ' + pz.bestCombo + '콤보</span>');
+  if(pz.totalCorrect || pz.totalWrong) statsBits.push('<span class="res-chip">✅ 맞힌 단어 ' + (pz.totalCorrect || 0) + '</span>');
+  if(pz.rounds) statsBits.push('<span class="res-chip">🎯 ' + pz.rounds + '판 풀었어요</span>');
+  var lastWrong = (pz.lastWrong || []).filter(function(w){ return !!wordByKey(w); });
+  return ''
+    + '<div class="page-head"><h2 class="page-title">✏️ 퀴즈</h2><p class="page-sub">단어를 맞히고 콤보를 쌓아 봐요!</p></div>'
+    + '<div class="quiz-card">'
+    +   '<div class="q-label">퀴즈 종류</div>'
+    +   '<div class="mode-grid">'
+    +     '<button class="mode-card' + (prefs.mode === 'meaning' ? ' active' : '') + '" data-action="quiz-mode" data-mode="meaning" aria-pressed="' + (prefs.mode === 'meaning' ? 'true' : 'false') + '"><span class="m-emoji">🇰🇷</span><b>뜻 맞추기</b><small>4지선다</small></button>'
+    +     '<button class="mode-card' + (prefs.mode === 'spelling' ? ' active' : '') + '" data-action="quiz-mode" data-mode="spelling" aria-pressed="' + (prefs.mode === 'spelling' ? 'true' : 'false') + '"><span class="m-emoji">🔤</span><b>스펠링 빈칸</b><small>글자 채우기</small></button>'
+    +   '</div>'
+    +   '<button class="opt-row" id="optPriority" data-action="quiz-priority" aria-pressed="' + (prefs.priority ? 'true' : 'false') + '"><span>⭐ 반복 단어 먼저</span><span class="switch"></span></button>'
+    +   '<button class="btn-primary" id="quizStart" data-action="quiz-start">' + n + '문제 시작하기</button>'
+    +   (lastWrong.length ? '<button class="btn-ghost" id="retryLastWrong" data-action="quiz-retry-lastwrong">지난번 틀린 단어 다시 풀기 (' + lastWrong.length + ')</button>' : '')
+    + '</div>'
+    + (statsBits.length ? '<div class="quiz-stats">' + statsBits.join('') + '</div>' : '');
+}
+
+function quizPlayHTML(){
+  var q = state.quiz;
+  var cur = q.questions[q.idx];
+  var w = cur.word;
+  var total = q.questions.length;
+  var pct = Math.round(q.idx / total * 100);
+  var combo = q.combo >= 2 ? '<span class="combo-badge" id="comboBadge">🔥 ' + q.combo + '콤보</span>' : '<span class="combo-badge" id="comboBadge" hidden></span>';
+  var head = ''
+    + '<div class="q-top">'
+    +   '<button class="q-quit" id="quizQuit" data-action="quiz-quit" aria-label="퀴즈 그만하기">' + IC.close + '</button>'
+    +   '<div class="q-progress"><i id="quizProgressFill" style="width:' + pct + '%"></i></div>'
+    +   '<span class="q-count" id="quizCount">' + (q.idx + 1) + '/' + total + '</span>'
+    + '</div>'
+    + '<div class="q-sub"><span class="q-kind">' + (q.mode === 'meaning' ? '뜻 맞추기' : '스펠링 빈칸') + '</span>' + combo + '</div>';
+  var body = '';
+  if(q.mode === 'meaning'){
+    body = '<div class="q-card">'
+      + '<div class="q-label">이 단어의 뜻은?</div>'
+      + '<div class="q-word-wrap"><h2 class="q-word' + (w.word.length > 9 ? ' small' : '') + '">' + esc(w.word) + '</h2>'
+      +   '<button class="q-speak" data-action="quiz-speak" aria-label="단어 듣기">' + IC.speaker + '</button></div>'
+      + (w.pronunciation_kr ? '<div class="q-pron">' + esc(w.pronunciation_kr) + '</div>' : '')
+      + '<div class="options" id="quizOptions">'
+      +   (cur.options || []).map(function(o, i){
+            var cls = 'option';
+            if(q.answered){
+              if(o.correct) cls += ' correct';
+              else if(q.selected === i) cls += ' wrong';
+            }
+            return '<button class="' + cls + '" data-action="quiz-answer" data-idx="' + i + '"' + (q.answered ? ' disabled' : '') + '><span class="num">' + (i + 1) + '</span><span>' + esc(o.text) + '</span></button>';
+          }).join('')
+      + '</div>'
+      + '</div>';
+  } else {
+    var sp = q.spelling;
+    body = '<div class="q-card">'
+      + '<div class="q-label">빈칸에 알맞은 글자를 채워요</div>'
+      + '<div class="q-meaning-big">' + esc(w.meaning_kr) + '</div>'
+      + '<div class="q-pron-row">' + (w.pronunciation_kr ? '<span class="q-pron">' + esc(w.pronunciation_kr) + '</span>' : '') + '<button class="q-speak" data-action="quiz-speak" aria-label="단어 듣기">' + IC.speaker + '</button></div>'
+      + '<div class="q-pattern" id="spellPattern">' + spellPatternHTML(q) + '</div>'
+      + '<div class="tiles" id="spellTiles">'
+      +   sp.tiles.map(function(ch, ti){
+            var used = !!sp.used[ti];
+            return '<button class="tile' + (used ? ' used' : '') + '" data-action="quiz-tile" data-idx="' + ti + '"' + (used || q.answered ? ' disabled' : '') + ' aria-label="글자 ' + escAttr(ch) + '">' + esc(String(ch).toUpperCase()) + '</button>';
+          }).join('')
+      + '</div>'
+      + '<div class="spell-tools"><button class="erase-btn" id="quizErase" data-action="quiz-erase"' + ((q.answered || !sp.filled.length) ? ' disabled' : '') + '>' + IC.back + ' 지우기</button></div>'
+      + '</div>';
+  }
+  var fb = '';
+  if(q.answered){
+    var msg = q.lastOk ? praiseText(q.combo) : ('아쉬워요! 정답은 <b>' + esc(w.word) + '</b> · ' + esc(w.meaning_kr));
+    fb = '<div class="feedback ' + (q.lastOk ? 'ok' : 'no') + '" id="quizFeedback">' + msg
+      + (q.lastOk ? '' : '<div class="feedback-actions"><button class="btn-primary" id="quizNext" data-action="quiz-next">다음 문제 →</button></div>')
+      + '</div>';
+  }
+  return '<div class="quiz-play">' + head + body + fb + '</div>';
+}
+
+function quizResultHTML(){
+  var q = state.quiz;
+  var total = q.questions.length;
+  var acc = total ? q.correct / total : 0;
+  var badge = acc === 1 ? '🏆' : acc >= 0.8 ? '🌟' : acc >= 0.6 ? '👏' : '💪';
+  var title = acc === 1 ? '완벽해요!' : acc >= 0.8 ? '최고예요!' : acc >= 0.6 ? '잘했어요!' : '한 번 더 해봐요!';
+  var sub = acc === 1 ? '모든 단어를 다 맞혔어요' : acc >= 0.8 ? '거의 다 맞혔어요' : acc >= 0.6 ? '좋아요, 조금만 더!' : '틀린 단어를 다시 풀어 봐요';
+  var wrongBox = '';
+  if(q.wrongWords.length){
+    wrongBox = '<div class="wrong-box"><h3>틀린 단어 ' + q.wrongWords.length + '개</h3>'
+      + q.wrongWords.map(function(w){ return '<div class="wrong-item"><b>' + esc(w.word) + '</b><span>' + esc(w.meaning_kr) + '</span></div>'; }).join('')
+      + '</div>';
+  }
+  return '<div class="result" id="quizResult">'
+    + '<div class="result-badge">' + badge + '</div>'
+    + '<h2>' + title + '</h2>'
+    + '<div class="result-score"><b>' + q.correct + '</b> / ' + total + '</div>'
+    + '<div class="result-chips"><span class="res-chip">' + sub + '</span>'
+    +   (q.bestCombo >= 2 ? '<span class="res-chip">🔥 최고 ' + q.bestCombo + '콤보</span>' : '')
+    + '</div>'
+    + wrongBox
+    + (q.wrongWords.length ? '<button class="btn-primary" id="retryWrong" data-action="quiz-retry-wrong">틀린 단어만 다시 풀기 (' + q.wrongWords.length + ')</button>' : '')
+    + '<button class="btn-' + (q.wrongWords.length ? 'ghost' : 'primary') + '" id="retryAll" data-action="quiz-retry-all">한 번 더 풀기</button>'
+    + '<button class="btn-ghost" id="quizDone" data-action="quiz-done">퀴즈 그만하기</button>'
+    + '</div>';
+}
+
+function renderQuizPanel(){
+  if(!state.profile) return;
+  var root = $('quizRoot'); if(!root) return;
+  var p = PROFILES[state.profile];
+  var words = state.content.words || [];
+  if(!words.length){ root.innerHTML = emptyHTML('quiz', p); return; }
+  var q = state.quiz;
+  if(!q || q.phase === 'setup'){ root.innerHTML = quizSetupHTML(); return; }
+  if(q.phase === 'play'){ root.innerHTML = quizPlayHTML(); return; }
+  root.innerHTML = quizResultHTML();
+}
+
+/* =========================================================
+   EMPTY STATES
+   ========================================================= */
+function emptyHTML(kind, p){
+  if(kind === 'vocab'){
+    return '<div class="empty-card" id="emptyVocabCard">'
+      + '<span class="empty-chip">' + esc(p.emptyChip) + '</span>'
+      + '<div class="empty-emoji">' + p.themeEmoji + '</div>'
+      + '<h2 class="empty-title">아직 올린 사진이 없어요!</h2>'
+      + '<p class="empty-desc">모르는 영어 단어에 <b>동그라미</b> 치고 사진을 찍으면<br><b>3번 발음 · 맞춤 동화 · A4 공부지</b>가 자동으로 쌓이는<br>나만의 단어장이에요.</p>'
+      + '<div class="empty-steps">'
+      +   '<div class="empty-step"><span class="es-num">1</span><span>책에서 모르는 단어에 <b>동그라미</b> 치기</span></div>'
+      +   '<div class="empty-step"><span class="es-num">2</span><span>사진 찍어서 <b>락교에게 보내기</b></span></div>'
+      +   '<div class="empty-step"><span class="es-num">3</span><span><b>3번 발음 · 맞춤 동화 · A4 공부지</b>가 쏙!</span></div>'
+      + '</div>'
+      + '<p class="empty-foot">' + p.themeEmoji + ' ' + esc(p.themeTrait) + ' 좋아하는 ' + esc(p.nick) + '의 단어장이 기다리고 있어요 ✨</p>'
+      + '</div>';
+  }
+  if(kind === 'story'){
+    return '<div class="empty-card" id="emptyStoryCard">'
+      + '<span class="empty-chip">' + esc(p.storyEmptyChip) + '</span>'
+      + '<div class="empty-emoji">🎧</div>'
+      + '<h2 class="empty-title">아직 들려줄 단어 동화가 없어요!</h2>'
+      + '<p class="empty-desc">' + esc(p.storyEmptyDesc) + '</p>'
+      + '</div>';
+  }
+  return '<div class="empty-card" id="emptyQuizCard">'
+    + '<span class="empty-chip">' + esc(p.quizEmptyChip) + '</span>'
+    + '<div class="empty-emoji">✏️</div>'
+    + '<h2 class="empty-title">아직 풀 단어가 없어요!</h2>'
+    + '<p class="empty-desc">' + esc(p.quizEmptyDesc) + '</p>'
+    + '</div>';
+}
+
+/* =========================================================
+   SHEETS (profiles / usage / pdf)
+   ========================================================= */
+function openSheet(id){
+  closeAllSheets();
+  if(id === 'sheet'){ $('sheetBackdrop').hidden = false; renderSheetProfiles(); }
+  if(id === 'usage'){ $('usageBackdrop').hidden = false; renderUsageSheet(); }
+  if(id === 'pdf'){ $('pdfBackdrop').hidden = false; renderPdfSheet(); }
+  state.sheets[id] = true;
+}
+function closeAllSheets(){
+  ['sheet','usage','pdf'].forEach(function(k){
+    var el = $(k + 'Backdrop'); if(el) el.hidden = true;
+    state.sheets[k] = false;
+  });
+}
+function renderUsageSheet(){
+  var p = PROFILES[state.profile]; if(!p) return;
+  var unlocked = isUnlocked(state.profile);
+  $('usageBody').innerHTML = ''
+    + '<div class="usage-lead"><b>모르는 영어 단어에 동그라미 치고 사진을 찍어 보내면,<br>3번 발음 · 맞춤 영어 동화 · A4 공부지가<br>자동으로 쌓이는 나만의 단어장</b>이에요.</div>'
+    + '<ol class="usage-steps">'
+    +   '<li><span class="us-n">1</span><div><b>책에서 모르는 단어에 동그라미</b><small>연필로 동그라미 치고</small></div></li>'
+    +   '<li><span class="us-n">2</span><div><b>사진 찍어 락교에게 보내기</b><small>카톡 · 텔레그램 어디서나 OK</small></div></li>'
+    +   '<li><span class="us-n">3</span><div><b>3번 발음 · 맞춤 동화 · A4 공부지 도착!</b><small>단어장 · 단어 동화 · 📄 PDF 저장</small></div></li>'
+    + '</ol>'
+    + '<div class="usage-lock"><div><b>기록 변경 잠금</b><small>'
+    +   (unlocked ? '이 기기에서 ' + esc(p.name) + ' 수정 잠금이 해제되어 있어요' : '👀 구경 모드 (보기·듣기 가능, 기록 변경은 비번 필요)')
+    +   '</small></div>'
+    +   (unlocked ? '<button class="mini-btn" data-action="relock-profile">🔒 다시 잠그기</button>' : '<span class="lock-chip">🔒 잠김</span>')
+    + '</div>'
+    + '<p class="usage-hint">Hoo · CU · Lia 누구나 자유롭게 구경하고 들을 수 있어요.<br>암기 체크(mastered) · 퀴즈 저장만 가족 4자리 비번이 필요해요.</p>';
+}
+function pdfFileName(p, session){
+  return '후아유잉글리시_' + p.name + (session && session.date ? '_' + session.date : '') + '.pdf';
+}
+function renderPdfSheet(){
+  var p = PROFILES[state.profile]; if(!p) return;
+  var words = (state.content.words || []).length;
+  var storyCount = (state.content.stories || []).length;
+  var session = latestSession();
+  var pdfUrl = session && session.pdf ? resolveUrl(session.pdf) : '';
+  var html = '';
+  if(!words){
+    html = '<div class="pdf-empty">아직 저장할 단어가 없어요.<br>사진이 올라오면 <b>단어 장표 · 동화 본문 · 빈칸 테스트지</b>를<br>PDF로 만들 수 있어요.</div>'
+      + '<button class="btn-ghost" data-action="close-pdf">닫기</button>';
+  } else {
+    html = '<p class="pdf-desc">' + esc(p.name) + '의 <b>① 단어 정리 장표</b>' + (storyCount ? ' · <b>② 오늘의 영어 동화</b>' : '') + ' · <b>③ 빈칸 암기 테스트지</b>를 깔끔한 A4로 만들어요.</p>'
+      + '<button class="btn-primary" id="pdfPrintBtn" data-action="print-pdf">🖨️ 인쇄 · PDF로 저장</button>'
+      + (pdfUrl ? '<a class="btn-ghost pdf-download" id="pdfDownloadLink" href="' + escAttr(pdfUrl) + '" download="' + escAttr(pdfFileName(p, session)) + '" target="_blank" rel="noopener">⤓ 저장된 PDF 바로 받기' + (session.pdfLabel ? ' · ' + esc(session.pdfLabel) : '') + '</a>' : '')
+      + '<p class="pdf-hint">아이폰·아이패드: 인쇄 화면에서 두 손가락으로 벌리면 <b>PDF로 저장</b> → 카톡·텔레그램·메일로 바로 보내요.</p>';
+  }
+  $('pdfSheetBody').innerHTML = html;
+}
+function doPrint(){
+  closeAllSheets();
+  updatePrintArea();
+  setTimeout(function(){ try { window.print(); } catch(e){} }, 60);
+}
+
+/* =========================================================
+   PRINT AREA (① 단어 장표 · ② 동화 본문 · ③ 빈칸 테스트지)
+   ========================================================= */
+function hintWord(word){
+  var s = String(word || '');
+  var out = '';
+  for(var i=0;i<s.length;i++){
+    var ch = s[i];
+    if(ch === ' '){ out += '  '; continue; }
+    if(!/[A-Za-z]/.test(ch)){ out += ch; continue; }
+    var prevSpace = (i === 0) || s[i-1] === ' ';
+    out += prevSpace ? ch : '_';
+  }
+  return out;
+}
+function prWordRow(w, n){
+  var rep = Number(w.count) || 1;
+  var ex = w.example_en || '';
+  return '<tr>'
+    + '<td class="c-num">' + n + '</td>'
+    + '<td class="c-word"><b>' + esc(w.word) + '</b>' + (rep > 1 ? ' <span class="pr-star">⭐×' + rep + '</span>' : '') + '</td>'
+    + '<td class="c-pron">' + esc(w.pronunciation_kr || '') + '</td>'
+    + '<td class="c-mean">' + esc(w.meaning_kr || '') + (w.note ? ' <span class="pr-note">(' + esc(w.note) + ')</span>' : '') + '</td>'
+    + '<td class="c-ex">' + esc(ex) + '</td>'
+    + '</tr>';
+}
+function buildPrintHTML(){
+  var p = PROFILES[state.profile];
+  var words = state.content.words || [];
+  if(!p || !words.length) return '';
+  var session = latestSession() || {};
+  var sessLabel = ((session.session ? session.session + '회차' : '') + (session.date ? ' · ' + session.date : '')).replace(/^ · /, '');
+  var repeated = words.filter(isRepeated).slice().sort(function(a,b){ return (b.count||1) - (a.count||1); });
+  var core = words.filter(function(w){ return w.type !== 'proper'; });
+  var proper = words.filter(function(w){ return w.type === 'proper'; });
+  var stories = state.content.stories || [];
+  var html = '';
+
+  // ① 단어 정리 장표
+  html += '<section class="pr-page pr-words" id="prWords">'
+    + '<header class="pr-head"><div><h1>📚 영어 동그라미 단어장</h1>'
+    + '<p class="pr-sub">' + esc(p.name) + ' (' + esc(p.grade) + ')' + (sessLabel ? ' · ' + esc(sessLabel) : '') + (session.title ? ' · ' + esc(session.title) : '') + '</p></div>'
+    + '<div class="pr-sum"><b>' + words.length + '</b> 단어</div></header>'
+    + (repeated.length ? '<div class="pr-badges">' + repeated.map(function(w){ return '<span>⭐ ' + esc(w.word) + ' ×' + (w.count || 1) + '</span>'; }).join('') + '</div>' : '')
+    + '<table class="pr-table"><thead><tr><th class="c-num">#</th><th class="c-word">영어 단어</th><th class="c-pron">발음 힌트</th><th class="c-mean">뜻</th><th class="c-ex">책 속 문장 / 예문</th></tr></thead><tbody>'
+    + core.map(function(w, i){ return prWordRow(w, i + 1); }).join('')
+    + '</tbody></table>'
+    + (proper.length ? '<h3 class="pr-h3">고유명사 · 특수어</h3><table class="pr-table"><thead><tr><th class="c-num">#</th><th class="c-word">영어 단어</th><th class="c-pron">발음 힌트</th><th class="c-mean">뜻</th><th class="c-ex">책 속 문장 / 예문</th></tr></thead><tbody>'
+        + proper.map(function(w, i){ return prWordRow(w, core.length + i + 1); }).join('') + '</tbody></table>' : '')
+    + '</section>';
+
+  // ② 오늘의 영어 동화
+  if(stories.length){
+    html += '<section class="pr-page pr-story" id="prStory"><h1 class="pr-h1">📖 오늘의 영어 동화</h1>';
+    stories.forEach(function(s){
+      var paras = parseScript(s.script, words);
+      html += '<div class="pr-story-block"><h2>' + esc(s.title || '단어 동화') + '</h2>'
+        + '<p class="pr-meta">' + esc([s.date, s.subtitle, s.durationText].filter(Boolean).join(' · ')) + '</p>'
+        + paras.map(function(pr){
+            return '<p class="pr-p"><span class="pr-spk">' + (pr.who === 'teacher' ? '선생님' : '원어민') + '</span>' + pr.html + '</p>';
+          }).join('')
+        + '</div>';
+    });
+    html += '</section>';
+  }
+
+  // ③ 빈칸 암기 테스트지
+  html += '<section class="pr-page pr-test" id="prTest"><h1 class="pr-h1">✏️ 빈칸 암기 테스트지</h1>'
+    + '<p class="pr-meta">이름: ______________________　 날짜: ____________　 점수: ________ / ' + words.length + '</p>'
+    + '<h3 class="pr-h3">A. 뜻 쓰기</h3>'
+    + '<table class="pr-table pr-test-table"><thead><tr><th class="c-num">#</th><th class="c-word">영어 단어</th><th class="c-pron">발음 힌트</th><th class="c-mean">뜻 (써 보세요)</th></tr></thead><tbody>'
+    + words.map(function(w, i){
+        return '<tr><td class="c-num">' + (i + 1) + '</td><td class="c-word"><b>' + esc(w.word) + '</b></td><td class="c-pron">' + esc(w.pronunciation_kr || '') + '</td><td class="c-mean"></td></tr>';
+      }).join('')
+    + '</tbody></table>'
+    + '<h3 class="pr-h3 pr-page-break">B. 영어 스펠링 쓰기</h3>'
+    + '<table class="pr-table pr-test-table"><thead><tr><th class="c-num">#</th><th class="c-mean">뜻</th><th class="c-word">영어 단어 (첫 글자 힌트)</th></tr></thead><tbody>'
+    + words.map(function(w, i){
+        return '<tr><td class="c-num">' + (i + 1) + '</td><td class="c-mean">' + esc(w.meaning_kr || '') + '</td><td class="c-word"><span class="pr-hint-word">' + esc(hintWord(w.word)) + '</span></td></tr>';
+      }).join('')
+    + '</tbody></table></section>';
+  return html;
+}
+function updatePrintArea(){
+  var el = $('printArea'); if(!el) return;
+  el.innerHTML = buildPrintHTML();
+}
+
+/* =========================================================
+   CLICK / INPUT DISPATCH
+   ========================================================= */
+function onClick(e){
+  var t = e.target.closest ? e.target.closest('[data-action]') : null;
+  if(!t) return;
+  var act = t.getAttribute('data-action');
+  switch(act){
+    case 'pick-profile':
+      openProfile(t.getAttribute('data-profile'));
+      break;
+    case 'open-sheet': openSheet('sheet'); break;
+    case 'close-sheet': closeAllSheets(); break;
+    case 'open-usage': openSheet('usage'); break;
+    case 'close-usage': closeAllSheets(); break;
+    case 'open-pdf': openSheet('pdf'); break;
+    case 'close-pdf': closeAllSheets(); break;
+    case 'print-pdf': doPrint(); break;
+    case 'relock-profile': relockProfile(); break;
+    case 'cloud-info': {
+      var labels = { auto:'☁️ 자동저장 준비됨 · 기록을 바꾸면 Firestore에 저장돼요', saving:'☁️ Firestore에 저장 중…', synced:'☁️ Firestore에 저장됨', offline:'☁️ 오프라인 · 이 기기에만 저장 중' };
+      toast(labels[state.cloud ? state.cloud.status : 'auto'] || labels.auto, 2600);
+      break;
+    }
+    case 'tab': switchTab(t.getAttribute('data-tab')); break;
+    case 'filter': setFilter(t.getAttribute('data-filter')); break;
+    case 'listen': speakWordFromButton(t, t.getAttribute('data-word'), 3, 0.72); break;
+    case 'listen-word': speakWordFromButton(t, t.getAttribute('data-word'), 3, 0.72); break;
+    case 'mastered': {
+      var mw = t.getAttribute('data-word');
+      requireUnlock(function(){ toggleMastered(mw); });
+      break;
+    }
+    case 'toggle-example': toggleExample(t.getAttribute('data-word')); break;
+    case 'play-vocab': togglePlay('vocab', null); break;
+    case 'speed-vocab': cycleSpeed('vocab', null); break;
+    case 'play-story': togglePlay('story', t.getAttribute('data-story')); break;
+    case 'speed-story': cycleSpeed('story', t.getAttribute('data-story')); break;
+    case 'toggle-script': toggleScript(t.getAttribute('data-story'), t); break;
+    case 'hw': showWordInfo(t.getAttribute('data-word'), t); break;
+    case 'quiz-mode': setQuizMode(t.getAttribute('data-mode')); break;
+    case 'quiz-priority': togglePriority(); break;
+    case 'quiz-start': requireUnlock(function(){ startQuiz('all'); }); break;
+    case 'quiz-retry-all': requireUnlock(function(){ startQuiz('all'); }); break;
+    case 'quiz-retry-wrong': requireUnlock(function(){ startQuiz('wrong'); }); break;
+    case 'quiz-retry-lastwrong': requireUnlock(function(){ startQuiz('lastwrong'); }); break;
+    case 'quiz-answer': answerMeaning(Number(t.getAttribute('data-idx'))); break;
+    case 'quiz-tile': pickSpellTile(Number(t.getAttribute('data-idx'))); break;
+    case 'quiz-erase': eraseSpellTile(); break;
+    case 'quiz-next': nextQuestion(); break;
+    case 'quiz-quit': quitQuiz(); break;
+    case 'quiz-done': quitQuiz(); break;
+    case 'quiz-speak': {
+      var q = state.quiz;
+      if(q && q.questions[q.idx]) speakWordFromButton(t, q.questions[q.idx].word.word, 1, 0.85);
+      break;
+    }
+    case 'pin-submit': submitPin(); break;
+    case 'pin-cancel': closePinModal(); break;
+  }
+}
+
+function onInput(e){
+  var el = e.target;
+  if(!el || !el.classList) return;
+  if(el.classList.contains('seek')){
+    var v = Number(el.value) || 0;
+    setSeekFill(el, v);
+    var root = el.closest('.player');
+    var a = root ? root.querySelector('audio') : null;
+    if(a && a.duration && isFinite(a.duration) && a.duration > 0){
+      try { a.currentTime = (v / 1000) * a.duration; } catch(err){}
+    }
+  }
+}
+
+function onPointerStart(e){
+  var el = e.target;
+  if(el && el.classList && el.classList.contains('seek')) el.dataset.dragging = '1';
+}
+function onPointerEnd(e){
+  var el = e.target;
+  if(el && el.classList && el.classList.contains('seek')) el.dataset.dragging = '0';
+}
+
+function onKeyDown(e){
+  if(e.key === 'Enter'){
+    var id = e.target && e.target.id;
+    if(id === 'pinInput'){ e.preventDefault(); submitPin(); }
+  }
+  if(e.key === 'Escape'){
+    if(!$('pinBackdrop').hidden) closePinModal();
+    else closeAllSheets();
+  }
+}
+
+/* =========================================================
+   BOOT
+   ========================================================= */
+function prefetchBase(id){
+  loadBase(id).then(function(base){
+    if(!base) return;
+    baseCache[id] = base;
+    // update pick-screen count chip without re-rendering everything
+    var cards = document.querySelectorAll('#pickList .pick-card[data-profile="' + id + '"]');
+    cards.forEach(function(card){
+      if(card.querySelector('.pick-count')) return;
+      var chip = document.createElement('span');
+      chip.className = 'pick-count';
+      chip.textContent = (base.words || []).length + '단어';
+      var chev = card.querySelector('.chev');
+      if(chev) card.insertBefore(chip, chev);
+    });
+    if(state.sheets.sheet) renderSheetProfiles();
+  });
+}
+
+function boot(){
+  bindAudio($('vocabAudio'));
+  document.addEventListener('click', onClick);
+  document.addEventListener('input', onInput);
+  document.addEventListener('pointerdown', onPointerStart, true);
+  document.addEventListener('pointerup', onPointerEnd, true);
+  document.addEventListener('pointercancel', onPointerEnd, true);
+  document.addEventListener('keydown', onKeyDown);
+  ['sheetBackdrop','usageBackdrop','pdfBackdrop'].forEach(function(id){
+    var el = $(id);
+    el.addEventListener('click', function(ev){ if(ev.target === el) closeAllSheets(); });
+  });
+  $('pinBackdrop').addEventListener('click', function(ev){ if(ev.target === $('pinBackdrop')) closePinModal(); });
+  document.addEventListener('loadedmetadata', function(ev){
+    var a = ev.target;
+    if(a && a.tagName === 'AUDIO'){ /* handled by bindAudio */ }
+  }, true);
+
+  prefetchBase('hoo');
+
+  var last = storageGet(STORE.profile);
+  if(last && PROFILES[last]) openProfile(last);
+  else showPickScreen();
+
+  try {
+    if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    }
+  } catch(e){}
+}
+
+/* =========================================================
+   TEST / DEBUG SNAPSHOT
+   ========================================================= */
+window.__kidsEnglish = {
+  getState: function(){
+    var q = state.quiz;
+    var cur = null;
+    if(q && q.phase === 'play' && q.questions && q.questions[q.idx]){
+      var cq = q.questions[q.idx];
+      var w = cq.word;
+      cur = {
+        word: w.word, meaning: w.meaning_kr, pronunciation: w.pronunciation_kr, mode: q.mode,
+        options: cq.options ? cq.options.map(function(o){ return { text:o.text, correct:!!o.correct }; }) : null,
+        answered: q.answered, lastOk: q.lastOk,
+        spelling: q.spelling ? {
+          chars: q.spelling.chars.slice(), hiddenOrder: q.spelling.hiddenOrder.slice(),
+          tiles: q.spelling.tiles.slice(), filled: q.spelling.filled.slice(), used: Object.assign({}, q.spelling.used)
+        } : null
+      };
+    }
+    return {
+      profile: state.profile, tab: state.tab, filter: state.filter,
+      lastProfile: storageGet(STORE.profile),
+      wordsCount: (state.content.words || []).length,
+      words: (state.content.words || []).map(function(w){ return { word:w.word, count:w.count, type:w.type, meaning:w.meaning_kr }; }),
+      stories: (state.content.stories || []).map(function(s){ return { id:s.id, title:s.title, date:s.date, audio:s.audio, durationText:s.durationText }; }),
+      mastered: state.progress ? Object.keys(state.progress.mastered || {}).filter(function(k){ return state.progress.mastered[k]; }) : [],
+      quizProgress: state.progress ? state.progress.quiz : null,
+      quizPrefs: Object.assign({}, state.quizPrefs),
+      quiz: q ? {
+        phase:q.phase, mode:q.mode, source:q.source, idx:q.idx, total:q.questions ? q.questions.length : 0,
+        correct:q.correct || 0, combo:q.combo || 0, bestCombo:q.bestCombo || 0,
+        wrongWords:(q.wrongWords || []).map(function(w){ return w.word; }), current:cur
+      } : null,
+      unlocked: state.profile ? isUnlocked(state.profile) : false,
+      pinOpen: !$('pinBackdrop').hidden,
+      sheetOpen: { sheet:!$('sheetBackdrop').hidden, usage:!$('usageBackdrop').hidden, pdf:!$('pdfBackdrop').hidden },
+      cloud: state.cloud ? { status:state.cloud.status, ready:state.cloud.ready, busy:state.cloud.busy, saveCount:state.cloud.saveCount, lastError:state.cloud.lastError, docExists:state.cloud.docExists } : null,
+      speechLog: speechLog.slice(-20)
+    };
+  },
+  openProfile: openProfile,
+  preparePrint: updatePrintArea
+};
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+
+})();
+</script>
+</body>
+</html>

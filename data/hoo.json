@@ -1,0 +1,1072 @@
+{
+  "profile": "hoo",
+  "updatedAt": 0,
+  "meta": {
+    "title": "초등 영어 동그라미 단어장",
+    "session": 1,
+    "date": "2026-12-21",
+    "story": "Mary Anning & Tray 화석 이야기",
+    "source_photos": [
+      "IMG_8808",
+      "IMG_8810",
+      "IMG_8811",
+      "IMG_8812",
+      "IMG_8813",
+      "IMG_8814",
+      "IMG_8815"
+    ],
+    "note": "IMG_8809는 IMG_8808과 동일한 페이지라 한 번만 집계",
+    "total_unique_words": 41,
+    "core_words": 36,
+    "proper_words": 5,
+    "total_circle_marks": 46,
+    "repeated_words": [
+      {
+        "word": "fossils",
+        "count": 5
+      },
+      {
+        "word": "yipped",
+        "count": 2
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "id": "2026-12-21",
+      "date": "2026-12-21",
+      "session": 1,
+      "book": "Mary Anning & Tray",
+      "title": "Mary Anning & Tray 화석 이야기",
+      "vocabAudio": "audio/hoo-vocab-2026-12-21.mp3",
+      "vocabAudioTitle": "전체 3번 듣기",
+      "vocabDurationSec": 242,
+      "vocabDurationText": "4분 02초",
+      "storyId": "2026-12-21",
+      "repeated": [
+        {
+          "word": "fossils",
+          "count": 5
+        },
+        {
+          "word": "yipped",
+          "count": 2
+        }
+      ],
+      "note": "IMG_8809는 IMG_8808과 동일한 페이지라 한 번만 집계",
+      "pdf": "pdf/hoo-2026-12-21.pdf",
+      "pdfLabel": "1회차 단어장 + 빈칸 테스트지 PDF"
+    }
+  ],
+  "words": [
+    {
+      "word": "Tray",
+      "count": 1,
+      "type": "proper",
+      "pronunciation_kr": "트레이",
+      "meaning_kr": "트레이 (강아지 이름)",
+      "example_en": "Tray lived in England.",
+      "example_kr": "트레이는 영국에 살았어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8808"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8808"
+          ]
+        }
+      ],
+      "note": "책 속 주인공 강아지",
+      "session": "2026-12-21"
+    },
+    {
+      "word": "honestly",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "아너슬리",
+      "meaning_kr": "솔직히, 정말로",
+      "example_en": "…this is an honestly true story about him.",
+      "example_kr": "…그에 대한 정말로 사실인 이야기예요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8808"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8808"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "whole",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "홀",
+      "meaning_kr": "전체의, 모든",
+      "example_en": "Tray loved two things most in the whole world.",
+      "example_kr": "트레이는 온 세상에서 두 가지를 가장 좋아했어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8808"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8808"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "cottage",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "카티지",
+      "meaning_kr": "작은 집, 오두막",
+      "example_en": "She lived in a small cottage near the beach in Lyme Regis.",
+      "example_kr": "그녀는 라임 레지스 바닷가 근처의 작은 오두막집에 살았어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8808"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8808"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "near",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "니어",
+      "meaning_kr": "~근처에, 가까이",
+      "example_en": "She lived in a small cottage near the beach.",
+      "example_kr": "그녀는 바닷가 근처의 작은 오두막집에 살았어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8808"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8808"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "fossils",
+      "count": 5,
+      "type": "core",
+      "pronunciation_kr": "파슬즈",
+      "meaning_kr": "화석",
+      "example_en": "So, what are fossils anyway?",
+      "example_kr": "그래서 화석이란 대체 뭘까요?",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8810",
+        "IMG_8811",
+        "IMG_8815"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 5,
+          "images": [
+            "IMG_8810",
+            "IMG_8811",
+            "IMG_8815"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "died",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "다이드",
+      "meaning_kr": "죽었다",
+      "example_en": "…animals and plants that died a long time ago.",
+      "example_kr": "…오래전에 죽은 동물과 식물의 흔적이에요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8810"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8810"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "layers",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "레이어즈",
+      "meaning_kr": "겹겹이 쌓인 층",
+      "example_en": "…pressed between layers of sea mud.",
+      "example_kr": "…바다 진흙의 층 사이에 눌려요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8810"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8810"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "imprint",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "임프린트",
+      "meaning_kr": "찍혀 남은 자국",
+      "example_en": "It leaves an imprint.",
+      "example_kr": "그것은 자국을 남겨요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8810"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8810"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "cliffs",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "클리프스",
+      "meaning_kr": "절벽들",
+      "example_en": "…the very best fossils high up on the cliffs around the beach.",
+      "example_kr": "바닷가 주변 높은 절벽 위에서 가장 좋은 화석을 찾을 수 있었어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8811"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8811"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "Scratch",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "스크래치",
+      "meaning_kr": "긁적긁적 (긁는 소리)",
+      "example_en": "He pawed the dirt. Scratch, scratch.",
+      "example_kr": "앞발로 흙을 긁었어요. 긁적긁적.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8811"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8811"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "chisel",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "치즐",
+      "meaning_kr": "끌 (돌을 깎는 도구)",
+      "example_en": "Mary used a small hammer and chisel.",
+      "example_kr": "메리는 작은 망치와 끌을 사용했어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8811"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8811"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "placed",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "플레이스트",
+      "meaning_kr": "놓았다",
+      "example_en": "She placed the fossils in her basket.",
+      "example_kr": "메리는 화석을 바구니에 놓았어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8811"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8811"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "sold",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "솔드",
+      "meaning_kr": "팔았다",
+      "example_en": "Mary and Tray sold them as souvenirs.",
+      "example_kr": "메리와 트레이는 화석을 기념품으로 팔았어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8811"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8811"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "souvenirs",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "수버니어즈",
+      "meaning_kr": "기념품",
+      "example_en": "Mary and Tray sold them as souvenirs.",
+      "example_kr": "메리와 트레이는 화석을 기념품으로 팔았어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8811"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8811"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "tourists",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "투어리스츠",
+      "meaning_kr": "관광객들",
+      "example_en": "…souvenirs to the tourists that came by stagecoach.",
+      "example_kr": "…역마차를 타고 온 관광객들에게 팔았어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8811"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8811"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "stagecoach",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "스테이지코치",
+      "meaning_kr": "역마차",
+      "example_en": "The tourists came by stagecoach to swim at the beach.",
+      "example_kr": "관광객들은 수영하러 역마차를 타고 바닷가에 왔어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8811"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8811"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "discovered",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "디스커버드",
+      "meaning_kr": "발견했다",
+      "example_en": "One day Tray and Mary discovered very large bones.",
+      "example_kr": "어느 날 트레이와 메리는 아주 커다란 뼈들을 발견했어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8812"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8812"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "growled",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "그라울드",
+      "meaning_kr": "으르렁거렸다",
+      "example_en": "Tray growled and tried to dig the bones out.",
+      "example_kr": "트레이는 으르렁거리며 뼈를 파내려고 했어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8812"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8812"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "declared",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "디클레어드",
+      "meaning_kr": "큰 소리로 말했다, 선언했다",
+      "example_en": "“Tray, we’ve discovered a monster!” she declared.",
+      "example_kr": "“트레이, 우리가 괴물을 발견했어!”라고 그녀는 외쳤어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8812"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8812"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "remove",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "리무브",
+      "meaning_kr": "꺼내다, 치우다",
+      "example_en": "The bones were too big for Tray and Mary to remove.",
+      "example_kr": "뼈가 너무 커서 트레이와 메리는 꺼낼 수 없었어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8812"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8812"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "guard",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "가드",
+      "meaning_kr": "지키는, 경비하는",
+      "example_en": "He was a very good guard dog.",
+      "example_kr": "그는 아주 훌륭한 경비견이었어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8812"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8812"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "amazed",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "어메이즈드",
+      "meaning_kr": "깜짝 놀란",
+      "example_en": "The men saw the giant rib bones and were amazed.",
+      "example_kr": "남자들은 거대한 갈비뼈를 보고 깜짝 놀랐어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8813"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8813"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "admitted",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "어드미티드",
+      "meaning_kr": "인정했다, 시인했다",
+      "example_en": "“We don’t know what it is,” Mary admitted.",
+      "example_kr": "“우리는 저게 뭔지 몰라요,”라고 메리는 인정했어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8813"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8813"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "yipped",
+      "count": 2,
+      "type": "core",
+      "pronunciation_kr": "입트",
+      "meaning_kr": "깽깽 짖었다",
+      "example_en": "Tray yipped and wagged his tail.",
+      "example_kr": "트레이는 깽깽 짖으며 꼬리를 흔들었어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8813",
+        "IMG_8815"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 2,
+          "images": [
+            "IMG_8813",
+            "IMG_8815"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "wagged",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "왜그드",
+      "meaning_kr": "흔들었다 (꼬리를)",
+      "example_en": "Tray yipped and wagged his tail.",
+      "example_kr": "트레이는 깽깽 짖고 꼬리를 흔들었어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8813"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8813"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "British",
+      "count": 1,
+      "type": "proper",
+      "pronunciation_kr": "브리티시",
+      "meaning_kr": "영국의",
+      "example_en": "I will give it to the British Museum in London.",
+      "example_kr": "그것을 런던에 있는 대영박물관에 기증하겠습니다.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8814"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8814"
+          ]
+        }
+      ],
+      "note": "British Museum = 대영박물관",
+      "session": "2026-12-21"
+    },
+    {
+      "word": "Museum",
+      "count": 1,
+      "type": "proper",
+      "pronunciation_kr": "뮤지엄",
+      "meaning_kr": "박물관",
+      "example_en": "I will give it to the British Museum in London.",
+      "example_kr": "그것을 런던에 있는 대영박물관에 기증하겠습니다.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8814"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8814"
+          ]
+        }
+      ],
+      "note": "British와 함께 British Museum (대영박물관)",
+      "session": "2026-12-21"
+    },
+    {
+      "word": "ichthyosaur",
+      "count": 1,
+      "type": "proper",
+      "pronunciation_kr": "이크시오소어 (어룡)",
+      "meaning_kr": "어룡 (물속에 살던 큰 파충류)",
+      "example_en": "“It is called an ichthyosaur,” the man told her.",
+      "example_kr": "“그건 어룡이라고 하란다,” 남자가 그녀에게 말했어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8814"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8814"
+          ]
+        }
+      ],
+      "note": "물고기 도마뱀(fish lizard)이라는 뜻",
+      "book_pronunciation": "ICK-thee-uh-soar",
+      "session": "2026-12-21"
+    },
+    {
+      "word": "lizard",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "리저드",
+      "meaning_kr": "도마뱀",
+      "example_en": "“That means ‘fish lizard,’” he explained.",
+      "example_kr": "“그건 물고기 도마뱀이라는 뜻이지,”라고 그는 설명했어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8814"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8814"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "explained",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "익스플레인드",
+      "meaning_kr": "설명했다",
+      "example_en": "“That means ‘fish lizard,’” he explained.",
+      "example_kr": "“그건 물고기 도마뱀이라는 뜻이야,”라고 그는 설명했어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8814"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8814"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "gigantic",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "자이갠틱",
+      "meaning_kr": "거대한, 엄청나게 큰",
+      "example_en": "The news spread about the gigantic fish lizard.",
+      "example_kr": "거대한 물고기 도마뱀에 대한 소식이 퍼졌어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8815"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8815"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "Lyme Regis",
+      "count": 1,
+      "type": "proper",
+      "pronunciation_kr": "라임 레지스",
+      "meaning_kr": "영국 남쪽 바닷가 마을 이름",
+      "example_en": "Many strangers came to Lyme Regis where Mary lived.",
+      "example_kr": "많은 낯선 사람들이 메리가 사는 라임 레지스로 왔어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8815"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8815"
+          ]
+        }
+      ],
+      "note": "Mary와 Tray가 살던 마을",
+      "session": "2026-12-21"
+    },
+    {
+      "word": "lived",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "리브드",
+      "meaning_kr": "살았다",
+      "example_en": "Many strangers came to Lyme Regis where Mary and Tray lived.",
+      "example_kr": "많은 사람들이 메리와 트레이가 살던 라임 레지스로 왔어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8815"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8815"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "frilly",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "프릴리",
+      "meaning_kr": "프릴 장식이 달린",
+      "example_en": "The women wore frilly bonnets.",
+      "example_kr": "여자들은 프릴 장식이 달린 보닛을 썼어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8815"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8815"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "parasols",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "패러솔즈",
+      "meaning_kr": "양산 (예쁜 우산)",
+      "example_en": "They carried pretty umbrellas called parasols.",
+      "example_kr": "그들은 양산이라고 불리는 예쁜 우산을 들었어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8815"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8815"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "pretty",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "프리티",
+      "meaning_kr": "예쁜",
+      "example_en": "They carried pretty umbrellas called parasols.",
+      "example_kr": "그들은 양산이라고 불리는 예쁜 우산을 들었어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8815"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8815"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "shook",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "슉",
+      "meaning_kr": "흔들었다",
+      "example_en": "Mary shook her head and smiled.",
+      "example_kr": "메리는 고개를 흔들고 미소를 지었어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8815"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8815"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "whispered",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "위스퍼드",
+      "meaning_kr": "속삭였다",
+      "example_en": "“They don’t have the right tools,” Mary whispered.",
+      "example_kr": "“저 사람들은 제대로 된 도구가 없어,” 메리가 속삭였어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8815"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8815"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "wearing",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "웨어링",
+      "meaning_kr": "입고 있는, 신고 있는",
+      "example_en": "They are wearing the wrong kinds of shoes.",
+      "example_kr": "저 사람들은 잘못된 종류의 신발을 신고 있어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8815"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8815"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    },
+    {
+      "word": "chased",
+      "count": 1,
+      "type": "core",
+      "pronunciation_kr": "체이스트",
+      "meaning_kr": "쫓아갔다",
+      "example_en": "Tray yipped and chased his tail.",
+      "example_kr": "트레이는 깽깽 짖으며 자기 꼬리를 쫓았어요.",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "images": [
+        "IMG_8815"
+      ],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1,
+          "images": [
+            "IMG_8815"
+          ]
+        }
+      ],
+      "session": "2026-12-21"
+    }
+  ],
+  "stories": [
+    {
+      "id": "2026-12-21",
+      "session": 1,
+      "date": "2026-12-21",
+      "title": "바닷가 오두막의 그래비트랙스",
+      "subtitle": "GraviTrax",
+      "audio": "audio/hoo-story-2026-12-21.mp3",
+      "durationText": "2분 43초",
+      "durationSec": 163,
+      "script": "Teacher: 오늘의 따뜻한 영어 동화, 바닷가 오두막의 그래비트랙스. 차 안에서 편하게 들어보세요.\n<short pause>\nNative: In a small cottage near the cliffs, a boy named Leo lived with his dog, Tray. <short pause> The cottage stood by the sea in Lyme Regis. Leo loved two things in the whole world: his dog Tray, and his GraviTrax set. <short pause>\nNative: One afternoon, Leo pulled the big box out of his room. \"Today,\" he declared, \"we will build a gigantic track!\" Tray yipped and wagged his tail. <short pause>\nNative: They built it in layers, higher and higher, until the track climbed up the wall. <short pause> Honestly, it was the tallest track in the whole cottage. <short pause> Leo placed a ring of blocks around the first marble and pointed at Tray. \"You are the guard of the marbles,\" he explained. Tray growled softly, a tiny, playful growl, and sat proudly beside the box. <short pause>\nNative: That morning, they had walked along the beach near the cliffs. Leo had scratched the soft rock with a small chisel. They discovered three little fossils! Fossils are the traces of things that died long, long ago. Leo placed them in a basket to keep as souvenirs. <short pause>\nNative: \"Every track needs a treasure,\" Leo said. He placed a pretty fossil at the bottom of the track. <short pause> A marble rolled down. Down, down, round and round! Tray chased the marble with his nose and yipped with joy. <short pause>\nNative: Then one marble stopped on a bend. \"Hmm,\" Leo said. \"I think we can remove one block.\" Leo lifted the block away, and the marble rolled on. \"Good job, Tray,\" Leo whispered. Tray shook his ears and licked Leo's hand. <short pause>\nNative: Mom came in, wearing her blue apron. \"Wow!\" she said. \"I am amazed. You built the whole track in one afternoon!\" <short pause> \"Honestly,\" Leo admitted, \"Tray did half the work.\" <short pause>\nNative: Outside, two tourists strolled past with frilly parasols and pretty hats. On the shelf was a library book about Mary Anning. She lived in Lyme Regis long ago and discovered a gigantic ichthyosaur, a fish lizard. <short pause>\nNative: The sun went down, and the sea turned pretty and pink. The last marble rolled round and round and stopped by the fossil. Leo shook Tray's paw. Tray yipped softly and wagged his tail. <short pause> \"Tomorrow we will build it even taller,\" Leo whispered. Tray curled up by the cottage door, happy and warm. <short pause>\nTeacher: 잘 들었나요? 오늘 동화 속에 fossils, cottage, gigantic, whispered 같은 단어들이 숨어 있었어요. 내일 또 만나요!\n"
+    }
+  ]
+}

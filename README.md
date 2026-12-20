@@ -1,0 +1,110 @@
+# ✨ 후아유 잉글리시 — 우리 가족 영어 단어장
+
+**후(Hoo) · 아(Lia) · 유(CU)** 세 아이 이름 끝 글자를 딴 가족 영어 단어장 PWA입니다.
+모르는 영어 단어에 동그라미 치고 사진을 찍어 보내면 → **3번 발음 · 맞춤 영어 동화 · A4 공부지(PDF)** 가
+자동으로 쌓이는 나만의 단어장. iPhone/iPad 홈 화면에 추가해 앱처럼 씁니다.
+
+- 라이브: https://woosang2026.github.io/kids-english/ (`main` · `gh-pages` 동일 커밋)
+- 저장소: `woosang2026/kids-english` (Public)
+- 디자인: 디즈니 동화책 60-30-10 — 60% 따뜻한 크림(`#FAF8F2`) · 30% 로열 미드나잇 블루(`#19234D` / `#26346B`) · 10% 매직 골드(`#D4A017` / `#F59E0B`)
+- 기준 화면: iPhone 390×844 (`viewport-fit=cover`, `env(safe-area-inset-*)`), iPad는 520px 중앙 정렬
+
+## 프로필 · 가족 PIN
+
+| 프로필 | 나이 | 테마 | 초기 데이터 | 기록 변경 PIN |
+|---|---|---|---|---|
+| **Hoo** (후) | 초2→3 | 🔮 그래비트랙스 · 평화로운 이야기 | 1회차 41단어 (`data/hoo.json`) + MP3 + 동화 + PDF | `1111` (우상님·아내) |
+| **CU** (씨유) | 초2→3 | 🤖 로보트 | 빈 상태 (Firestore에 올라오면 바로 표시) | `2222` (동생네) |
+| **Lia** (리아) | 중1→2 · 중등 | ⚡ 해리포터 | 빈 상태 (Firestore에 올라오면 바로 표시) | `2222` (동생네) |
+
+- **누구나 자유롭게 구경**: 아이디 없이 상단 프로필 칩(또는 첫 화면 카드)으로 Hoo / CU / Lia를 오가며
+  단어장·3번 발음·단어 동화·PDF 저장을 모두 볼 수 있습니다.
+- **기록 변경만 잠금**: 암기 완료 체크(`mastered`)와 퀴즈 결과 저장은 해당 가족의 4자리 PIN을 한 번 풀면
+  기기 `localStorage`(`kidsEnglish.unlock.<id>`)에 기억되어 매번 입력하지 않습니다. 잠금 전에는
+  `👀 구경 모드 (보기·듣기 가능, 기록 변경은 비번 필요)` 배지가 표시됩니다.
+- 마지막으로 본 아이는 `localStorage`(`kidsEnglish.profile`)에 기억되어 다음부터 바로 열립니다.
+
+## 파일 구성
+
+| 경로 | 내용 |
+|---|---|
+| `index.html` | 앱 전체 (HTML + CSS + JS, 외부 라이브러리 없음) — 프로필 선택·단어장·단어 동화·퀴즈·PIN·PDF/인쇄 |
+| `manifest.json` | PWA 매니페스트 (`name`/`short_name`: 후아유 잉글리시, `display: standalone`) |
+| `sw.js` | 서비스 워커 (앱 셸·데이터 오프라인 캐시, MP3는 브라우저 캐시에 맡김) |
+| `apple-touch-icon.png` · `icon-192.png` · `icon-512.png` | 마법 성이 피어오르는 동화책 앱 아이콘 (180/192/512) |
+| `data/hoo.json` | Hoo 1회차(2026-12-21) 데이터 — 41단어, 세션(MP3·PDF), 단어 동화(2분 43초, 스크립트) |
+| `audio/hoo-vocab-2026-12-21.mp3` | 전체 3번 듣기 단어 복습 오디오 (242초 · 4:02) |
+| `audio/hoo-story-2026-12-21.mp3` | 단어 동화 오디오 — 바닷가 오두막의 그래비트랙스 (163초 · 2:43) |
+| `pdf/hoo-2026-12-21.pdf` | 미리 만든 A4 공부지 PDF (`downloads/english-vocab-a4-2026-12-21.pdf`와 동일, SHA-256 일치) |
+| `fonts/PretendardVariable.woff2` | Pretendard 가변 폰트 (SIL OFL 1.1, `fonts/LICENSE.txt`) |
+| `tools/flow_test.py` | 390×844 Playwright E2E 테스트 + 390px/iPad 스크린샷 (`tools/`는 배포 제외) |
+
+## 기능
+
+### 📚 단어장
+- 요약 카드: 회차·제목, 총 단어 수 / ⭐ 반복 단어 / 암기 수, `⭐ fossils ×5` · `⭐ yipped ×2` 배지, 암기 진행 바
+- 🎧 **전체 3번 듣기** MP3 플레이어: 재생/일시정지, 이동 바, `1.0x ↔ 0.85x` 속도
+- 단어 카드: 영어 단어 · 한글 발음 힌트 · 뜻 · ⭐ 반복 배지 · 고유명사 태그 · 예문 토글
+- 🔊 **1탭 3번 읽기** (Web Speech API `en-US`, 천천히 3번) + 말하는 동안 버튼 표시
+- ✓ 암기 완료 체크(`mastered`) — PIN 잠금 해제 후 Firestore에 자동 저장
+- 필터: `전체` / `⭐ 반복 단어` / `고유명사`
+
+### 🎧 단어 동화
+- `2026-12-21 · 바닷가 오두막의 그래비트랙스 (2분 43초)` 카드 + 오디오 플레이어(0.85x/1.0x)
+- `📖 영어 본문 보기` 토글: 선생님/원어민 문단, `<short pause>` 제거, **동그라미 단어 하이라이트**
+  → 초록(골드) 단어를 누르면 뜻·발음 정보 바 + 🔊 다시 듣기
+
+### ✏️ 퀴즈
+- **뜻 맞추기 4지선다** / **스펠링 빈칸**(글자 타일 + 지우기)
+- `⭐ 반복 단어 먼저` 옵션(기본 켜짐 → fossils·yipped가 먼저 출제)
+- 콤보 배지(🔥 2콤보~), 정답 칭찬 배지, 오답 시 정답 공개 → 결과 화면(점수·틀린 단어) → **틀린 단어만 다시 풀기**
+- 퀴즈 기록(`totalCorrect`, `totalWrong`, `bestCombo`, `rounds`, `byWord`, `lastWrong`)을 Firestore에 자동 저장
+
+### ❓ 사용법 · 👀 구경 모드 · 🔐 PIN
+- 상단 `❓ 사용법`: 앱 소개(동그라미 → 사진 → 3번 발음·맞춤 동화·A4 공부지 자동 누적)와 ①②③ 사용법, 잠금 상태/다시 잠그기
+- CU/Lia 빈 화면에도 같은 안내(무엇인지 + ①②③ 올리는 법)를 테마와 함께 기본 표시
+- `mastered` 체크·퀴즈 시작 시 잠겨 있으면 `🔐 수정 잠금 해제 (4자리 비번)` 모달 → 틀린 비번은 거부
+
+### 📄 PDF 저장 · 인쇄
+- 상단 `📄 PDF` → `🖨️ 인쇄 · PDF로 저장`(1탭 `window.print()`) 또는 `⤓ 저장된 PDF 바로 받기`
+- `@media print` A4 레이아웃: **① 단어 정리 장표**(41단어 표 + 고유명사) · **② 오늘의 영어 동화 본문**(단어 하이라이트) ·
+  **③ 빈칸 암기 테스트지**(A. 뜻 쓰기 / B. 첫 글자 힌트 스펠링)
+- 아이폰·아이패드: 인쇄 화면에서 두 손가락으로 벌리면 PDF로 저장 → 카톡·텔레그램·메일로 전송
+
+## 클라우드 동기화 (Firebase Firestore REST)
+
+`lotto-route`와 같은 Firebase 프로젝트(`our-kickers-2027-c7e88`)의 `appData/vocab_hoo`, `appData/vocab_cu`,
+`appData/vocab_lia` 문서를 인증 없이 REST로 읽고 씁니다.
+
+- **읽기 (콘텐츠 — 락교/업로더가 씀)**
+  - `payload` (stringValue, JSON): `{ sessions, words, stories, meta }` — 문서에 없으면 번들 `data/hoo.json`만 사용
+  - `updatedAt` (integerValue)
+  - `words` 항목: `word, count, type('core'|'proper'), pronunciation_kr, meaning_kr, example_en, example_kr, note`
+  - `stories` 항목: `id, date, title, subtitle, audio, script, durationText, durationSec`
+  - `sessions` 항목: `id, date, session, title, book, vocabAudio, vocabAudioTitle, vocabDurationText, pdf`
+  - 번들 데이터와 Firestore 콘텐츠는 합쳐집니다(단어는 `word` 키, 이야기/세션은 `id` 기준으로 Firestore가 우선)
+- **읽기/쓰기 (기록 — 이 앱이 씀, PIN 잠금 해제 시에만)**
+  - `progress` (stringValue, JSON): `{ ts, mastered:{word:true}, quiz:{ totalCorrect, totalWrong, bestCombo, rounds, byWord:{word:{c,w,last}}, lastRound, lastWrong } }`
+  - `progressUpdatedAt` (integerValue)
+  - 저장은 `PATCH ...?updateMask.fieldPaths=progress&updateMask.fieldPaths=progressUpdatedAt`로 두 필드만 갱신하므로
+    업로더가 쓴 `payload`를 건드리지 않습니다. 새 기기에서는 타임스탬프가 더 큰 쪽(로컬/클라우드)을 채택합니다.
+
+## 배포
+
+```bash
+cd kids-english
+git push origin main
+git push origin main:gh-pages
+```
+
+두 브랜치 모두 동일 커밋이며 GitHub Pages가 `https://woosang2026.github.io/kids-english/`로 서빙합니다.
+
+## 테스트
+
+```bash
+python3 kids-english/tools/flow_test.py
+```
+
+로컬 HTTP 서버 + Firestore REST 모의 서버로 390×844 iPhone 뷰포트 E2E를 돌리고
+`downloads/kids-english-390-*.png`(390px 스크린샷), `downloads/kids-english-ipad-768-01-hoo.png`,
+`downloads/kids-english-print-preview.pdf`(인쇄 레이아웃 A4 PDF)를 생성합니다.
