@@ -2,7 +2,7 @@
    - data/*.json · audio/*.mp3 · pdf/*.pdf are cached (precache + runtime cache)
    - iOS Safari <audio> sends Range headers while offline, so Range requests are
      answered with 206 Partial Content sliced from the cached full file. */
-const CACHE = 'kids-english-v2';
+const CACHE = 'kids-english-v3';
 const SHELL = [
   './',
   './index.html',

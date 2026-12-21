@@ -19,7 +19,7 @@
 
 - **누구나 자유롭게 구경**: 아이디 없이 상단 프로필 칩(또는 첫 화면 카드)으로 Hoo / CU / Lia를 오가며
   단어장·3번 발음·단어 동화·PDF 저장을 모두 볼 수 있습니다.
-- **기록 변경만 잠금**: 암기 완료 체크(`mastered`)와 퀴즈 결과 저장은 해당 가족의 4자리 PIN을 한 번 풀면
+- **기록 변경만 잠금**: 암기 완료 체크(`mastered`) · 🙈 숨기기/복원(`hiddenWords`) · ✍️ 영작 저장(`writingNotes`) · 퀴즈 결과 저장은 해당 가족의 4자리 PIN을 한 번 풀면
   기기 `localStorage`(`kidsEnglish.unlock.<id>`)에 기억되어 매번 입력하지 않습니다. 잠금 전에는
   `👀 구경 모드 (보기·듣기 가능, 기록 변경은 비번 필요)` 배지가 표시됩니다.
 - 마지막으로 본 아이는 `localStorage`(`kidsEnglish.profile`)에 기억되어 다음부터 바로 열립니다.
@@ -28,9 +28,9 @@
 
 | 경로 | 내용 |
 |---|---|
-| `index.html` | 앱 전체 (HTML + CSS + JS, 외부 라이브러리 없음) — 프로필 선택·단어장·단어 동화·퀴즈·PIN·PDF/인쇄 |
+| `index.html` | 앱 전체 (HTML + CSS + JS, 외부 라이브러리 없음) — 프로필 선택·단어장·💬 예문·✍️ 한 줄 영작·단어 동화·퀴즈·PIN·PDF/인쇄 |
 | `manifest.json` | PWA 매니페스트 (`name`/`short_name`: 후아유 잉글리시, `display: standalone`) |
-| `sw.js` | 서비스 워커 (앱 셸·`data/*.json`·`audio/*.mp3`·`pdf/*.pdf` 오프라인 캐시, 미리 받은 MP3/PDF는 `Range` 요청에 `206 Partial Content`로 응답해 ✈️ 비행기 모드에서도 재생) |
+| `sw.js` | 서비스 워커 `kids-english-v3` (앱 셸·`data/*.json`·`audio/*.mp3`·`pdf/*.pdf` 오프라인 캐시, 미리 받은 MP3/PDF는 `Range` 요청에 `206 Partial Content`로 응답해 ✈️ 비행기 모드에서도 재생) |
 | `apple-touch-icon.png` · `icon-192.png` · `icon-512.png` | 마법 성이 피어오르는 동화책 앱 아이콘 (180/192/512) |
 | `data/hoo.json` | Hoo 1회차(2026-12-21) 데이터 — 41단어, 세션(MP3·PDF), 단어 동화(2분 43초, 스크립트) |
 | `audio/hoo-vocab-2026-12-21.mp3` | 전체 3번 듣기 단어 복습 오디오 (242초 · 4:02) |
@@ -50,7 +50,24 @@
 - 단어 카드: 영어 단어 · 날짜 배지(`12/21`) · 한글 발음 힌트 · 뜻 · ⭐ 반복 배지 · 고유명사 태그 · 예문 토글
 - 🔊 **1탭 3번 읽기** (Web Speech API `en-US`, 천천히 3번) + 말하는 동안 버튼 표시
 - ✓ 암기 완료 체크(`mastered`) — PIN 잠금 해제 후 Firestore에 자동 저장
-- 필터: `전체` / `⭐ 반복 단어` / `고유명사`
+- 🙈 **숨기기** — 완벽히 아는 단어는 카드의 `🙈 숨기기`로 목록에서 숨김(`hiddenWords`, PIN 보호 · `localStorage` · Firestore 동기화).
+  필터 줄의 `🙈 숨긴 단어 N` 칩을 누르면 숨겨둔 카드만 모아 보고 `↩️ 다시 살리기`로 언제든 복원합니다.
+- 필터: `전체` / `⭐ 반복 단어` / `고유명사` / `🙈 숨긴 단어`
+
+### 💬 예문
+- 하단 5탭: `📚 단어장` · `💬 예문` · `✍️ 영작` · `🎧 동화` · `✏️ 퀴즈` (390px에서 5칸 균등)
+- 현재 날짜 필터에 맞춰 단어별 **영어 예문(해당 단어 하이라이트 `mark.ex-hl`) + 한국어 뜻 + 🔊 예문 듣기** 카드
+- 예문 탭에도 날짜 필터 칩(`📅 전체` / `12/21 (1회차)` …)이 있어 바로 날짜를 바꿀 수 있고,
+  숨긴 단어는 예문·영작 탭에서도 제외됩니다
+
+### ✍️ 한 줄 영작
+- 아이 레벨에 맞는 패턴 힌트: `Hoo`/`CU`(초2→3)는 아주 쉬운 4~6단어 한 줄 문장, `Lia`(중1→2)는 중등 기본 문장
+  (예: `I found some ____ today.` / `나는 오늘 ____을 좀 찾았어요.` · `Scientists study ____ to learn about ancient life.`)
+- 단어 선택 칩(41개) + `‹`/`›` 이전·다음 + **예시 문장 1줄**(기본 흐릿하게 가림, `👀 예시 보기` 토글)
+- 한 줄 입력창 + `💾 저장하기` → 해당 단어 포함 여부(활용형 허용) · 대문자 시작 · 문장 끝 마침표 · 단어 수를
+  칭찬/힌트 배지로 피드백 (`✨ fossils 단어가 잘 들어갔어요!` … 모두 통과 시 `🌟 완벽한 한 줄 문장이에요!`)
+- 내가 쓴 한 줄 문장을 단어별로 `writingNotes`에 저장(PIN 보호 · `localStorage` · Firestore 동기화) +
+  `🔊 내 문장 들어보기` TTS 재생
 
 ### 🎧 단어 동화
 - `2026-12-21 · 바닷가 오두막의 그래비트랙스 (2분 43초)` 카드 + 오디오 플레이어(0.85x/1.0x) + `⤓ 저장` 버튼
@@ -67,7 +84,7 @@
 ### ❓ 사용법 · 👀 구경 모드 · 🔐 PIN
 - 상단 `❓ 사용법`: 앱 소개(동그라미 → 사진 → 3번 발음·맞춤 동화·A4 공부지 자동 누적)와 ①②③ 사용법, 잠금 상태/다시 잠그기
 - CU/Lia 빈 화면에도 같은 안내(무엇인지 + ①②③ 올리는 법)를 테마와 함께 기본 표시
-- `mastered` 체크·퀴즈 시작 시 잠겨 있으면 `🔐 수정 잠금 해제 (4자리 비번)` 모달 → 틀린 비번은 거부
+- `mastered` 체크·`🙈 숨기기`/`↩️ 다시 살리기`·`✍️ 저장하기`·퀴즈 시작 시 잠겨 있으면 `🔐 수정 잠금 해제 (4자리 비번)` 모달 → 틀린 비번은 거부
 
 ### 📄 PDF 저장 · 인쇄
 - 상단 `📄 PDF` → `🖨️ 인쇄 · PDF로 저장`(1탭 `window.print()`) 또는 `⤓ 저장된 PDF 바로 받기`
@@ -80,7 +97,7 @@
 - 아이폰·아이패드: 인쇄 화면에서 두 손가락으로 벌리면 PDF로 저장 → 카톡·텔레그램·메일로 전송
 
 ### ✈️ 오프라인 (비행기 모드)
-- 서비스 워커 `kids-english-v2`가 앱 셸 + `data/hoo.json` + 두 MP3 + PDF를 미리 캐시하고,
+- 서비스 워커 `kids-english-v3`가 앱 셸 + `data/hoo.json` + 두 MP3 + PDF를 미리 캐시하고,
   새 MP3·PDF는 처음 재생/요청될 때 런타임 캐시에 저장
 - iOS Safari `<audio>`의 `Range: bytes=…` 요청에 캐시된 전체 파일에서 `206 Partial Content`로 잘라 응답
 - 오디오 카드의 `⤓ 저장` 버튼으로 파일 앱에 직접 저장 가능
@@ -98,7 +115,7 @@
   - `sessions` 항목: `id, date, session, title, book, vocabAudio, vocabAudioTitle, vocabDurationText, pdf`
   - 번들 데이터와 Firestore 콘텐츠는 합쳐집니다(단어는 `word` 키, 이야기/세션은 `id` 기준으로 Firestore가 우선)
 - **읽기/쓰기 (기록 — 이 앱이 씀, PIN 잠금 해제 시에만)**
-  - `progress` (stringValue, JSON): `{ ts, mastered:{word:true}, quiz:{ totalCorrect, totalWrong, bestCombo, rounds, byWord:{word:{c,w,last}}, lastRound, lastWrong } }`
+  - `progress` (stringValue, JSON): `{ ts, mastered:{word:true}, hiddenWords:{word:true}, writingNotes:{word:{text,ts}}, quiz:{ totalCorrect, totalWrong, bestCombo, rounds, byWord:{word:{c,w,last}}, lastRound, lastWrong } }`
   - `progressUpdatedAt` (integerValue)
   - 저장은 `PATCH ...?updateMask.fieldPaths=progress&updateMask.fieldPaths=progressUpdatedAt`로 두 필드만 갱신하므로
     업로더가 쓴 `payload`를 건드리지 않습니다. 새 기기에서는 타임스탬프가 더 큰 쪽(로컬/클라우드)을 채택합니다.
@@ -122,8 +139,11 @@ python3 kids-english/tools/flow_test.py
 
 로컬 HTTP 서버 + Firestore REST 모의 서버로 390×844 iPhone 뷰포트 E2E를 돌리고
 날짜 필터(`📅 전체` ↔ `12/21`), 단어 카드 날짜 배지, PDF 파일명(`document.title`·`download`·인쇄 헤더),
-오디오 `⤓ 저장` 링크, 서비스 워커 오프라인 Range `206` 재생까지 확인합니다.
+오디오 `⤓ 저장` 링크, 서비스 워커 오프라인 Range `206` 재생,
+5탭 바 · 🙈 숨기기/다시 살리기(PIN·localStorage·Firestore) · 💬 예문 탭(하이라이트·🔊 예문 듣기) ·
+✍️ 한 줄 영작(패턴 힌트·예시 가리기·저장/피드백·🔊 내 문장 듣기·Lia 중등 힌트)까지 확인합니다.
 `downloads/kids-english-390-*.png`(390px 스크린샷), `downloads/kids-english-ipad-768-01-hoo.png`,
 `downloads/kids-english-print-preview.pdf`(인쇄 레이아웃 A4 PDF)를 생성합니다.
 `python3 kids-english/tools/live_check.py`는 라이브 URL을 390px로 확인하며
-`downloads/kids-english-live-date-390.png`(날짜 필터 라이브 화면)를 남깁니다.
+`downloads/kids-english-live-date-390.png`(날짜 필터 라이브 화면),
+`downloads/kids-english-live-v3-examples-390.png`(💬 예문), `downloads/kids-english-live-v3-writing-390.png`(✍️ 영작)를 남깁니다.

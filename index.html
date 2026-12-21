@@ -250,14 +250,83 @@ svg{display:block}
 .icon-btn.listen{background:var(--emerald-soft); border-color:var(--emerald-line); color:var(--emerald-deep)}
 .icon-btn.listen.speaking{background:var(--emerald); border-color:var(--emerald); color:var(--navy)}
 .icon-btn.mastered[aria-pressed="true"]{background:linear-gradient(160deg,var(--gold-bright),var(--gold)); border-color:var(--emerald-line); color:var(--navy)}
-.wc-more{display:inline-flex; align-items:center; gap:3px; margin-top:7px; padding:4px 2px; font-size:11px; font-weight:700; color:var(--dim)}
+.wc-foot{display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:7px}
+.wc-more{display:inline-flex; align-items:center; gap:3px; padding:4px 2px; font-size:11px; font-weight:700; color:var(--dim)}
 .wc-more svg{transition:transform .18s ease}
 .wc-more[aria-expanded="true"]{color:var(--emerald-dark)}
 .wc-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.wc-hide{display:inline-flex; align-items:center; gap:3px; padding:5px 10px; border-radius:999px; border:1px solid var(--line); background:#FAF7EF; color:var(--muted); font-size:11px; font-weight:800; white-space:nowrap; flex:none}
+.wc-hide:active{transform:scale(.96); background:#F3EEE1}
+.wc-hide.restore{background:var(--emerald-soft); border-color:var(--emerald-line); color:var(--emerald-dark)}
+.word-card.is-hidden-word{background:#FAF7EF; border-style:dashed}
+.filter.hidden-chip{border-style:dashed}
+.filter.hidden-chip.active{border-style:solid}
 .wc-example{margin-top:6px; padding:10px 12px; border-radius:12px; background:#FAF7EF; border:1px solid var(--line-soft)}
 .ex-en{font-family:var(--font-en); font-size:13px; font-weight:700; color:var(--navy); line-height:1.5; overflow-wrap:anywhere}
 .ex-kr{font-size:12px; font-weight:600; color:var(--muted); line-height:1.5; margin-top:3px}
 .ex-note{font-size:11px; font-weight:600; color:var(--muted); line-height:1.45; margin-top:5px}
+/* ---------- examples tab ---------- */
+.example-list{display:flex; flex-direction:column; gap:9px}
+.example-card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:12px 13px 12px 14px; box-shadow:var(--shadow)}
+.ec-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.ec-title{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; min-width:0}
+.ec-word{font-family:var(--font-en); font-size:18px; font-weight:800; letter-spacing:-.025em; color:var(--navy); line-height:1.2; overflow-wrap:anywhere}
+.ec-pron{font-size:11.5px; font-weight:700; color:var(--muted)}
+.ec-mean{font-size:11px; font-weight:800; color:var(--gold-dark); background:var(--emerald-soft); border:1px solid var(--emerald-line); padding:2px 7px; border-radius:999px; white-space:nowrap}
+.ec-listen{display:inline-flex; align-items:center; gap:4px; height:31px; padding:0 10px; border-radius:999px; background:var(--emerald-soft); border:1px solid var(--emerald-line); color:var(--emerald-deep); font-size:11px; font-weight:800; white-space:nowrap; flex:none}
+.ec-listen svg{width:15px; height:15px}
+.ec-listen:active{transform:scale(.96)}
+.ec-listen.speaking{background:var(--emerald); border-color:var(--emerald); color:var(--navy)}
+.ec-en{font-family:var(--font-en); font-size:14.5px; font-weight:700; color:var(--navy); line-height:1.55; margin-top:8px; overflow-wrap:anywhere}
+.ec-en.ec-none{color:var(--dim); font-weight:600}
+mark.ex-hl{background:rgba(212,160,23,.24); color:var(--emerald-dark); border-radius:5px; padding:1px 3px; margin:0 -1px; font-weight:800}
+.ec-kr{font-size:12px; font-weight:600; color:var(--muted); line-height:1.5; margin-top:3px}
+.ec-note{font-size:11px; font-weight:600; color:var(--muted); line-height:1.45; margin-top:4px}
+/* ---------- writing tab ---------- */
+.writing-chips{display:flex; gap:6px; padding:0 0 11px; overflow-x:auto; scrollbar-width:none}
+.writing-chips::-webkit-scrollbar{display:none}
+.w-chip{display:inline-flex; align-items:center; gap:3px; padding:7px 11px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--navy-2); font-family:var(--font-en); font-size:12px; font-weight:800; white-space:nowrap; flex:none}
+.w-chip:active{transform:scale(.97)}
+.w-chip.active{background:var(--navy); border-color:var(--navy); color:#FFFDF6}
+.w-chip .w-done{font-size:10px; color:var(--emerald-dark)}
+.w-chip.active .w-done{color:#F6D77A}
+.writing-card{background:linear-gradient(180deg,#FFFDF7 0%,#fff 55%); border:1px solid var(--gold-line); border-radius:24px; padding:14px 14px 13px; box-shadow:var(--shadow), inset 0 0 0 1px rgba(234,209,142,.22)}
+.ww-top{display:flex; align-items:center; gap:9px}
+.w-nav{width:34px; height:34px; border-radius:50%; background:#fff; border:1px solid var(--line); display:grid; place-items:center; color:var(--navy-2); font-size:20px; font-weight:800; line-height:1; flex:none}
+.w-nav:active{transform:scale(.94); background:#FAF6EC}
+.ww-main{flex:1; min-width:0}
+.ww-word{font-family:var(--font-en); font-size:21px; font-weight:800; letter-spacing:-.025em; color:var(--navy); line-height:1.2; text-align:center; overflow-wrap:anywhere}
+.ww-sub{display:flex; align-items:center; justify-content:center; gap:5px; flex-wrap:wrap; margin-top:3px}
+.ww-pron{font-size:11.5px; font-weight:700; color:var(--muted)}
+.ww-mean{font-size:11.5px; font-weight:800; color:var(--gold-dark); background:var(--emerald-soft); border:1px solid var(--emerald-line); padding:2px 8px; border-radius:999px}
+.ww-count{font-size:10.5px; font-weight:700; color:var(--dim); font-variant-numeric:tabular-nums; margin-top:4px; text-align:center}
+.writing-level{display:flex; justify-content:center; margin-top:10px; font-size:10.5px; font-weight:800; color:var(--emerald-dark); background:var(--emerald-soft); border:1px solid var(--emerald-line); border-radius:999px; padding:5px 11px; text-align:center; line-height:1.4}
+.writing-hint{margin-top:11px; background:#FAF7EF; border:1px solid var(--line-soft); border-radius:16px; padding:11px 12px}
+.wh-label{font-size:10px; font-weight:800; color:var(--dim); letter-spacing:.02em}
+.wh-pattern{font-family:var(--font-en); font-size:16px; font-weight:800; color:var(--navy); line-height:1.5; margin-top:4px; overflow-wrap:anywhere}
+.wh-kr{font-size:12.5px; font-weight:700; color:var(--navy-2); line-height:1.5; margin-top:4px; overflow-wrap:anywhere}
+.wh-blank{display:inline-block; min-width:42px; padding:0 6px; border-bottom:2px dashed var(--gold); color:var(--gold-dark); text-align:center; font-weight:800}
+.writing-ex-row{display:flex; align-items:center; gap:8px; margin-top:10px; background:#fff; border:1px dashed var(--gold-line); border-radius:14px; padding:9px 11px}
+.we-col{flex:1; min-width:0}
+.we-label{font-size:9.5px; font-weight:800; color:var(--dim); letter-spacing:.02em}
+.we-text{font-family:var(--font-en); font-size:13px; font-weight:700; color:var(--navy); line-height:1.45; margin-top:2px; overflow-wrap:anywhere; transition:filter .15s ease,opacity .15s ease}
+.we-text.blurred{filter:blur(5px); opacity:.55; user-select:none}
+.writing-peek{display:inline-flex; align-items:center; gap:3px; height:30px; padding:0 10px; border-radius:999px; background:var(--emerald-soft); border:1px solid var(--emerald-line); color:var(--emerald-dark); font-size:11px; font-weight:800; white-space:nowrap; flex:none}
+.writing-peek[aria-expanded="true"]{background:var(--navy); border-color:var(--navy); color:#FFFDF6}
+.writing-input{display:block; width:100%; height:50px; margin-top:11px; padding:0 14px; border-radius:16px; border:2px solid var(--line); background:#fff; color:var(--navy); font-family:var(--font-en); font-size:15px; font-weight:700; outline:none}
+.writing-input:focus{border-color:var(--emerald); box-shadow:0 0 0 4px rgba(212,160,23,.18)}
+.writing-input::placeholder{color:var(--dim); font-weight:600; font-family:'Pretendard Variable',Pretendard,sans-serif; font-size:13px}
+.writing-save{height:48px; margin-top:9px; font-size:14px}
+.writing-feedback{margin-top:10px; display:flex; flex-direction:column; gap:5px}
+.fb-badge{display:flex; align-items:center; gap:4px; padding:8px 11px; border-radius:12px; font-size:11.5px; font-weight:800; line-height:1.4}
+.fb-badge.ok{background:var(--emerald-soft); border:1px solid var(--emerald-line); color:var(--emerald-dark)}
+.fb-badge.hint{background:var(--amber-soft); border:1px solid #FDE68A; color:var(--amber)}
+.fb-praise{display:flex; align-items:center; justify-content:center; padding:10px 12px; border-radius:14px; background:linear-gradient(160deg,var(--gold-bright),var(--gold)); color:var(--navy); font-size:13px; font-weight:800; text-align:center; box-shadow:0 6px 14px rgba(212,160,23,.26)}
+.saved-box{margin-top:11px; background:#fff; border:1px solid var(--emerald-line); border-radius:16px; padding:11px 12px}
+.sb-label{font-size:10px; font-weight:800; color:var(--emerald-dark); letter-spacing:.02em}
+.sb-text{font-family:var(--font-en); font-size:14px; font-weight:800; color:var(--navy); line-height:1.5; margin-top:4px; overflow-wrap:anywhere}
+.sb-listen{display:inline-flex; align-items:center; gap:4px; margin-top:8px; height:32px; padding:0 11px; border-radius:999px; background:var(--emerald-soft); border:1px solid var(--emerald-line); color:var(--emerald-deep); font-size:11.5px; font-weight:800; white-space:nowrap}
+.sb-listen.speaking{background:var(--emerald); border-color:var(--emerald); color:var(--navy)}
 /* ---------- story ---------- */
 .story-list{display:flex; flex-direction:column; gap:12px}
 .story-card{background:#fff; border:1px solid var(--line); border-radius:26px; padding:15px 14px 14px; box-shadow:var(--shadow), inset 0 0 0 1px rgba(234,209,142,.25)}
@@ -383,13 +452,13 @@ mark.hw.on{background:var(--gold); color:var(--navy)}
 /* ---------- tab bar ---------- */
 .tabbar{
   position:fixed; left:50%; bottom:0; transform:translateX(-50%); z-index:60;
-  width:100%; max-width:520px; display:grid; grid-template-columns:repeat(3,1fr); gap:4px;
-  padding:7px 12px calc(7px + env(safe-area-inset-bottom));
+  width:100%; max-width:520px; display:grid; grid-template-columns:repeat(5,1fr); gap:2px;
+  padding:7px 6px calc(7px + env(safe-area-inset-bottom));
   background:rgba(253,251,246,.95); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
   border-top:1px solid var(--line); box-shadow:0 -8px 24px rgba(25,35,77,.07);
 }
-.tab{display:flex; flex-direction:column; align-items:center; gap:2px; padding:3px 4px 4px; border-radius:14px; color:var(--dim); font-size:10px; font-weight:700; letter-spacing:-.01em}
-.tab-ico{width:46px; height:27px; border-radius:999px; display:grid; place-items:center; transition:background .15s ease,color .15s ease}
+.tab{display:flex; flex-direction:column; align-items:center; gap:2px; padding:3px 2px 4px; border-radius:14px; color:var(--dim); font-size:9.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
+.tab-ico{width:42px; height:26px; border-radius:999px; display:grid; place-items:center; transition:background .15s ease,color .15s ease}
 .tab.active{color:var(--navy)}
 .tab.active .tab-ico{background:var(--emerald-soft); color:var(--emerald-dark)}
 /* ---------- sheets & modals ---------- */
@@ -588,6 +657,33 @@ mark.hw.on{background:var(--gold); color:var(--navy)}
         <div id="vocabEmpty" hidden></div>
       </section>
 
+      <!-- ---------- 예문 ---------- -->
+      <section class="tab-panel" id="panel-examples" data-panel="examples" hidden>
+        <div id="examplesBody" hidden>
+          <div class="date-filters" id="exDateFilters" role="group" aria-label="예문 날짜별 보기"></div>
+          <div class="page-head">
+            <h2 class="page-title">💬 예문</h2>
+            <p class="page-sub" id="examplesSub">단어 카드의 영어 예문을 소리 내어 읽어 보세요</p>
+          </div>
+          <div class="section-head">
+            <h2 class="section-title">예문 카드</h2>
+            <span class="section-count" id="examplesCount"></span>
+          </div>
+          <div class="example-list" id="examplesList"></div>
+        </div>
+        <div id="examplesEmpty" hidden></div>
+      </section>
+
+      <!-- ---------- 한 줄 영작 ---------- -->
+      <section class="tab-panel" id="panel-writing" data-panel="writing" hidden>
+        <div class="page-head">
+          <h2 class="page-title">✍️ 한 줄 영작</h2>
+          <p class="page-sub" id="writingSub">단어를 골라 한 줄로 써 보세요</p>
+        </div>
+        <div id="writingBody" hidden></div>
+        <div id="writingEmpty" hidden></div>
+      </section>
+
       <!-- ---------- 단어 동화 ---------- -->
       <section class="tab-panel" id="panel-story" data-panel="story" hidden>
         <div class="page-head">
@@ -605,15 +701,23 @@ mark.hw.on{background:var(--gold); color:var(--navy)}
     </main>
 
     <nav class="tabbar" id="tabbar" aria-label="주요 메뉴">
-      <button class="tab active" data-action="tab" data-tab="vocab" aria-selected="true">
+      <button class="tab active" data-action="tab" data-tab="vocab" aria-selected="true" aria-label="📚 단어장">
         <span class="tab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8.5 7.5h7M8.5 11h4.5"/></svg></span>
         <span>단어장</span>
       </button>
-      <button class="tab" data-action="tab" data-tab="story" aria-selected="false">
-        <span class="tab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4.2" height="6.5" rx="2" fill="currentColor" stroke="none"/><rect x="16.8" y="13.5" width="4.2" height="6.5" rx="2" fill="currentColor" stroke="none"/></svg></span>
-        <span>단어 동화</span>
+      <button class="tab" data-action="tab" data-tab="examples" aria-selected="false" aria-label="💬 예문">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V15h0A2.5 2.5 0 0 1 4 12.5v-7z"/><circle cx="8.6" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.4" cy="9" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+        <span>예문</span>
       </button>
-      <button class="tab" data-action="tab" data-tab="quiz" aria-selected="false">
+      <button class="tab" data-action="tab" data-tab="writing" aria-selected="false" aria-label="✍️ 영작">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5l1-4.2L15.8 4.5a2.1 2.1 0 0 1 3 3L8 18.5l-4 1z"/><path d="M13.8 6.5l3.2 3.2"/><path d="M4 22h16"/></svg></span>
+        <span>영작</span>
+      </button>
+      <button class="tab" data-action="tab" data-tab="story" aria-selected="false" aria-label="🎧 동화">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4.2" height="6.5" rx="2" fill="currentColor" stroke="none"/><rect x="16.8" y="13.5" width="4.2" height="6.5" rx="2" fill="currentColor" stroke="none"/></svg></span>
+        <span>동화</span>
+      </button>
+      <button class="tab" data-action="tab" data-tab="quiz" aria-selected="false" aria-label="✏️ 퀴즈">
         <span class="tab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.2L16.8 4a2.1 2.1 0 0 1 3 3L8.2 19 4 20z"/><path d="M14.8 6l3.2 3.2"/></svg></span>
         <span>퀴즈</span>
       </button>
@@ -626,7 +730,7 @@ mark.hw.on{background:var(--gold); color:var(--navy)}
       <div class="sheet-grab"></div>
       <div class="sheet-head"><b>프로필 바꾸기</b><button class="sheet-close" data-action="close-sheet" aria-label="닫기"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="sheet-list" id="sheetProfiles"></div>
-      <p class="sheet-note">누구나 자유롭게 구경·듣기 OK!<br>기록 변경(암기 체크 · 퀴즈 저장)만 가족 4자리 비번이 필요해요.</p>
+      <p class="sheet-note">누구나 자유롭게 구경·듣기 OK!<br>기록 변경(암기 체크 · 숨기기 · 영작 · 퀴즈 저장)만 가족 4자리 비번이 필요해요.</p>
     </div>
   </div>
 
@@ -752,6 +856,8 @@ var state = {
   progress:null,
   cloud:null,
   expanded:{},
+  writingWord:null,
+  writingPeek:false,
   quizPrefs:{ mode:'meaning', priority:true },
   quiz:null,
   pinProfile:null,
@@ -824,7 +930,7 @@ function requireUnlock(fn){
 function openPinModal(){
   var p = PROFILES[state.profile];
   state.pinProfile = state.profile;
-  $('pinDesc').innerHTML = '<b>' + esc(p.name) + '</b>의 기록(암기 체크 · 퀴즈 저장)을 바꾸려면<br>가족 <b>4자리 비번</b>을 입력해 주세요.';
+  $('pinDesc').innerHTML = '<b>' + esc(p.name) + '</b>의 기록(암기 체크 · 숨기기 · 영작 · 퀴즈 저장)을 바꾸려면<br>가족 <b>4자리 비번</b>을 입력해 주세요.';
   $('pinError').textContent = '';
   $('pinInput').value = '';
   $('pinBackdrop').hidden = false;
@@ -847,6 +953,8 @@ function submitPin(){
     $('pinBackdrop').hidden = true;
     renderModeBadge();
     renderVocabPanel();
+    renderExamplesPanel();
+    renderWritingPanel();
     renderQuizPanel();
     if(state.sheets.usage) renderUsageSheet();
     toast('🔓 잠금 해제! 이제 ' + PROFILES[prof].nick + ' 기록을 바꿀 수 있어요');
@@ -868,6 +976,8 @@ function relockProfile(){
   renderModeBadge();
   renderUsageSheet();
   renderVocabPanel();
+  renderExamplesPanel();
+  renderWritingPanel();
   renderQuizPanel();
   toast('🔒 ' + PROFILES[prof].nick + ' 기록을 다시 잠갔어요');
 }
@@ -1081,15 +1191,36 @@ function wordByKey(key){ var k = wordKey(key); var ws = state.content.words || [
    PROGRESS
    ========================================================= */
 function defaultProgress(){
-  return { ts:0, mastered:{}, quiz:{ totalCorrect:0, totalWrong:0, bestCombo:0, rounds:0, byWord:{}, lastRound:null, lastWrong:[] } };
+  return { ts:0, mastered:{}, hiddenWords:{}, writingNotes:{}, quiz:{ totalCorrect:0, totalWrong:0, bestCombo:0, rounds:0, byWord:{}, lastRound:null, lastWrong:[] } };
+}
+function normalizeWordFlagMap(src){
+  var out = {};
+  if(Array.isArray(src)){ src.forEach(function(w){ if(w) out[wordKey(w)] = true; }); }
+  else if(src && typeof src === 'object'){
+    Object.keys(src).forEach(function(k){ if(src[k]) out[wordKey(k)] = true; });
+  }
+  return out;
+}
+function normalizeWritingNotes(src){
+  var out = {};
+  if(src && typeof src === 'object' && !Array.isArray(src)){
+    Object.keys(src).forEach(function(k){
+      var v = src[k];
+      if(v == null) return;
+      if(typeof v === 'string') v = { text:v };
+      if(typeof v !== 'object') return;
+      var text = String(v.text == null ? '' : v.text).trim();
+      if(!text) return;
+      out[wordKey(k)] = { text:text, ts:Number(v.ts || v.updatedAt || 0) || 0 };
+    });
+  }
+  return out;
 }
 function normalizeProgress(p){
   p = p || {};
-  var mastered = {};
-  if(Array.isArray(p.mastered)){ p.mastered.forEach(function(w){ if(w) mastered[wordKey(w)] = true; }); }
-  else if(p.mastered && typeof p.mastered === 'object'){
-    Object.keys(p.mastered).forEach(function(k){ if(p.mastered[k]) mastered[wordKey(k)] = true; });
-  }
+  var mastered = normalizeWordFlagMap(p.mastered);
+  var hiddenWords = normalizeWordFlagMap(p.hiddenWords || p.hidden);
+  var writingNotes = normalizeWritingNotes(p.writingNotes || p.writing);
   var qz = p.quiz || {};
   var byWord = {};
   if(qz.byWord && typeof qz.byWord === 'object'){
@@ -1108,16 +1239,30 @@ function normalizeProgress(p){
     lastWrong: Array.isArray(qz.lastWrong) ? qz.lastWrong.filter(Boolean).map(String) : []
   };
   var ts = Number(p.ts || p.updatedAt || 0) || 0;
-  return { ts:ts, mastered:mastered, quiz:quiz };
+  return { ts:ts, mastered:mastered, hiddenWords:hiddenWords, writingNotes:writingNotes, quiz:quiz };
 }
 function ensureProgress(){
   if(!state.progress) state.progress = defaultProgress();
   if(!state.progress.mastered) state.progress.mastered = {};
+  if(!state.progress.hiddenWords) state.progress.hiddenWords = {};
+  if(!state.progress.writingNotes) state.progress.writingNotes = {};
   if(!state.progress.quiz) state.progress.quiz = defaultProgress().quiz;
   return state.progress;
 }
 function progressMastered(){
   return (state.progress && state.progress.mastered) ? state.progress.mastered : {};
+}
+function progressHidden(){
+  return (state.progress && state.progress.hiddenWords) ? state.progress.hiddenWords : {};
+}
+function progressWriting(){
+  return (state.progress && state.progress.writingNotes) ? state.progress.writingNotes : {};
+}
+function isHidden(key){ return !!progressHidden()[wordKey(key)]; }
+function hiddenCount(list){
+  var h = progressHidden(), n = 0;
+  (list || []).forEach(function(w){ if(h[w.key]) n++; });
+  return n;
 }
 function progressQuiz(){
   if(state.progress && state.progress.quiz) return state.progress.quiz;
@@ -1301,7 +1446,7 @@ function onCloudDoc(id, doc, myCloud){
     if(contentSig(merged) !== sigBefore){
       state.content = merged;
       if(state.profile === id){
-        renderVocabPanel(); renderStoryPanel();
+        renderVocabPanel(); renderExamplesPanel(); renderWritingPanel(); renderStoryPanel();
         if(!state.quiz) renderQuizPanel();
       }
     }
@@ -1315,7 +1460,7 @@ function onCloudDoc(id, doc, myCloud){
   if(cloudP && (!local || (cloudP.ts || 0) > (local.ts || 0))){
     state.progress = cloudP;
     writeJSON(STORE.progress + id, cloudP);
-    if(state.profile === id){ renderVocabPanel(); if(!state.quiz) renderQuizPanel(); }
+    if(state.profile === id){ renderVocabPanel(); renderExamplesPanel(); renderWritingPanel(); if(!state.quiz) renderQuizPanel(); }
     cloudSetStatus('synced');
   } else if(local && (!cloudP || (local.ts || 0) > (cloudP.ts || 0))){
     state.progress = local;
@@ -1389,6 +1534,8 @@ function openProfile(id){
   state.filter = 'all';
   state.dateFilter = 'all';
   state.expanded = {};
+  state.writingWord = null;
+  state.writingPeek = false;
   state.quizPrefs = { mode:'meaning', priority:true };
   state.quiz = null;
   state.pendingUnlock = null;
@@ -1402,6 +1549,8 @@ function openProfile(id){
   renderModeBadge();
   applyTabVisibility();
   renderVocabPanel();
+  renderExamplesPanel();
+  renderWritingPanel();
   renderStoryPanel();
   renderQuizPanel();
   renderCloudPill();
@@ -1418,7 +1567,7 @@ async function loadProfileData(id){
   var merged = mergeContent(base, cachedCloud);
   if(contentSig(merged) !== contentSig(state.content)){
     state.content = merged;
-    renderVocabPanel(); renderStoryPanel();
+    renderVocabPanel(); renderExamplesPanel(); renderWritingPanel(); renderStoryPanel();
     if(!state.quiz) renderQuizPanel();
   }
   await fetchCloudDoc(id, myCloud);
@@ -1437,7 +1586,7 @@ function renderModeBadge(){
   $('modeBadge').hidden = isUnlocked(state.profile);
 }
 function applyTabVisibility(){
-  ['vocab','story','quiz'].forEach(function(t){
+  ['vocab','examples','writing','story','quiz'].forEach(function(t){
     $('panel-' + t).hidden = (state.tab !== t);
   });
   document.querySelectorAll('.tab').forEach(function(b){
@@ -1450,6 +1599,9 @@ function switchTab(tab){
   if(state.tab === tab) return;
   state.tab = tab;
   applyTabVisibility();
+  if(tab === 'examples') renderExamplesPanel();
+  if(tab === 'writing') renderWritingPanel();
+  if(tab === 'story') renderStoryPanel();
   if(tab === 'quiz') renderQuizPanel();
   window.scrollTo(0, 0);
 }
@@ -1457,8 +1609,15 @@ function switchTab(tab){
 /* =========================================================
    VOCAB TAB
    ========================================================= */
+function visibleWords(){
+  return dateFilteredWords().filter(function(w){ return !isHidden(w.key); });
+}
+function hiddenDateWords(){
+  return dateFilteredWords().filter(function(w){ return isHidden(w.key); });
+}
 function filteredWords(){
-  var ws = dateFilteredWords();
+  if(state.filter === 'hidden') return hiddenDateWords();
+  var ws = visibleWords();
   if(state.filter === 'repeated') return ws.filter(isRepeated);
   if(state.filter === 'proper') return ws.filter(function(w){ return w.type === 'proper'; });
   return ws;
@@ -1485,29 +1644,38 @@ function renderVocabPanel(){
   updatePrintArea();
 }
 
-function renderDateFilters(){
-  var box = $('dateFilters');
-  if(!box) return;
+function dateFilterChipsHTML(){
   var opts = dateOptions();
-  if(!opts.length){ box.hidden = true; box.innerHTML = ''; return; }
-  box.hidden = false;
+  if(!opts.length) return '';
   var defs = [{ date:'all', label:'📅 전체' }].concat(opts.map(function(o){ return { date:o.date, label:o.label }; }));
-  box.innerHTML = defs.map(function(d){
+  return defs.map(function(d){
     var on = state.dateFilter === d.date;
     return '<button class="date-filter' + (on ? ' active' : '') + '" data-action="date-filter" data-date="' + escAttr(d.date) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(d.label) + '</button>';
   }).join('');
+}
+function renderDateFilters(){
+  var html = dateFilterChipsHTML();
+  ['dateFilters','exDateFilters'].forEach(function(id){
+    var box = $(id); if(!box) return;
+    if(!html){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = html;
+  });
 }
 
 function setDateFilter(d){
   var valid = dateOptions().some(function(o){ return o.date === d; });
   state.dateFilter = (d === 'all' || valid) ? d : 'all';
+  state.writingPeek = false;
   renderVocabPanel();
+  renderExamplesPanel();
+  renderWritingPanel();
   renderStoryPanel();
   if(state.sheets.pdf) renderPdfSheet();
 }
 
 function renderHero(){
-  var words = dateFilteredWords();
+  var words = visibleWords();
   var opts = dateOptions();
   var session = selectedSession() || {};
   var kicker = '', title = '';
@@ -1572,22 +1740,24 @@ function setSeekFill(seek, value){
 }
 
 function renderFilters(){
-  var words = dateFilteredWords();
+  var words = visibleWords();
   var counts = {
     all: words.length,
     repeated: words.filter(isRepeated).length,
-    proper: words.filter(function(w){ return w.type === 'proper'; }).length
+    proper: words.filter(function(w){ return w.type === 'proper'; }).length,
+    hidden: hiddenDateWords().length
   };
-  var defs = [['all','전체'],['repeated','⭐ 반복 단어'],['proper','고유명사']];
+  var defs = [['all','전체'],['repeated','⭐ 반복 단어'],['proper','고유명사'],['hidden','🙈 숨긴 단어']];
   $('filters').innerHTML = defs.map(function(d){
     var on = state.filter === d[0];
-    return '<button class="filter' + (on ? ' active' : '') + '" data-action="filter" data-filter="' + d[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + d[1] + ' <span class="cnt">' + counts[d[0]] + '</span></button>';
+    return '<button class="filter' + (d[0] === 'hidden' ? ' hidden-chip' : '') + (on ? ' active' : '') + '" data-action="filter" data-filter="' + d[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + d[1] + ' <span class="cnt">' + counts[d[0]] + '</span></button>';
   }).join('');
 }
 
 function wordCardHTML(w){
   var key = w.key;
   var m = !!progressMastered()[key];
+  var hiddenWord = isHidden(key);
   var ex = !!state.expanded[key];
   var rep = Number(w.count) || 1;
   var star = rep > 1 ? '<span class="wc-star">⭐ ×' + rep + '</span>' : '';
@@ -1605,7 +1775,16 @@ function wordCardHTML(w){
       + (w.note ? '<p class="ex-note">💡 ' + esc(w.note) + '</p>' : '')
       + '</div>';
   }
-  return '<article class="word-card' + (m ? ' is-mastered' : '') + '" data-word="' + escAttr(w.word) + '" data-key="' + escAttr(key) + '">'
+  var foot = '';
+  if(hasExample || hiddenWord){
+    foot = '<div class="wc-foot">'
+      + (hasExample ? '<button class="wc-more" data-action="toggle-example" data-word="' + escAttr(w.word) + '" aria-expanded="' + (ex ? 'true' : 'false') + '">' + (ex ? '예문 접기' : '예문 보기') + IC.chevDown + '</button>' : '<span></span>')
+      + (hiddenWord
+          ? '<button class="wc-hide restore" data-action="unhide-word" data-word="' + escAttr(w.word) + '">↩️ 다시 살리기</button>'
+          : '<button class="wc-hide" data-action="hide-word" data-word="' + escAttr(w.word) + '">🙈 숨기기</button>')
+      + '</div>';
+  }
+  return '<article class="word-card' + (m ? ' is-mastered' : '') + (hiddenWord ? ' is-hidden-word' : '') + '" data-word="' + escAttr(w.word) + '" data-key="' + escAttr(key) + '">'
     + '<div class="wc-main">'
     +   '<div class="wc-text">'
     +     '<div class="wc-top"><h3 class="wc-word">' + esc(w.word) + '</h3>' + dateBadge + star + '</div>'
@@ -1617,14 +1796,18 @@ function wordCardHTML(w){
     +     '<button class="icon-btn mastered" data-action="mastered" data-word="' + escAttr(w.word) + '" aria-pressed="' + (m ? 'true' : 'false') + '" aria-label="' + escAttr(w.word) + ' 암기 완료">' + IC.check + '</button>'
     +   '</div>'
     + '</div>'
-    + (hasExample ? '<button class="wc-more" data-action="toggle-example" data-word="' + escAttr(w.word) + '" aria-expanded="' + (ex ? 'true' : 'false') + '">' + (ex ? '예문 접기' : '예문 보기') + IC.chevDown + '</button>' + example : '')
+    + foot + example
     + '</article>';
 }
 
 function renderVocabList(){
   var list = filteredWords();
   var html = list.map(wordCardHTML).join('');
-  if(!html) html = '<div class="list-empty">조건에 맞는 단어가 없어요</div>';
+  if(!html){
+    if(state.filter === 'hidden') html = '<div class="list-empty">숨긴 단어가 없어요<br>단어 카드의 🙈 숨기기로 숨겨 보세요</div>';
+    else if(state.filter === 'all' && dateFilteredWords().length && !visibleWords().length) html = '<div class="list-empty">숨긴 단어를 빼면 남는 단어가 없어요<br>🙈 숨긴 단어에서 다시 살릴 수 있어요</div>';
+    else html = '<div class="list-empty">조건에 맞는 단어가 없어요</div>';
+  }
   $('vocabList').innerHTML = html;
   $('listCount').textContent = list.length + '개';
 }
@@ -1648,6 +1831,316 @@ function toggleMastered(word){
   renderVocabPanel();
   if(p.mastered[k]) toast(w.word + ' 암기 완료! ⭐');
   else toast(w.word + ' 암기 해제');
+}
+function hideWord(word){
+  var w = wordByKey(word); if(!w) return;
+  var p = ensureProgress();
+  if(!p.hiddenWords) p.hiddenWords = {};
+  p.hiddenWords[w.key] = true;
+  touchProgress();
+  renderVocabPanel();
+  renderExamplesPanel();
+  renderWritingPanel();
+  toast('🙈 ' + w.word + ' 숨겼어요 · 🙈 숨긴 단어에서 다시 살릴 수 있어요', 2600);
+}
+function unhideWord(word){
+  var w = wordByKey(word); if(!w) return;
+  var p = ensureProgress();
+  if(p.hiddenWords) delete p.hiddenWords[w.key];
+  touchProgress();
+  renderVocabPanel();
+  renderExamplesPanel();
+  renderWritingPanel();
+  toast('↩️ ' + w.word + ' 다시 살렸어요!');
+}
+
+/* =========================================================
+   EXAMPLES TAB (💬 예문 — highlighted example + 🔊 listen)
+   ========================================================= */
+function escRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function highlightWordInExample(text, word){
+  var s = String(text || '');
+  var w = String(word || '').trim();
+  if(!w) return esc(s);
+  try {
+    var re = new RegExp('(^|[^A-Za-z])(' + escRe(w).replace(/\s+/g, '\\s+') + ')(?![A-Za-z])', 'gi');
+    var out = '', last = 0, m;
+    while((m = re.exec(s))){
+      out += esc(s.slice(last, m.index)) + esc(m[1]) + '<mark class="ex-hl">' + esc(m[2]) + '</mark>';
+      last = m.index + m[0].length;
+      if(m[0].length === 0) re.lastIndex++;
+    }
+    out += esc(s.slice(last));
+    return out;
+  } catch(e){ return esc(s); }
+}
+function exampleCardHTML(w){
+  var en = w.example_en || '';
+  return '<article class="example-card" data-word="' + escAttr(w.word) + '" data-key="' + escAttr(w.key) + '">'
+    + '<div class="ec-head">'
+    +   '<div class="ec-title">'
+    +     '<h3 class="ec-word">' + esc(w.word) + '</h3>'
+    +     (w.pronunciation_kr ? '<span class="ec-pron">' + esc(w.pronunciation_kr) + '</span>' : '')
+    +     '<span class="ec-mean">' + esc(w.meaning_kr || '') + '</span>'
+    +   '</div>'
+    +   (en ? '<button class="ec-listen" data-action="listen-example" data-word="' + escAttr(w.word) + '" aria-label="' + escAttr(w.word) + ' 예문 발음 듣기">' + IC.speaker + '<span>예문 듣기</span></button>' : '')
+    + '</div>'
+    + (en ? '<p class="ec-en">' + highlightWordInExample(en, w.word) + '</p>' : '<p class="ec-en ec-none">아직 예문이 없어요</p>')
+    + (w.example_kr ? '<p class="ec-kr">' + esc(w.example_kr) + '</p>' : '')
+    + (w.note ? '<p class="ec-note">💡 ' + esc(w.note) + '</p>' : '')
+    + '</article>';
+}
+function renderExamplesPanel(){
+  if(!state.profile) return;
+  var p = PROFILES[state.profile];
+  var body = $('examplesBody'), empty = $('examplesEmpty');
+  if(!body || !empty) return;
+  var allWords = state.content.words || [];
+  var has = allWords.length > 0;
+  empty.hidden = has; body.hidden = !has;
+  if(!has){ empty.innerHTML = emptyHTML('examples', p); return; }
+  empty.innerHTML = '';
+  renderDateFilters();
+  var sub = $('examplesSub');
+  if(sub){
+    if(state.dateFilter === 'all') sub.textContent = '단어 카드의 영어 예문을 소리 내어 읽어 보세요';
+    else {
+      var ss = sessionByDate(state.dateFilter);
+      sub.textContent = mmdd(state.dateFilter) + (ss && ss.session ? ' (' + ss.session + '회차)' : '') + ' · 이 날짜 단어의 예문';
+    }
+  }
+  var words = dateFilteredWords().filter(function(w){ return !isHidden(w.key); });
+  var list = $('examplesList');
+  $('examplesCount').textContent = words.length + '개';
+  if(!words.length){
+    list.innerHTML = '<div class="list-empty">보여줄 예문이 없어요<br>🙈 숨긴 단어를 다시 살리면 여기에 보여요</div>';
+    return;
+  }
+  list.innerHTML = words.map(exampleCardHTML).join('');
+}
+
+/* =========================================================
+   WRITING TAB (✍️ 한 줄 영작 — level hints, feedback, notes)
+   ========================================================= */
+var WRITING_HINTS = {
+  'tray': { hoo:{ p:'____ is a good dog.', k:'____는 착한 강아지예요.' }, lia:{ p:'____ was a brave dog that loved Mary.', k:'____는 메리를 사랑한 용감한 강아지였어요.' } },
+  'honestly': { hoo:{ p:'____, this is fun.', k:'____, 이건 재미있어요.' }, lia:{ p:'____, I did not know the answer.', k:'____, 나는 그 답을 몰랐어요.' } },
+  'whole': { hoo:{ p:'I ate the ____ apple.', k:'나는 ____ 사과를 먹었어요.' }, lia:{ p:'We walked around the ____ city together.', k:'우리는 함께 도시 ____를 걸었어요.' } },
+  'cottage': { hoo:{ p:'She lives in a ____.', k:'그녀는 ____에 살아요.' }, lia:{ p:'My grandmother lives in a small ____ by the river.', k:'할머니는 강가의 작은 ____에서 사세요.' } },
+  'near': { hoo:{ p:'My house is ____ school.', k:'우리 집은 학교 ____에 있어요.' }, lia:{ p:'There is a nice library ____ my school.', k:'우리 학교 ____에 좋은 도서관이 있어요.' } },
+  'fossils': { hoo:{ p:'I found some ____ today.', k:'나는 오늘 ____을 좀 찾았어요.' }, lia:{ p:'Scientists study ____ to learn about ancient life.', k:'과학자들은 고대 생물을 알기 위해 ____을 연구해요.' } },
+  'died': { hoo:{ p:'The old tree ____.', k:'그 오래된 나무는 ____.' }, lia:{ p:'The dinosaurs ____ millions of years ago.', k:'공룡들은 수백만 년 전에 ____.' } },
+  'layers': { hoo:{ p:'The cake has many ____.', k:'그 케이크는 ____이 많아요.' }, lia:{ p:'The earth is made of many rock ____.', k:'지구는 여러 암석 ____으로 이루어져 있어요.' } },
+  'imprint': { hoo:{ p:'The mud shows an ____.', k:'진흙에 ____이 보여요.' }, lia:{ p:'The leaf left a clear ____ in the mud.', k:'그 잎은 진흙에 선명한 ____을 남겼어요.' } },
+  'cliffs': { hoo:{ p:'The ____ are very high.', k:'____이 아주 높아요.' }, lia:{ p:'The high ____ are famous for their beautiful view.', k:'그 높은 ____은 아름다운 경치로 유명해요.' } },
+  'scratch': { hoo:{ p:'I heard a ____ sound.', k:'나는 ____ 소리를 들었어요.' }, lia:{ p:'The pen made a ____ sound on the paper.', k:'펜이 종이 위에서 ____ 소리를 냈어요.' } },
+  'chisel': { hoo:{ p:'I need a small ____.', k:'나는 작은 ____이 필요해요.' }, lia:{ p:'The sculptor used a ____ to shape the stone.', k:'조각가는 돌을 다듬기 위해 ____을 사용했어요.' } },
+  'placed': { hoo:{ p:'She ____ it on the table.', k:'그녀는 그것을 탁자 위에 ____.' }, lia:{ p:'She ____ the books neatly on the desk.', k:'그녀는 책을 책상 위에 가지런히 ____.' } },
+  'sold': { hoo:{ p:'We ____ our old toys.', k:'우리는 오래된 장난감을 ____.' }, lia:{ p:'They ____ fresh fruit at the market every morning.', k:'그들은 매일 아침 시장에서 신선한 과일을 ____.' } },
+  'souvenirs': { hoo:{ p:'I bought two small ____.', k:'나는 작은 ____ 두 개를 샀어요.' }, lia:{ p:'I bought some ____ for my friends.', k:'나는 친구들을 위해 ____을 좀 샀어요.' } },
+  'tourists': { hoo:{ p:'The ____ took many photos.', k:'____들이 사진을 많이 찍었어요.' }, lia:{ p:'Many ____ visit the old castle every summer.', k:'많은 ____이 매년 여름 그 오래된 성을 찾아요.' } },
+  'stagecoach': { hoo:{ p:'The ____ is very old.', k:'그 ____은 아주 오래됐어요.' }, lia:{ p:'People traveled by ____ before trains were invented.', k:'기차가 발명되기 전에는 사람들이 ____로 여행했어요.' } },
+  'discovered': { hoo:{ p:'We ____ a big cave.', k:'우리는 큰 동굴을 ____.' }, lia:{ p:'Scientists ____ a new kind of fish in the deep sea.', k:'과학자들은 깊은 바다에서 새로운 물고기를 ____.' } },
+  'growled': { hoo:{ p:'The dog ____ at me.', k:'그 강아지가 나에게 ____.' }, lia:{ p:'The dog ____ loudly when it saw the stranger.', k:'그 개는 낯선 사람을 보자 크게 ____.' } },
+  'declared': { hoo:{ p:'She ____ the game started.', k:'그녀는 게임이 시작됐다고 ____.' }, lia:{ p:'The captain ____ that the game was over.', k:'주장은 경기가 끝났다고 ____.' } },
+  'remove': { hoo:{ p:'Please ____ the box.', k:'상자를 ____ 주세요.' }, lia:{ p:'Please ____ the chairs from the room.', k:'방에서 의자들을 ____ 주세요.' } },
+  'guard': { hoo:{ p:'The dog will ____ us.', k:'그 강아지가 우리를 ____ 거예요.' }, lia:{ p:'Two soldiers ____ the gate day and night.', k:'두 병사가 밤낮으로 문을 ____.' } },
+  'amazed': { hoo:{ p:'I was ____ at this.', k:'나는 이것에 ____.' }, lia:{ p:'Everyone was ____ by the magician\u2019s amazing trick.', k:'모두가 마술사의 놀라운 재주에 ____.' } },
+  'admitted': { hoo:{ p:'He ____ his mistake.', k:'그는 자기 실수를 ____.' }, lia:{ p:'He finally ____ that he had broken the window.', k:'그는 마침내 자기가 창문을 깼다고 ____.' } },
+  'yipped': { hoo:{ p:'The puppy ____ happily.', k:'강아지가 신나게 ____.' }, lia:{ p:'The little puppy ____ with joy when its owner came home.', k:'아기 강아지는 주인이 집에 오자 기뻐서 ____.' } },
+  'wagged': { hoo:{ p:'The dog ____ its tail.', k:'강아지가 꼬리를 ____.' }, lia:{ p:'The happy dog ____ its tail when I called it.', k:'그 행복한 개는 내가 부르자 꼬리를 ____.' } },
+  'british': { hoo:{ p:'I like ____ stories.', k:'나는 ____ 이야기를 좋아해요.' }, lia:{ p:'The ____ scientist explained the fossils to the visitors.', k:'____ 과학자는 방문객들에게 화석을 설명했어요.' } },
+  'museum': { hoo:{ p:'We went to the ____.', k:'우리는 ____에 갔어요.' }, lia:{ p:'We saw many old dinosaur bones at the ____.', k:'우리는 ____에서 오래된 공룡 뼈를 많이 봤어요.' } },
+  'ichthyosaur': { hoo:{ p:'The ____ was very big.', k:'그 ____은 아주 컸어요.' }, lia:{ p:'An ____ was a large sea animal that lived long ago.', k:'____은 오래전에 살았던 큰 바다 동물이었어요.' } },
+  'lizard': { hoo:{ p:'A ____ sits on a rock.', k:'____이 바위 위에 앉아 있어요.' }, lia:{ p:'A small green ____ was sitting on the warm rock.', k:'작은 초록 ____이 따뜻한 바위 위에 앉아 있었어요.' } },
+  'explained': { hoo:{ p:'She ____ the game rules.', k:'그녀는 게임 규칙을 ____.' }, lia:{ p:'The teacher ____ the new grammar rule very clearly.', k:'선생님은 새 문법 규칙을 아주 명확하게 ____.' } },
+  'gigantic': { hoo:{ p:'A ____ tree is there.', k:'____ 나무가 거기 있어요.' }, lia:{ p:'A ____ whale swam slowly past our small boat.', k:'____ 고래가 우리 작은 배 옆을 천천히 헤엄쳐 갔어요.' } },
+  'lyme regis': { hoo:{ p:'I want to visit ____.', k:'나는 ____에 가 보고 싶어요.' }, lia:{ p:'____ is a small seaside town in England.', k:'____는 영국의 작은 바닷가 마을이에요.' } },
+  'lived': { hoo:{ p:'Mary ____ by the sea.', k:'메리는 바닷가에 ____.' }, lia:{ p:'Mary Anning ____ in Lyme Regis with her dog Tray.', k:'메리 애닝은 강아지 트레이와 함께 라임 레지스에 ____.' } },
+  'frilly': { hoo:{ p:'She wore a ____ dress.', k:'그녀는 ____ 드레스를 입었어요.' }, lia:{ p:'The little girl wore a ____ dress to the party.', k:'어린 소녀는 파티에 ____ 드레스를 입었어요.' } },
+  'parasols': { hoo:{ p:'The girls carried pretty ____.', k:'소녀들은 예쁜 ____을 들었어요.' }, lia:{ p:'The ladies walked along the beach holding colorful ____.', k:'숙녀들은 알록달록한 ____을 들고 바닷가를 걸었어요.' } },
+  'pretty': { hoo:{ p:'What a ____ flower!', k:'정말 ____ 꽃이야!' }, lia:{ p:'The garden looks very ____ in spring.', k:'그 정원은 봄에 아주 ____ 보여요.' } },
+  'shook': { hoo:{ p:'He ____ my hand.', k:'그는 내 손을 ____.' }, lia:{ p:'She ____ her head slowly and turned away.', k:'그녀는 천천히 고개를 ____.' } },
+  'whispered': { hoo:{ p:'She ____ in my ear.', k:'그녀는 내 귀에 ____.' }, lia:{ p:'He ____ the secret into his sister\u2019s ear.', k:'그는 동생의 귀에 비밀을 ____.' } },
+  'wearing': { hoo:{ p:'I am ____ a blue hat.', k:'나는 파란 모자를 ____ 있어요.' }, lia:{ p:'The hikers are ____ warm jackets and strong boots.', k:'등산객들은 따뜻한 재킷과 튼튼한 부츠를 ____ 있어요.' } },
+  'chased': { hoo:{ p:'The cat ____ a mouse.', k:'고양이가 쥐를 ____.' }, lia:{ p:'The playful puppy ____ the ball across the garden.', k:'장난기 많은 강아지가 정원을 가로질러 공을 ____.' } }
+};
+function writingLevelFor(profileId){
+  var p = PROFILES[profileId];
+  return (p && p.mid) ? 'lia' : 'hoo';
+}
+function writingWords(){
+  return dateFilteredWords().filter(function(w){ return !isHidden(w.key); });
+}
+function writingHintFor(w, level){
+  var e = WRITING_HINTS[w.key];
+  if(e && e[level]) return { pattern:e[level].p, kr:e[level].k };
+  var pattern = '';
+  if(w.example_en){
+    try { pattern = w.example_en.replace(new RegExp('(' + escRe(w.word) + ')', 'ig'), '____'); } catch(err){ pattern = ''; }
+  }
+  if(!pattern) pattern = 'I like ____.';
+  return { pattern:pattern, kr:(w.meaning_kr || w.word) + ' — 이 단어로 한 문장을 써 보세요.' };
+}
+function fillWritingPattern(pattern, word){
+  var filled = String(pattern || '').replace(/____/g, function(){ return word; });
+  if(/^____/.test(pattern) && filled.length) filled = filled.charAt(0).toUpperCase() + filled.slice(1);
+  return filled;
+}
+function blankHTML(s){
+  return esc(s).replace(/____/g, '<span class="wh-blank">____</span>');
+}
+function writingHasWord(text, word){
+  var t = String(text || '').toLowerCase();
+  var target = wordKey(word);
+  if(!target) return false;
+  if(target.indexOf(' ') >= 0){
+    try { return new RegExp('(^|[^a-z])' + escRe(target) + '([^a-z]|$)').test(t); } catch(e){ return t.indexOf(target) >= 0; }
+  }
+  var tokens = t.split(/[^a-z]+/).filter(Boolean);
+  for(var i=0;i<tokens.length;i++){
+    var tk = tokens[i];
+    if(tk === target) return true;
+    if(tk.length >= 3 && target.length >= 3 && Math.abs(tk.length - target.length) <= 3 && (target.indexOf(tk) === 0 || tk.indexOf(target) === 0)) return true;
+  }
+  return false;
+}
+function evaluateWriting(text, w, level){
+  var trimmed = String(text || '').trim();
+  var nWords = trimmed ? trimmed.split(/\s+/).filter(Boolean).length : 0;
+  if(!trimmed){
+    return { empty:true, perfect:false, hasWord:false, cap:false, endPunct:false, nWords:0,
+      badges:[{ k:'word', ok:false, text:'먼저 한 줄을 써 보세요 ✏️' }] };
+  }
+  var hasWord = writingHasWord(trimmed, w.word);
+  var cap = /^[A-Z]/.test(trimmed);
+  var endPunct = /[.!?]$/.test(trimmed);
+  var lenOk = level === 'lia' ? nWords >= 4 : (nWords >= 4 && nWords <= 6);
+  var badges = [];
+  if(hasWord) badges.push({ k:'word', ok:true, text:'✨ ' + w.word + ' 단어가 잘 들어갔어요!' });
+  else badges.push({ k:'word', ok:false, text:'아직 ' + w.word + ' 단어가 없어요 — 넣어서 다시 써 보세요!' });
+  if(cap) badges.push({ k:'cap', ok:true, text:'🔤 대문자로 멋지게 시작했어요!' });
+  else badges.push({ k:'cap', ok:false, text:'🔤 문장은 대문자로 시작해요!' });
+  if(endPunct) badges.push({ k:'end', ok:true, text:'🎯 끝에 마침표를 잘 찍었어요!' });
+  else badges.push({ k:'end', ok:false, text:'🎯 문장 끝에 마침표(. ! ?)를 찍어 보세요!' });
+  if(level === 'hoo'){
+    if(lenOk) badges.push({ k:'len', ok:true, text:'📏 4~6단어로 딱 좋아요!' });
+    else badges.push({ k:'len', ok:false, text:'📏 4~6단어로 써 보면 좋아요 (지금 ' + nWords + '단어)' });
+  } else {
+    if(lenOk) badges.push({ k:'len', ok:true, text:'📝 ' + nWords + '단어 문장을 썼어요!' });
+    else badges.push({ k:'len', ok:false, text:'📝 조금만 더 길게 써 볼까요? (지금 ' + nWords + '단어)' });
+  }
+  var perfect = hasWord && cap && endPunct && lenOk;
+  return { empty:false, perfect:perfect, hasWord:hasWord, cap:cap, endPunct:endPunct, nWords:nWords, badges:badges };
+}
+function writingFeedbackHTML(res){
+  var html = '<div class="writing-feedback" id="writingFeedback">';
+  if(res.perfect) html += '<div class="fb-praise" id="writingPraise">🌟 완벽한 한 줄 문장이에요!</div>';
+  html += res.badges.map(function(b){
+    return '<span class="fb-badge ' + (b.ok ? 'ok' : 'hint') + '" data-k="' + escAttr(b.k) + '">' + esc(b.text) + '</span>';
+  }).join('');
+  html += '</div>';
+  return html;
+}
+function renderWritingPanel(){
+  if(!state.profile) return;
+  var p = PROFILES[state.profile];
+  var body = $('writingBody'), empty = $('writingEmpty'), sub = $('writingSub');
+  if(!body || !empty) return;
+  var words = writingWords();
+  var has = words.length > 0;
+  empty.hidden = has; body.hidden = !has;
+  var level = writingLevelFor(state.profile);
+  if(!has){
+    body.innerHTML = '';
+    empty.innerHTML = emptyHTML('writing', p);
+    if(sub) sub.textContent = '단어가 들어오면 한 줄 영작이 열려요 ✏️';
+    return;
+  }
+  empty.innerHTML = '';
+  var cur = null, curIdx = 0;
+  for(var i=0;i<words.length;i++){
+    if(state.writingWord && words[i].key === state.writingWord){ cur = words[i]; curIdx = i; break; }
+  }
+  if(!cur){ cur = words[0]; curIdx = 0; state.writingWord = cur.key; state.writingPeek = false; }
+  var dateLabel = state.dateFilter === 'all' ? '전체 단어' : (function(){ var ss = sessionByDate(state.dateFilter); return mmdd(state.dateFilter) + (ss && ss.session ? ' (' + ss.session + '회차)' : ''); })();
+  var levelLabel = level === 'lia' ? '중등 기본 문장' : '아주 쉬운 4~6단어 한 줄 문장';
+  if(sub) sub.textContent = dateLabel + ' · ' + p.name + ' ' + p.grade + ' · ' + levelLabel;
+  var hint = writingHintFor(cur, level);
+  var model = fillWritingPattern(hint.pattern, cur.word);
+  var notes = progressWriting();
+  var note = notes[cur.key] || null;
+  var savedText = note ? note.text : '';
+  var res = note ? evaluateWriting(note.text, cur, level) : null;
+  var chips = '<div class="writing-chips" id="writingChips" role="tablist" aria-label="영작할 단어">' + words.map(function(w){
+    var on = w.key === cur.key;
+    var done = !!notes[w.key];
+    return '<button class="w-chip' + (on ? ' active' : '') + '" data-action="writing-select" data-word="' + escAttr(w.word) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(w.word) + (done ? ' <span class="w-done">✓</span>' : '') + '</button>';
+  }).join('') + '</div>';
+  var card = '<div class="writing-card" data-word="' + escAttr(cur.word) + '" data-key="' + escAttr(cur.key) + '">'
+    + '<div class="ww-top">'
+    +   '<button class="w-nav" id="writingPrev" data-action="writing-prev" aria-label="이전 단어">‹</button>'
+    +   '<div class="ww-main">'
+    +     '<h3 class="ww-word">' + esc(cur.word) + '</h3>'
+    +     '<div class="ww-sub">' + (cur.pronunciation_kr ? '<span class="ww-pron">' + esc(cur.pronunciation_kr) + '</span>' : '') + '<span class="ww-mean">' + esc(cur.meaning_kr || '') + '</span></div>'
+    +     '<div class="ww-count" id="writingCount">' + (curIdx + 1) + ' / ' + words.length + '</div>'
+    +   '</div>'
+    +   '<button class="w-nav" id="writingNext" data-action="writing-next" aria-label="다음 단어">›</button>'
+    + '</div>'
+    + '<div class="writing-level" id="writingLevel">' + p.themeEmoji + ' ' + esc(p.name) + ' · ' + esc(p.grade) + ' · ' + esc(levelLabel) + '</div>'
+    + '<div class="writing-hint">'
+    +   '<div class="wh-label">패턴 힌트</div>'
+    +   '<p class="wh-pattern" id="writingPattern">' + blankHTML(hint.pattern) + '</p>'
+    +   '<p class="wh-kr" id="writingHintKr">' + blankHTML(hint.kr) + '</p>'
+    + '</div>'
+    + '<div class="writing-ex-row">'
+    +   '<div class="we-col"><div class="we-label">예시 문장</div><p class="we-text' + (state.writingPeek ? '' : ' blurred') + '" id="writingExample">' + esc(model) + '</p></div>'
+    +   '<button class="writing-peek" id="writingPeek" data-action="writing-peek" aria-expanded="' + (state.writingPeek ? 'true' : 'false') + '">' + (state.writingPeek ? '🙈 예시 가리기' : '👀 예시 보기') + '</button>'
+    + '</div>'
+    + '<input class="writing-input" id="writingInput" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="영어로 한 줄 써 보세요" aria-label="한 줄 영작 입력" value="' + escAttr(savedText) + '">'
+    + '<button class="btn-primary writing-save" id="writingSave" data-action="writing-save">💾 저장하기</button>'
+    + (res ? writingFeedbackHTML(res) : '<div class="writing-feedback" id="writingFeedback" hidden></div>')
+    + (note ? '<div class="saved-box" id="writingSaved"><div class="sb-label">📝 내가 쓴 한 줄</div><p class="sb-text" id="writingSavedText">' + esc(note.text) + '</p><button class="sb-listen" id="writingListen" data-action="writing-listen" data-word="' + escAttr(cur.word) + '">' + IC.speaker + '<span>내 문장 들어보기</span></button></div>' : '')
+    + '</div>';
+  body.innerHTML = chips + card;
+  var chipsEl = $('writingChips');
+  if(chipsEl){
+    var actChip = chipsEl.querySelector('.w-chip.active');
+    if(actChip){
+      var want = actChip.offsetLeft - (chipsEl.clientWidth - actChip.offsetWidth) / 2;
+      chipsEl.scrollLeft = Math.max(0, want);
+    }
+  }
+}
+function writingSelect(keyOrWord){
+  var k = wordKey(keyOrWord);
+  if(state.writingWord !== k){ state.writingWord = k; state.writingPeek = false; }
+  renderWritingPanel();
+}
+function writingStep(dir){
+  var words = writingWords(); if(!words.length) return;
+  var idx = 0;
+  for(var i=0;i<words.length;i++){ if(words[i].key === state.writingWord){ idx = i; break; } }
+  idx = (idx + dir + words.length) % words.length;
+  state.writingWord = words[idx].key;
+  state.writingPeek = false;
+  renderWritingPanel();
+}
+function toggleWritingPeek(){
+  state.writingPeek = !state.writingPeek;
+  renderWritingPanel();
+}
+function saveWriting(word, text){
+  var w = wordByKey(word); if(!w) return;
+  var trimmed = String(text == null ? '' : text).trim();
+  if(!trimmed){ toast('한 줄을 먼저 써 보세요 ✏️'); return; }
+  var p = ensureProgress();
+  if(!p.writingNotes) p.writingNotes = {};
+  p.writingNotes[w.key] = { text:trimmed, ts:Date.now() };
+  touchProgress();
+  renderWritingPanel();
+  var res = evaluateWriting(trimmed, w, writingLevelFor(state.profile));
+  toast(res.perfect ? '🌟 완벽한 한 줄 문장을 저장했어요!' : '💾 내 한 줄 문장을 저장했어요!');
 }
 
 /* =========================================================
@@ -2364,6 +2857,22 @@ function emptyHTML(kind, p){
       + '<p class="empty-desc">' + esc(p.storyEmptyDesc) + '</p>'
       + '</div>';
   }
+  if(kind === 'examples'){
+    return '<div class="empty-card" id="emptyExamplesCard">'
+      + '<span class="empty-chip">' + p.themeEmoji + ' ' + esc(p.themeLabel) + ' 좋아하는 ' + esc(p.nick) + '의 예문</span>'
+      + '<div class="empty-emoji">💬</div>'
+      + '<h2 class="empty-title">아직 보여줄 예문이 없어요!</h2>'
+      + '<p class="empty-desc">' + esc(p.storyEmptyDesc) + '</p>'
+      + '</div>';
+  }
+  if(kind === 'writing'){
+    return '<div class="empty-card" id="emptyWritingCard">'
+      + '<span class="empty-chip">' + p.themeEmoji + ' ' + esc(p.themeLabel) + ' 좋아하는 ' + esc(p.nick) + '의 한 줄 영작</span>'
+      + '<div class="empty-emoji">✍️</div>'
+      + '<h2 class="empty-title">아직 써 볼 단어가 없어요!</h2>'
+      + '<p class="empty-desc">' + esc(p.storyEmptyDesc) + '</p>'
+      + '</div>';
+  }
   return '<div class="empty-card" id="emptyQuizCard">'
     + '<span class="empty-chip">' + esc(p.quizEmptyChip) + '</span>'
     + '<div class="empty-emoji">✏️</div>'
@@ -2403,7 +2912,7 @@ function renderUsageSheet(){
     +   '</small></div>'
     +   (unlocked ? '<button class="mini-btn" data-action="relock-profile">🔒 다시 잠그기</button>' : '<span class="lock-chip">🔒 잠김</span>')
     + '</div>'
-    + '<p class="usage-hint">Hoo · CU · Lia 누구나 자유롭게 구경하고 들을 수 있어요.<br>암기 체크(mastered) · 퀴즈 저장만 가족 4자리 비번이 필요해요.</p>';
+    + '<p class="usage-hint">Hoo · CU · Lia 누구나 자유롭게 구경하고 들을 수 있어요.<br>💬 예문 탭에서는 예문을 소리 내어 듣고, ✍️ 영작 탭에서는 한 줄 영작을 연습해요.<br>암기 체크 · 🙈 숨기기 · ✍️ 영작 저장 · 퀴즈 저장만 가족 4자리 비번이 필요해요.</p>';
 }
 function studentLabel(p){
   return (p ? p.name : '') + ' (' + (p ? p.nick : '') + ' · ' + (p ? p.grade : '') + ')';
@@ -2616,6 +3125,38 @@ function onClick(e){
       break;
     }
     case 'toggle-example': toggleExample(t.getAttribute('data-word')); break;
+    case 'hide-word': {
+      var hw = t.getAttribute('data-word');
+      requireUnlock(function(){ hideWord(hw); });
+      break;
+    }
+    case 'unhide-word': {
+      var uw = t.getAttribute('data-word');
+      requireUnlock(function(){ unhideWord(uw); });
+      break;
+    }
+    case 'listen-example': {
+      var ew = wordByKey(t.getAttribute('data-word'));
+      if(ew && ew.example_en) speakWordFromButton(t, ew.example_en, 1, 0.9);
+      break;
+    }
+    case 'writing-select': writingSelect(t.getAttribute('data-word')); break;
+    case 'writing-prev': writingStep(-1); break;
+    case 'writing-next': writingStep(1); break;
+    case 'writing-peek': toggleWritingPeek(); break;
+    case 'writing-save': {
+      var wrWord = state.writingWord;
+      var inputEl = $('writingInput');
+      var wrText = inputEl ? inputEl.value : '';
+      requireUnlock(function(){ saveWriting(wrWord, wrText); });
+      break;
+    }
+    case 'writing-listen': {
+      var lw = wordByKey(t.getAttribute('data-word'));
+      var lnote = lw ? progressWriting()[lw.key] : null;
+      if(lnote && lnote.text) speakWordFromButton(t, lnote.text, 1, 0.9);
+      break;
+    }
     case 'play-vocab': togglePlay('vocab', null); break;
     case 'speed-vocab': cycleSpeed('vocab', null); break;
     case 'play-story': togglePlay('story', t.getAttribute('data-story')); break;
@@ -2758,6 +3299,9 @@ window.__kidsEnglish = {
       words: (state.content.words || []).map(function(w){ return { word:w.word, count:w.count, type:w.type, meaning:w.meaning_kr, dates: wordDateList(w) }; }),
       stories: (state.content.stories || []).map(function(s){ return { id:s.id, title:s.title, date:s.date, audio:s.audio, durationText:s.durationText }; }),
       mastered: state.progress ? Object.keys(state.progress.mastered || {}).filter(function(k){ return state.progress.mastered[k]; }) : [],
+      hiddenWords: state.progress ? Object.keys(state.progress.hiddenWords || {}).filter(function(k){ return state.progress.hiddenWords[k]; }) : [],
+      writingNotes: state.progress ? state.progress.writingNotes || {} : {},
+      writing: { word: state.writingWord, peek: state.writingPeek, level: state.profile ? writingLevelFor(state.profile) : null },
       quizProgress: state.progress ? state.progress.quiz : null,
       quizPrefs: Object.assign({}, state.quizPrefs),
       quiz: q ? {
