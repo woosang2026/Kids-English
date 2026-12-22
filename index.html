@@ -818,6 +818,8 @@ var FAMILY_PIN = { hoo:'1111', cu:'2222', lia:'2222' };
    ========================================================= */
 var FS_ROOT = 'https://firestore.googleapis.com/v1/projects/our-kickers-2027-c7e88/databases/(default)/documents/appData/';
 var DOC_IDS = { hoo:'vocab_hoo', cu:'vocab_cu', lia:'vocab_lia' };
+/* light daily usage log — one document per profile so profiles never overwrite each other */
+var USAGE_DOC_IDS = { hoo:'vocab_usage_hoo', cu:'vocab_usage_cu', lia:'vocab_usage_lia' };
 
 /* =========================================================
    STORAGE KEYS (localStorage)
@@ -827,7 +829,8 @@ var STORE = {
   progress:'kidsEnglish.progress.',
   content:'kidsEnglish.content.',
   base:'kidsEnglish.base.',
-  unlock:'kidsEnglish.unlock.'
+  unlock:'kidsEnglish.unlock.',
+  usage:'kidsEnglish.usage.'
 };
 
 /* =========================================================
@@ -951,6 +954,7 @@ function submitPin(){
     storageSet(STORE.unlock + prof, '1');
     state.pinProfile = null;
     $('pinBackdrop').hidden = true;
+    usageBump(prof, state.tab || 'vocab', {});
     renderModeBadge();
     renderVocabPanel();
     renderExamplesPanel();
@@ -1278,6 +1282,7 @@ function touchProgress(){
   p.ts = Math.max(Date.now(), (Number(p.ts) || 0) + 1);
   writeJSON(STORE.progress + state.profile, p);
   if(isUnlocked(state.profile)) queuePushProgress();
+  if(state.profile) usageBump(state.profile, state.tab, { edit:true });
 }
 
 /* =========================================================
@@ -1478,6 +1483,230 @@ function onCloudDoc(id, doc, myCloud){
 }
 
 /* =========================================================
+   USAGE LOG (daily opens · lastTab · edits per profile)
+   appData/vocab_usage_hoo · vocab_usage_cu · vocab_usage_lia
+   - 1 open per session (profile picked / app opened) — never on tab switches
+   - tab / PIN / audio-play touches only refresh lastTab + lastAt
+   - progress edits (mastered · hidden · writing · quiz) bump edits
+   - debounced + 30s cooldown, offline failures are swallowed silently
+   - GET → merge → PATCH, last 30 KST days kept
+   ========================================================= */
+var USAGE_KEEP_DAYS = 30;
+var USAGE_DEBOUNCE_MS = 1500;
+var USAGE_COOLDOWN_MS = 30000;
+var usageState = { timer:0, dueAt:0, busy:false, lastPushAt:0, pushCount:0, dirty:{} };
+
+function usagePad2(n){ return (n < 10 ? '0' : '') + n; }
+function usageInt(v){
+  var n = Number(v);
+  return isFinite(n) && n > 0 ? Math.floor(n) : 0;
+}
+function kstDateKey(ms){
+  var d = new Date((ms == null ? Date.now() : ms) + 9 * 3600 * 1000);
+  return d.getUTCFullYear() + '-' + usagePad2(d.getUTCMonth() + 1) + '-' + usagePad2(d.getUTCDate());
+}
+function kstTimeKey(ms){
+  var d = new Date((ms == null ? Date.now() : ms) + 9 * 3600 * 1000);
+  return usagePad2(d.getUTCHours()) + ':' + usagePad2(d.getUTCMinutes());
+}
+function normalizeUsageRec(raw){
+  var out = { lastSeenAt:'', days:{} };
+  if(!raw || typeof raw !== 'object') return out;
+  if(typeof raw.lastSeenAt === 'string') out.lastSeenAt = raw.lastSeenAt;
+  var days = (raw.days && typeof raw.days === 'object') ? raw.days : {};
+  Object.keys(days).forEach(function(d){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+    var x = days[d] || {};
+    out.days[d] = {
+      opens: usageInt(x.opens),
+      lastAt: typeof x.lastAt === 'string' ? x.lastAt.slice(0, 5) : '',
+      lastTab: typeof x.lastTab === 'string' ? x.lastTab : '',
+      edits: usageInt(x.edits)
+    };
+  });
+  return out;
+}
+function readUsageLocal(id){
+  return normalizeUsageRec(readJSON(STORE.usage + id, null));
+}
+function writeUsageLocal(id, rec){
+  writeJSON(STORE.usage + id, rec);
+}
+function mergeUsage(a, b){
+  // b is preferred on ties (local record when merging remote + local)
+  a = normalizeUsageRec(a); b = normalizeUsageRec(b);
+  var out = { lastSeenAt:(b.lastSeenAt || '') >= (a.lastSeenAt || '') ? (b.lastSeenAt || a.lastSeenAt || '') : (a.lastSeenAt || ''), days:{} };
+  var seen = {};
+  Object.keys(a.days).forEach(function(d){ seen[d] = true; });
+  Object.keys(b.days).forEach(function(d){ seen[d] = true; });
+  Object.keys(seen).forEach(function(d){
+    var x = a.days[d] || { opens:0, edits:0, lastAt:'', lastTab:'' };
+    var y = b.days[d] || { opens:0, edits:0, lastAt:'', lastTab:'' };
+    var pick = (y.lastAt || '') >= (x.lastAt || '') ? y : x;
+    out.days[d] = {
+      opens: Math.max(x.opens, y.opens),
+      edits: Math.max(x.edits, y.edits),
+      lastAt: pick.lastAt || x.lastAt || y.lastAt || '',
+      lastTab: pick.lastTab || x.lastTab || y.lastTab || 'vocab'
+    };
+  });
+  return out;
+}
+function usageEqual(a, b){
+  if(!a || !b) return false;
+  if((a.lastSeenAt || '') !== (b.lastSeenAt || '')) return false;
+  var ad = a.days || {}, bd = b.days || {};
+  var ka = Object.keys(ad);
+  if(ka.length !== Object.keys(bd).length) return false;
+  for(var i=0;i<ka.length;i++){
+    var x = ad[ka[i]], y = bd[ka[i]];
+    if(!y) return false;
+    if((x.opens || 0) !== (y.opens || 0) || (x.edits || 0) !== (y.edits || 0) || (x.lastAt || '') !== (y.lastAt || '') || (x.lastTab || '') !== (y.lastTab || '')) return false;
+  }
+  return true;
+}
+function pruneUsage(rec, ms){
+  rec = normalizeUsageRec(rec);
+  var cutoff = kstDateKey((ms == null ? Date.now() : ms) - (USAGE_KEEP_DAYS - 1) * 86400000);
+  var out = { lastSeenAt: rec.lastSeenAt || '', days:{} };
+  Object.keys(rec.days).forEach(function(d){ if(d >= cutoff) out.days[d] = rec.days[d]; });
+  return out;
+}
+function parseUsageDoc(doc){
+  var f = (doc && doc.fields) || {};
+  var rec = { lastSeenAt:'', days:{} };
+  if(f.lastSeenAt && f.lastSeenAt.stringValue != null) rec.lastSeenAt = String(f.lastSeenAt.stringValue);
+  var dm = f.days && f.days.mapValue && f.days.mapValue.fields;
+  if(dm){
+    Object.keys(dm).forEach(function(d){
+      var mf = dm[d] && dm[d].mapValue && dm[d].mapValue.fields;
+      if(!mf) return;
+      rec.days[d] = {
+        opens: usageInt(mf.opens && (mf.opens.integerValue != null ? mf.opens.integerValue : mf.opens.doubleValue)),
+        lastAt: (mf.lastAt && mf.lastAt.stringValue) || '',
+        lastTab: (mf.lastTab && mf.lastTab.stringValue) || '',
+        edits: usageInt(mf.edits && (mf.edits.integerValue != null ? mf.edits.integerValue : mf.edits.doubleValue))
+      };
+    });
+  }
+  return normalizeUsageRec(rec);
+}
+function usageToFsFields(rec){
+  var dayFields = {};
+  Object.keys(rec.days).forEach(function(d){
+    var x = rec.days[d];
+    dayFields[d] = { mapValue:{ fields:{
+      opens:{ integerValue:String(x.opens || 0) },
+      lastAt:{ stringValue:x.lastAt || '' },
+      lastTab:{ stringValue:x.lastTab || 'vocab' },
+      edits:{ integerValue:String(x.edits || 0) }
+    }}};
+  });
+  return {
+    lastSeenAt:{ stringValue:rec.lastSeenAt || '' },
+    days:{ mapValue:{ fields: dayFields } }
+  };
+}
+function usageBump(id, tab, opts){
+  if(!USAGE_DOC_IDS[id]) return;
+  opts = opts || {};
+  try {
+    var rec = readUsageLocal(id);
+    var nowMs = Date.now();
+    var d = kstDateKey(nowMs), t = kstTimeKey(nowMs);
+    var day = rec.days[d] || { opens:0, edits:0, lastAt:'', lastTab:'' };
+    if(opts.open) day.opens++;
+    if(opts.edit) day.edits++;
+    if(tab) day.lastTab = tab;
+    if(!day.lastTab) day.lastTab = 'vocab';
+    day.lastAt = t;
+    rec.days[d] = day;
+    rec.lastSeenAt = new Date(nowMs).toISOString();
+    writeUsageLocal(id, rec);
+    usageState.dirty[id] = true;
+    usageSchedulePush(!!opts.open);
+  } catch(e) { /* usage logging must never disturb the app */ }
+}
+function usageSchedulePush(urgent){
+  var now = Date.now();
+  var delay = USAGE_DEBOUNCE_MS;
+  if(!urgent){
+    var wait = usageState.lastPushAt + USAGE_COOLDOWN_MS - now;
+    if(wait > delay) delay = wait;
+  }
+  if(usageState.timer){
+    if(!urgent) return;            // an older scheduled push already covers this touch
+    clearTimeout(usageState.timer);
+    usageState.timer = 0;
+  }
+  var due = now + Math.max(0, delay);
+  usageState.dueAt = due;
+  usageState.timer = setTimeout(function(){
+    usageState.timer = 0; usageState.dueAt = 0;
+    flushUsage();
+  }, Math.max(0, due - now));
+}
+async function pushUsage(id){
+  var docId = USAGE_DOC_IDS[id];
+  if(!docId) return;
+  var local = readUsageLocal(id);
+  var remote = { lastSeenAt:'', days:{} };
+  var res = await fetch(FS_ROOT + docId, { headers:{'Accept':'application/json'}, cache:'no-store' });
+  if(res.status === 404){
+    remote = { lastSeenAt:'', days:{} };
+  } else if(res.ok){
+    remote = parseUsageDoc(await res.json());
+  } else {
+    throw new Error('HTTP ' + res.status);
+  }
+  var merged = pruneUsage(mergeUsage(remote, local), Date.now());
+  var url = FS_ROOT + docId + '?updateMask.fieldPaths=lastSeenAt&updateMask.fieldPaths=days';
+  var r = await fetch(url, {
+    method:'PATCH',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ fields: usageToFsFields(merged) })
+  });
+  if(!r.ok) throw new Error('HTTP ' + r.status);
+  var latestLocal = readUsageLocal(id);
+  var keep = mergeUsage(merged, latestLocal);
+  writeUsageLocal(id, keep);
+  if(!usageEqual(keep, merged)) usageState.dirty[id] = true;
+}
+function flushUsage(){
+  if(usageState.busy) return;
+  var ids = PROFILE_ORDER.filter(function(id){ return !!usageState.dirty[id]; });
+  if(!ids.length) return;
+  usageState.busy = true;
+  (async function(){
+    var failed = false;
+    for(var i=0;i<ids.length;i++){
+      var id = ids[i];
+      usageState.dirty[id] = false;
+      try {
+        await pushUsage(id);
+        usageState.pushCount++;
+        usageState.lastPushAt = Date.now();
+      } catch(e){
+        usageState.dirty[id] = true; // keep local record; retried on the next open / touch
+        failed = true;
+      }
+    }
+    usageState.busy = false;
+    if(!failed && PROFILE_ORDER.some(function(id){ return !!usageState.dirty[id]; }) && !usageState.timer){
+      usageSchedulePush(false);
+    }
+  })();
+}
+function usageTouchAudio(a){
+  if(!state.profile || !a) return;
+  try {
+    var panel = a.closest ? a.closest('.tab-panel') : null;
+    var tab = panel && panel.getAttribute('data-panel') ? panel.getAttribute('data-panel') : state.tab;
+    if(tab === 'story' || tab === 'vocab') usageBump(state.profile, tab, {});
+  } catch(e){}
+}
+
+/* =========================================================
    PROFILE / NAV
    ========================================================= */
 function profileCardHTML(p, small, isCur){
@@ -1555,6 +1784,7 @@ function openProfile(id){
   renderQuizPanel();
   renderCloudPill();
   window.scrollTo(0, 0);
+  usageBump(id, 'vocab', { open:true });
   loadProfileData(id);
 }
 
@@ -1604,6 +1834,7 @@ function switchTab(tab){
   if(tab === 'story') renderStoryPanel();
   if(tab === 'quiz') renderQuizPanel();
   window.scrollTo(0, 0);
+  if(state.profile) usageBump(state.profile, tab, {});
 }
 
 /* =========================================================
@@ -2398,6 +2629,7 @@ function bindAudio(a){
   if(!a.dataset.rate) a.dataset.rate = '1';
   a.addEventListener('play', function(){
     pauseOtherAudio(a);
+    usageTouchAudio(a);
     var root = a.closest('.player'); if(!root) return;
     root.classList.add('is-playing');
     var btn = root.querySelector('.play-btn');
@@ -3313,11 +3545,23 @@ window.__kidsEnglish = {
       pinOpen: !$('pinBackdrop').hidden,
       sheetOpen: { sheet:!$('sheetBackdrop').hidden, usage:!$('usageBackdrop').hidden, pdf:!$('pdfBackdrop').hidden },
       cloud: state.cloud ? { status:state.cloud.status, ready:state.cloud.ready, busy:state.cloud.busy, saveCount:state.cloud.saveCount, lastError:state.cloud.lastError, docExists:state.cloud.docExists } : null,
+      usage: {
+        profile: state.profile,
+        debounceMs: USAGE_DEBOUNCE_MS, cooldownMs: USAGE_COOLDOWN_MS,
+        lastPushAt: usageState.lastPushAt, pushCount: usageState.pushCount, busy: usageState.busy,
+        dirty: PROFILE_ORDER.filter(function(id){ return !!usageState.dirty[id]; }),
+        local: state.profile ? readUsageLocal(state.profile) : null
+      },
       speechLog: speechLog.slice(-20)
     };
   },
   openProfile: openProfile,
-  preparePrint: updatePrintArea
+  preparePrint: updatePrintArea,
+  setUsageTiming: function(o){
+    o = o || {};
+    if(o.debounceMs != null) USAGE_DEBOUNCE_MS = Math.max(0, Number(o.debounceMs) || 0);
+    if(o.cooldownMs != null) USAGE_COOLDOWN_MS = Math.max(0, Number(o.cooldownMs) || 0);
+  }
 };
 
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -30,7 +30,7 @@
 |---|---|
 | `index.html` | 앱 전체 (HTML + CSS + JS, 외부 라이브러리 없음) — 프로필 선택·단어장·💬 예문·✍️ 한 줄 영작·단어 동화·퀴즈·PIN·PDF/인쇄 |
 | `manifest.json` | PWA 매니페스트 (`name`/`short_name`: 후아유 잉글리시, `display: standalone`) |
-| `sw.js` | 서비스 워커 `kids-english-v3` (앱 셸·`data/*.json`·`audio/*.mp3`·`pdf/*.pdf` 오프라인 캐시, 미리 받은 MP3/PDF는 `Range` 요청에 `206 Partial Content`로 응답해 ✈️ 비행기 모드에서도 재생) |
+| `sw.js` | 서비스 워커 `kids-english-v4` (앱 셸·`data/*.json`·`audio/*.mp3`·`pdf/*.pdf` 오프라인 캐시, 미리 받은 MP3/PDF는 `Range` 요청에 `206 Partial Content`로 응답해 ✈️ 비행기 모드에서도 재생) |
 | `apple-touch-icon.png` · `icon-192.png` · `icon-512.png` | 마법 성이 피어오르는 동화책 앱 아이콘 (180/192/512) |
 | `data/hoo.json` | Hoo 1회차(2026-12-21) 데이터 — 41단어, 세션(MP3·PDF), 단어 동화(2분 43초, 스크립트) |
 | `audio/hoo-vocab-2026-12-21.mp3` | 전체 3번 듣기 단어 복습 오디오 (242초 · 4:02) |
@@ -97,7 +97,7 @@
 - 아이폰·아이패드: 인쇄 화면에서 두 손가락으로 벌리면 PDF로 저장 → 카톡·텔레그램·메일로 전송
 
 ### ✈️ 오프라인 (비행기 모드)
-- 서비스 워커 `kids-english-v3`가 앱 셸 + `data/hoo.json` + 두 MP3 + PDF를 미리 캐시하고,
+- 서비스 워커 `kids-english-v4`가 앱 셸 + `data/hoo.json` + 두 MP3 + PDF를 미리 캐시하고,
   새 MP3·PDF는 처음 재생/요청될 때 런타임 캐시에 저장
 - iOS Safari `<audio>`의 `Range: bytes=…` 요청에 캐시된 전체 파일에서 `206 Partial Content`로 잘라 응답
 - 오디오 카드의 `⤓ 저장` 버튼으로 파일 앱에 직접 저장 가능
@@ -119,6 +119,15 @@
   - `progressUpdatedAt` (integerValue)
   - 저장은 `PATCH ...?updateMask.fieldPaths=progress&updateMask.fieldPaths=progressUpdatedAt`로 두 필드만 갱신하므로
     업로더가 쓴 `payload`를 건드리지 않습니다. 새 기기에서는 타임스탬프가 더 큰 쪽(로컬/클라우드)을 채택합니다.
+- **읽기/쓰기 (가벼운 일별 사용 기록 — 이 앱이 씀, PIN 불필요)**
+  - 프로필별로 따로 저장해 서로 덮어쓰지 않습니다: `appData/vocab_usage_hoo`, `appData/vocab_usage_cu`, `appData/vocab_usage_lia`
+  - `lastSeenAt` (stringValue, ISO 타임스탬프)
+  - `days` (mapValue): KST 날짜 `YYYY-MM-DD` 키 → `{ opens: N, lastAt: "HH:MM", lastTab: "vocab|examples|writing|story|quiz", edits: N }`
+    (개인정보 없음 — 프로필 키·시각·카운트만. 최근 30일치만 유지)
+  - 앱 열기/프로필 선택 시 1세션 1회만 `opens`+1. 탭 이동·PIN 해제·동화/단어 재생은 `lastTab`/`lastAt`만 갱신,
+    암기 체크·숨기기·영작 저장·퀴즈 풀이는 `edits`+1 (디바운스 1.5초 · 30초 쿨다운).
+  - 쓰기는 `GET → 병합(max) → PATCH ...?updateMask.fieldPaths=lastSeenAt&updateMask.fieldPaths=days`.
+    오프라인/오류는 조용히 무시하고 로컬(`localStorage`)에 쌓아 두었다가 다음에 동기화합니다.
 
 ## 배포
 
@@ -141,7 +150,9 @@ python3 kids-english/tools/flow_test.py
 날짜 필터(`📅 전체` ↔ `12/21`), 단어 카드 날짜 배지, PDF 파일명(`document.title`·`download`·인쇄 헤더),
 오디오 `⤓ 저장` 링크, 서비스 워커 오프라인 Range `206` 재생,
 5탭 바 · 🙈 숨기기/다시 살리기(PIN·localStorage·Firestore) · 💬 예문 탭(하이라이트·🔊 예문 듣기) ·
-✍️ 한 줄 영작(패턴 힌트·예시 가리기·저장/피드백·🔊 내 문장 듣기·Lia 중등 힌트)까지 확인합니다.
+✍️ 한 줄 영작(패턴 힌트·예시 가리기·저장/피드백·🔊 내 문장 듣기·Lia 중등 힌트),
+`vocab_usage_hoo/cu/lia` 일별 사용 기록(세션당 1회 opens·탭 이동/재생/퀴즈/숨기기 edits·디바운스·프로필 분리·30일 정리·
+Firestore 503 오프라인 무중단)까지 확인합니다.
 `downloads/kids-english-390-*.png`(390px 스크린샷), `downloads/kids-english-ipad-768-01-hoo.png`,
 `downloads/kids-english-print-preview.pdf`(인쇄 레이아웃 A4 PDF)를 생성합니다.
 `python3 kids-english/tools/live_check.py`는 라이브 URL을 390px로 확인하며
